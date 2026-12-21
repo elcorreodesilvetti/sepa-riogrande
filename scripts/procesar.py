@@ -40,7 +40,7 @@ CANASTA = [
     dict(id="asado", nombre="Asado", grupo="Carnes", base="kg", qty=2,
          pat=r"^(ASADO|TIRA DE ASADO)", ex=r"CONGEL|ADEREZO|SABOR"),
     dict(id="nalga", nombre="Nalga / cuadrada / bola de lomo", grupo="Carnes", base="kg", qty=2,
-         pat=r"^(NALGA|TAPA DE NALGA|CUADRADA|BOLA DE LOMO|PECETO|CARNE (P/ )?MILANESA)", ex=r"MILANESA DE|REBOZAD|SIN GLUTEN"),
+         pat=r"^(NALGA|TAPA DE NALGA|CUADRADA|BOLA DE LOMO|PECETO|CARNE (P/ )?MILANESA)", ex=r"MILANESA DE|REBOZAD|SIN GLUTEN|CERDO|POLLO|PAVO"),
     dict(id="pollo", nombre="Pollo entero", grupo="Carnes", base="kg", qty=4,
          pat=r"^POLLO( A| ENTERO| FRESCO| X KG| CONGELADO| REFRIG|,| \()", ex=r"ALIMENTO|ARROZ|PATA|ALITA|MEDALL|BOCADI|NUGGET|HAMBUR|CALDO|SOPA|SABOR"),
     dict(id="pechuga", nombre="Pechuga / suprema", grupo="Carnes", base="kg", qty=1.5,
