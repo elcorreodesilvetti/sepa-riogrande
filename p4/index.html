@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P4 · ¿Conviene ir al mayorista? — Río Grande</title>
+<style>
+  :root{--bg:#fdfcf9;--ink:#191919;--ink2:#666;--line:#e3dfd6;--acc:#9c2f1f}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+  .col{max-width:720px;margin:0 auto;padding:0 18px}
+  .ancho{max-width:1000px;margin:0 auto;padding:0 18px}
+  .volanta{font:600 13px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin-top:28px}
+  h1{font-size:40px;line-height:1.1;margin:10px 0 8px;letter-spacing:-.5px}
+  .bajada{font-size:20px;color:#444;margin:0 0 10px}
+  .firma{font:13px system-ui,sans-serif;color:var(--ink2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0;margin:14px 0}
+  h2{font-size:26px;margin:36px 0 6px}
+  .sans{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+  .cifra{border-top:3px solid var(--ink);padding-top:8px}
+  .cifra .n{font:700 38px/1 Georgia,serif}
+  .cifra .t{font:14px/1.35 system-ui,sans-serif;color:#444;margin-top:4px}
+  figure{margin:20px 0}
+  figcaption{font:13px/1.4 system-ui,sans-serif;color:var(--ink2);margin-top:6px}
+  .grafico{position:relative;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px}
+  .tip{position:absolute;pointer-events:none;background:#191919;color:#fff;font:12.5px/1.4 system-ui,sans-serif;padding:7px 9px;border-radius:6px;max-width:260px;display:none;z-index:3}
+  .leg{display:flex;gap:16px;font:13px system-ui,sans-serif;color:#333;margin:4px 0 6px}
+  .leg span{display:inline-flex;gap:6px;align-items:center}
+  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+  table{width:100%;border-collapse:collapse;font:14px/1.35 system-ui,sans-serif;background:#fff}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{font-size:12px;color:#555;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;user-select:none;white-space:nowrap}
+  th:hover{color:var(--acc)}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .ctrl{display:flex;gap:16px;flex-wrap:wrap;align-items:center;font:14px system-ui,sans-serif;margin:10px 0}
+  .scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+  .nota{font:14px/1.5 system-ui,sans-serif;background:#f6f2ea;border-left:3px solid var(--acc);padding:10px 14px;margin:16px 0}
+  .pie{font:12.5px system-ui,sans-serif;color:var(--ink2);margin:40px 0 20px}
+  .aviso-verif{font-family:system-ui,sans-serif}
+  .neg{color:#b02a2b}
+  @media (max-width:600px){h1{font-size:30px}.bajada{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="col">
+  <div class="volanta">Precios en Río Grande · Análisis</div>
+  <h1>¿Conviene ir al mayorista?</h1>
+  <p class="bajada">Comparamos el mismo producto —mismo código de barras— en los supermercados y en los mayoristas de la ciudad. El ahorro existe y es grande, pero tiene condiciones: hay que comprar el bulto entero.</p>
+  <div class="firma">Datos: SEPA – Precios Claros (Secretaría de Comercio), CC‑BY 4.0 · Minoristas al 20/12/2026, mayoristas al 18/12/2026 · Prototipo 4</div>
+  <div id="aviso"></div>
+
+  <div class="cifras" id="cifras"></div>
+  <p id="lede">Cargando…</p>
+</div>
+
+<div class="ancho">
+  <h2 class="col" style="padding:0">Cuánto se ahorra y cuánto hay que poner</h2>
+  <figure>
+    <div class="leg" id="leg"></div>
+    <div class="grafico" id="graf"><div class="tip" id="tip"></div></div>
+    <figcaption>Cada punto es un producto de la canasta familiar vendido con el mismo código en un minorista y en un mayorista. Eje horizontal: lo que hay que pagar por el bulto completo (escala logarítmica). Eje vertical: ahorro por unidad frente al minorista más barato. Debajo de la línea de 0%, el mayorista es más caro. Pasá el mouse o tocá un punto.</figcaption>
+  </figure>
+</div>
+
+<div class="col">
+  <h2>Las mejores compras por bulto para una familia</h2>
+  <p>Suponiendo el consumo orientativo de una familia de 4 (por ejemplo, 4 kg de fideos o 20 litros de leche por mes), ordenamos los productos por <b>ahorro mensual</b> y mostramos cuántos meses dura el bulto. Un bulto que dura un año inmoviliza plata; uno que dura menos de un mes es una compra casi normal.</p>
+</div>
+<div class="ancho">
+  <div class="ctrl">
+    <label>Que el bulto dure como máximo <select id="meses"><option value="1">1 mes</option><option value="3">3 meses</option><option value="6" selected>6 meses</option><option value="12">12 meses</option><option value="999">sin límite</option></select></label>
+    <label>Mayorista <select id="may"><option value="">ambos</option><option value="dia">Diarco</option><option value="max">Maxiconsumo</option></select></label>
+    <span id="cuenta" style="color:#666"></span>
+  </div>
+  <div class="scroll"><table id="tabla"></table></div>
+</div>
+
+<div class="col">
+  <h2>Cuándo no conviene</h2>
+  <p id="noConv"></p>
+  <div class="nota"><b>Antes de salir a comprar.</b> (1) Diarco informa sus precios <b>con IVA 21%</b> aunque Tierra del Fuego tiene un régimen especial; Maxiconsumo los informa sin IVA. Acá usamos el precio de Diarco tal como lo informa: <b>cuál cobra en caja está a confirmar</b>. (2) Los precios mayoristas son del 18/12 y los minoristas del 20/12. (3) Falta verificar en góndola si los mayoristas venden también por unidad a ese precio. (4) Para perecederos (lácteos, quesos) el bulto puede vencer antes de consumirse.</div>
+  <h2>Método</h2>
+  <p class="sans" style="font-size:15px">Se comparan sólo productos con el <b>mismo código de barras</b> en al menos un minorista (Carrefour, La Anónima) y un mayorista (Diarco, Maxiconsumo). Precio minorista: el más bajo de ambas cadenas, sin promociones. Precio mayorista: precio por unidad comprando el bulto cerrado. Se excluyen los casos marcados como posible error de carga (pack informado con el código de la unidad, contenido inconsistente, precio por kilo fuera de escala). Las cifras de arriba usan todos los productos en común; el gráfico y la tabla, sólo la canasta familiar.</p>
+  <div class="pie" id="pie"></div>
+</div>
+
+<script src="../comun.js"></script>
+<script>
+let FILAS = [], orden = { k: "ahMes", dir: -1 };
+
+function armarFilas(can) {
+  const out = [];
+  can.categorias.forEach(c => {
+    c.productos.forEach(p => {
+      const min = ["car", "ano"].filter(t => p.o[t] && !p.o[t].err);
+      const may = ["dia", "max"].filter(t => p.o[t] && !p.o[t].err);
+      if (!min.length || !may.length) return;
+      const tr = min.reduce((a, b) => p.o[b].p < p.o[a].p ? b : a);
+      may.forEach(tw => {
+        const r = p.o[tr].p, w = p.o[tw].p, bulto = p.o[tw].bulto || 1;
+        const pb = p.o[tw].pb || w * bulto;
+        const uMes = c.qty && p.q ? (c.qty / p.q) : null;
+        out.push({ n: p.n, cat: c.nombre, tr, tw, r, w, ah: (1 - w / r) * 100, bulto, pb,
+          meses: uMes ? bulto / uMes : null, ahMes: uMes ? (r - w) * uMes : null, sinIva: p.o[tw].p_sin_iva });
+      });
+    });
+  });
+  return out;
+}
+
+function cifras(res) {
+  const c = res.comparaciones;
+  const h = [
+    ["max", "car", c.car_max], ["max", "ano", c.ano_max], ["dia", "car", c.car_dia], ["dia", "ano", c.ano_dia]];
+  document.getElementById("cifras").innerHTML = h.map(([w, r, x]) => `<div class="cifra"><div class="n">${pct(x.mediana, 0).replace("+", "")}</div>
+    <div class="t"><b>${TIENDAS[w].n}</b> frente a <b>${TIENDAS[r].n}</b>: diferencia mediana en ${x.n.toLocaleString("es-AR")} productos con el mismo código. Más barato en el ${Math.round(x.t2_mas_barato)}% de los casos.</div></div>`).join("");
+  const neg = FILAS.filter(f => f.ah > 0);
+  const med = FILAS.map(f => f.ah).sort((a, b) => a - b)[FILAS.length >> 1];
+  document.getElementById("lede").innerHTML = `En Río Grande hay sólo dos cadenas minoristas en el registro oficial, y entre ellas casi no hay diferencia: <b>La Anónima es en mediana un ${c.car_ano.mediana.toString().replace(".", ",")}% más cara que Carrefour</b> en los ${c.car_ano.n.toLocaleString("es-AR")} productos que venden ambas. La brecha grande está en otro lado: <b>en los mayoristas, la mitad de los productos en común cuesta al menos un 14–18% menos</b>. En la canasta familiar encontramos ${FILAS.length} comparaciones directas; el mayorista gana en ${neg.length} (${Math.round(neg.length / FILAS.length * 100)}%), con un ahorro mediano de ${pct(med, 1).replace("+", "")}. La trampa: el ahorro se cobra comprando bultos de 6, 12 o 20 unidades.`;
+  const no = FILAS.filter(f => f.ah <= 0).sort((a, b) => a.ah - b.ah);
+  document.getElementById("noConv").innerHTML = `En ${no.length} de las ${FILAS.length} comparaciones de la canasta, el mayorista es <b>igual o más caro</b> que el supermercado. Los casos más llamativos: ` +
+    no.slice(0, 5).map(f => `${f.n} (${TIENDAS[f.tw].n} ${pesos(f.w)} contra ${TIENDAS[f.tr].n} ${pesos(f.r)})`).join("; ") + ". Ir al mayorista sin mirar precio por precio no garantiza ahorrar.";
+}
+
+function grafico() {
+  const el = document.getElementById("graf");
+  const W = Math.min(el.clientWidth - 20, 960), H = 380, m = { l: 52, r: 16, t: 12, b: 44 };
+  const ps = FILAS.filter(f => f.pb > 0);
+  const xs = ps.map(f => Math.log10(f.pb)), ys = ps.map(f => f.ah);
+  const x0 = Math.floor(Math.min(...xs) * 2) / 2, x1 = Math.ceil(Math.max(...xs) * 2) / 2;
+  const y0 = Math.min(-20, Math.floor(Math.min(...ys) / 10) * 10), y1 = Math.max(40, Math.ceil(Math.max(...ys) / 10) * 10);
+  const X = v => m.l + (Math.log10(v) - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = v => m.t + (y1 - v) / (y1 - y0) * (H - m.t - m.b);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="Ahorro por unidad frente a desembolso del bulto">`;
+  for (let y = y0; y <= y1; y += 10) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="${y === 0 ? "#888" : "#eee"}" stroke-width="${y === 0 ? 1.5 : 1}"/><text x="${m.l - 6}" y="${Y(y) + 4}" text-anchor="end" font-size="11" fill="#666" font-family="system-ui">${y}%</text>`;
+  [1e3, 3e3, 1e4, 3e4, 1e5, 3e5, 1e6].forEach(v => { const lv = Math.log10(v); if (lv >= x0 && lv <= x1) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${m.t}" y2="${H - m.b}" stroke="#f1f1f1"/><text x="${X(v)}" y="${H - m.b + 16}" text-anchor="middle" font-size="11" fill="#666" font-family="system-ui">${pesos(v)}</text>`; });
+  s += `<text x="${(W + m.l) / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="#444" font-family="system-ui">Desembolso del bulto completo</text>`;
+  s += `<text x="12" y="${(H - m.b) / 2}" font-size="12" fill="#444" font-family="system-ui" transform="rotate(-90 12 ${(H - m.b) / 2})" text-anchor="middle">Ahorro por unidad</text>`;
+  ps.forEach((f, i) => s += `<circle cx="${X(f.pb)}" cy="${Y(f.ah)}" r="5" fill="${TIENDAS[f.tw].c}" stroke="#fff" stroke-width="2" data-i="${FILAS.indexOf(f)}" style="cursor:pointer"/>`);
+  s += "</svg>";
+  el.insertAdjacentHTML("beforeend", s);
+  const tip = document.getElementById("tip");
+  el.querySelector("svg").addEventListener("mousemove", e => {
+    const c = e.target.closest("circle");
+    if (!c) { tip.style.display = "none"; return; }
+    const f = FILAS[+c.dataset.i];
+    tip.innerHTML = `<b>${f.n}</b><br>${TIENDAS[f.tw].n}: ${pesos(f.w)} c/u · bulto de ${f.bulto} = ${pesos(f.pb)}<br>${TIENDAS[f.tr].n}: ${pesos(f.r)} c/u<br>Ahorro: <b>${pct(f.ah, 1).replace("+", "")}</b>${f.tw === "dia" ? "<br>Diarco: IVA a confirmar" : ""}`;
+    const r = el.getBoundingClientRect();
+    tip.style.display = "block";
+    tip.style.left = Math.min(e.clientX - r.left + 12, r.width - 270) + "px";
+    tip.style.top = (e.clientY - r.top + 12) + "px";
+  });
+  el.querySelector("svg").addEventListener("mouseleave", () => tip.style.display = "none");
+  el.querySelector("svg").addEventListener("click", e => { const c = e.target.closest("circle"); if (c) c.dispatchEvent(new MouseEvent("mousemove", e)); });
+  document.getElementById("leg").innerHTML = ["dia", "max"].map(t => `<span><span class="dot" style="background:${TIENDAS[t].c}"></span>${TIENDAS[t].n} (${ps.filter(f => f.tw === t).length} productos)</span>`).join("");
+}
+
+function tabla() {
+  const mm = +document.getElementById("meses").value, my = document.getElementById("may").value;
+  let fs = FILAS.filter(f => f.ah > 0 && f.ahMes != null && f.meses <= mm && (!my || f.tw === my));
+  fs.sort((a, b) => ((a[orden.k] ?? -1e12) > (b[orden.k] ?? -1e12) ? 1 : -1) * orden.dir);
+  document.getElementById("cuenta").textContent = `${fs.length} productos`;
+  const col = (k, t, n) => `<th class="${n ? "n" : ""}" data-k="${k}">${t}${orden.k === k ? (orden.dir < 0 ? " ▼" : " ▲") : ""}</th>`;
+  let h = `<thead><tr>${col("n", "Producto")}${col("r", "Súper c/u", 1)}${col("w", "Mayorista c/u", 1)}${col("ah", "Ahorro", 1)}${col("pb", "Pagás por el bulto", 1)}${col("meses", "Dura", 1)}${col("ahMes", "Ahorro/mes", 1)}</tr></thead><tbody>`;
+  fs.slice(0, 60).forEach(f => {
+    h += `<tr><td>${f.n}<br><span style="color:#777;font-size:12.5px">${f.cat}</span></td>
+      <td class="n">${pesos(f.r)}<br><span style="color:#777;font-size:12px">${TIENDAS[f.tr].n}</span></td>
+      <td class="n">${pesos(f.w)}<br><span style="color:#777;font-size:12px">${TIENDAS[f.tw].n}${f.tw === "dia" ? " · IVA a conf." : ""}</span></td>
+      <td class="n"><b>${pct(f.ah, 0).replace("+", "")}</b></td>
+      <td class="n">${pesos(f.pb)}<br><span style="color:#777;font-size:12px">${f.bulto > 1 ? `${f.bulto} unidades` : "por unidad"}</span></td>
+      <td class="n">${f.meses < 1 ? "< 1 mes" : f.meses.toFixed(1).replace(".", ",") + " meses"}</td>
+      <td class="n"><b>${pesos(f.ahMes)}</b></td></tr>`;
+  });
+  document.getElementById("tabla").innerHTML = h + "</tbody>";
+}
+
+Promise.all([cargar("canasta"), cargar("resumen")]).then(([can, res]) => {
+  document.getElementById("aviso").innerHTML = bannerVerificacion(can.meta);
+  document.getElementById("pie").innerHTML = pie();
+  FILAS = armarFilas(can);
+  cifras(res); grafico(); tabla();
+  document.getElementById("meses").onchange = tabla;
+  document.getElementById("may").onchange = tabla;
+  document.getElementById("tabla").addEventListener("click", e => {
+    const th = e.target.closest("th"); if (!th) return;
+    const k = th.dataset.k; orden = { k, dir: orden.k === k ? -orden.dir : (k === "n" ? 1 : -1) }; tabla();
+  });
+}).catch(e => document.getElementById("lede").textContent = "Error: " + e.message);
+</script>
+</body>
+</html>
