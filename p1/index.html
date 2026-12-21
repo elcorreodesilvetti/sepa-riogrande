@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1 · La canasta del mes — Río Grande</title>
+<style>
+  :root{--bg:#f6f4ef;--card:#fff;--ink:#1f2328;--ink2:#5b6168;--line:#e4e0d8;--acc:#2a6f4e;--good:#0aac23}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1100px;margin:0 auto;padding:16px}
+  header h1{font-size:26px;margin:8px 0 2px}
+  header p{margin:0;color:var(--ink2)}
+  .controles{display:flex;flex-wrap:wrap;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+  .controles label{display:flex;gap:6px;align-items:center;cursor:pointer}
+  .chip{display:inline-block;width:10px;height:10px;border-radius:3px}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+  .tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .tile .t{font-size:13px;color:var(--ink2);display:flex;gap:6px;align-items:center}
+  .tile .v{font-size:26px;font-weight:700;margin:2px 0}
+  .tile .s{font-size:12.5px;color:var(--ink2)}
+  .tile.mix{border:2px solid var(--acc)}
+  .tile.mix .v{color:var(--acc)}
+  .barras{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+  .barra{display:grid;grid-template-columns:150px 1fr 110px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+  .barra .b{height:16px;border-radius:0 4px 4px 0}
+  .barra .val{text-align:right;font-variant-numeric:tabular-nums}
+  h2{font-size:18px;margin:22px 0 8px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#efece5;font-size:12.5px;color:var(--ink2);font-weight:600;position:sticky;top:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.grupo td{background:#faf8f3;font-weight:700;color:var(--acc)}
+  tr.cat{cursor:pointer}
+  tr.cat:hover td{background:#fbfaf6}
+  .min{background:#e3f4e6;font-weight:700;border-radius:4px;padding:1px 4px}
+  input.qty{width:70px;padding:3px 5px;border:1px solid var(--line);border-radius:6px;font:inherit;text-align:right}
+  .det td{background:#fcfbf8;font-size:13px}
+  .det .op{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;margin:3px 0}
+  .muted{color:var(--ink2)}
+  .warn{color:#8a5a00}
+  .pie{margin:28px 0 10px;color:var(--ink2);font-size:12.5px}
+  .tabla-scroll{overflow-x:auto}
+  @media (max-width:640px){.barra{grid-template-columns:100px 1fr 90px}.oc{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🛒 La canasta del mes</h1>
+    <p>¿Cuánto cuesta llenar la heladera en Río Grande y dónde conviene? Precio más barato por kilo o litro en cada comercio, para una familia.</p>
+  </header>
+  <div id="aviso"></div>
+
+  <div class="controles" id="controles">
+    <span><b>Comercios:</b></span>
+    <span id="tiendasSel"></span>
+    <label>Personas en la casa
+      <select id="personas"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select>
+    </label>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+  <div class="barras" id="barras" aria-label="Total de la canasta por comercio"></div>
+  <p class="muted" id="notaComparable"></p>
+
+  <h2>Detalle por producto <span class="muted" style="font-size:13px;font-weight:400">(tocá una fila para ver qué producto se eligió en cada comercio; podés cambiar las cantidades)</span></h2>
+  <div class="tabla-scroll"><table id="tabla"></table></div>
+
+  <p class="muted" style="font-size:13px;margin-top:10px">Cantidades mensuales: <b>orientativas</b> (supuesto para 4 personas, escaladas según la cantidad de personas). El costo usa el producto más barato por kilo/litro de cada comercio, de cualquier marca, sin promociones. En los mayoristas el precio exige comprar el bulto: el desembolso real puede ser mayor que el costo mensual.</p>
+  <div id="pie"></div>
+</div>
+<script src="../comun.js"></script>
+<script>
+let DATA, sel = new Set(ORDEN_T), abiertas = new Set(), qtyCustom = {};
+const LS = "p1_qty";
+try { qtyCustom = JSON.parse(localStorage.getItem(LS) || "{}"); } catch (e) {}
+
+function factor() { return +document.getElementById("personas").value / 4; }
+function cats() {
+  return DATA.categorias.map(c => ({ ...c, qty: qtyCustom[c.id] != null ? qtyCustom[c.id] : c.qty }));
+}
+
+function render() {
+  const f = factor();
+  const lista = cats();
+  const ts = ORDEN_T.filter(t => sel.has(t));
+  const { porTienda, mixto } = costoCanasta(lista, ts, f);
+  // canasta comparable: sólo categorías presentes en todas las tiendas seleccionadas
+  const comparables = lista.filter(c => c.qty && ts.every(t => porTienda[t].items[c.id]));
+  const totComp = {};
+  ts.forEach(t => totComp[t] = comparables.reduce((s, c) => s + porTienda[t].items[c.id].costo, 0));
+  const totalCats = lista.filter(c => c.qty).length;
+
+  // tiles
+  let h = "";
+  ts.forEach(t => {
+    const pt = porTienda[t];
+    const cubre = totalCats - pt.faltan.length;
+    h += `<div class="tile"><div class="t"><span class="chip" style="background:${TIENDAS[t].c}"></span>${TIENDAS[t].n} <span class="muted">(${TIENDAS[t].tipo})</span></div>
+      <div class="v">${pesos(totComp[t])}</div>
+      <div class="s">canasta comparable (${comparables.length} productos)<br>Tiene ${cubre} de ${totalCats} productos de la lista</div></div>`;
+  });
+  const mixComp = comparables.reduce((s, c) => s + Math.min(...ts.map(t => porTienda[t].items[c.id].costo)), 0);
+  const peor = Math.max(...ts.map(t => totComp[t]));
+  h += `<div class="tile mix"><div class="t">✅ Combinando comercios</div><div class="v">${pesos(mixComp)}</div>
+    <div class="s">Ahorro frente al más caro: <b>${pesos(peor - mixComp)}</b> (${pct(-(peor - mixComp) / peor * 100)})</div></div>`;
+  document.getElementById("tiles").innerHTML = h;
+
+  // barras (una sola medida: total comparable)
+  const max = Math.max(...ts.map(t => totComp[t]), mixComp);
+  let b = "";
+  [...ts].sort((a, c) => totComp[a] - totComp[c]).forEach(t => {
+    b += `<div class="barra" title="${TIENDAS[t].n}: ${pesos(totComp[t])}"><span>${TIENDAS[t].n}</span>
+      <div class="b" style="width:${(totComp[t] / max * 100).toFixed(1)}%;background:${TIENDAS[t].c}"></div><span class="val">${pesos(totComp[t])}</span></div>`;
+  });
+  b += `<div class="barra" title="Combinando: ${pesos(mixComp)}"><span><b>Combinando</b></span>
+    <div class="b" style="width:${(mixComp / max * 100).toFixed(1)}%;background:#2a6f4e"></div><span class="val"><b>${pesos(mixComp)}</b></span></div>`;
+  document.getElementById("barras").innerHTML = `<div class="muted" style="font-size:13px">Total mensual de la canasta comparable (mismos ${comparables.length} productos en todos los comercios elegidos)</div>` + b;
+  const fuera = lista.filter(c => c.qty && !comparables.includes(c)).map(c => c.nombre);
+  document.getElementById("notaComparable").innerHTML = fuera.length
+    ? `Fuera de la comparación porque no están en todos los comercios elegidos: ${fuera.join(", ")}. (Los mayoristas casi no informan carne, verdura ni pan.)` : "";
+
+  // tabla
+  let th = `<thead><tr><th>Producto</th><th class="num">Cantidad/mes</th>${ts.map(t => `<th class="num"><span class="chip" style="background:${TIENDAS[t].c}"></span> ${TIENDAS[t].n}<br><span class="muted">por kg/L/u</span></th>`).join("")}<th class="num oc">Costo mes (más barato)</th></tr></thead><tbody>`;
+  let grupo = "";
+  lista.forEach(c => {
+    if (c.grupo !== grupo) { grupo = c.grupo; th += `<tr class="grupo"><td colspan="${ts.length + 3}">${grupo}</td></tr>`; }
+    const pps = ts.map(t => porTienda[t].items[c.id] ? porTienda[t].items[c.id].o.pp : null);
+    const vals = pps.filter(v => v != null);
+    const mn = vals.length ? Math.min(...vals) : null;
+    const mix = mixto.items[c.id];
+    th += `<tr class="cat" data-id="${c.id}"><td>${abiertas.has(c.id) ? "▾" : "▸"} ${c.nombre}</td>
+      <td class="num"><input class="qty" type="number" min="0" step="0.1" value="${+(c.qty).toFixed(2)}" data-id="${c.id}" aria-label="Cantidad de ${c.nombre}"> <span class="muted">${UNI[c.base]}${c.base === "u" || c.base === "m" ? "s" : ""}</span>${f !== 1 ? `<br><span class="muted" style="font-size:12px">× ${f.toFixed(2).replace(".", ",")} personas</span>` : ""}</td>
+      ${pps.map(v => `<td class="num">${v == null ? '<span class="muted">no informa</span>' : `<span class="${v === mn && vals.length > 1 ? "min" : ""}">${pesos(v)}</span>`}</td>`).join("")}
+      <td class="num oc">${c.qty ? (mix ? `${pesos(mix.costo)}<br><span class="muted" style="font-size:12px">${TIENDAS[mix.t].n}</span>` : "—") : '<span class="muted">no se incluye</span>'}</td></tr>`;
+    if (abiertas.has(c.id)) {
+      let d = "";
+      ts.forEach(t => {
+        const it = porTienda[t].items[c.id];
+        if (!it) { d += `<div class="op"><b>${TIENDAS[t].n}</b><span class="muted">No informa este producto</span></div>`; return; }
+        const o = it.o;
+        d += `<div class="op"><b>${TIENDAS[t].n}</b><span>${it.p.n} — <b>${pesos(o.p)}</b> c/u (${cantTxt(it.p.q, c.base)}) = <b>${pesos(o.pp)}${UNI_CORTA[c.base]}</b>
+          ${o.promo ? ` · <span class="warn">promo: ${pesos(o.promo)} (${o.ley || ""})</span>` : ""}
+          ${TIENDAS[t].tipo === "mayorista" ? `<br><span class="warn">${notaMayorista(t, o)}</span>` : ""}</span></div>`;
+      });
+      th += `<tr class="det"><td colspan="${ts.length + 3}">${d}<div class="muted" style="margin-top:4px">${c.resumen.n} productos de esta categoría en Río Grande. Mediana: ${pesos(c.resumen.mediana_pp)}${UNI_CORTA[c.base]}.</div></td></tr>`;
+    }
+  });
+  document.getElementById("tabla").innerHTML = th + "</tbody>";
+}
+
+function init() {
+  document.getElementById("aviso").innerHTML = bannerVerificacion(DATA.meta);
+  document.getElementById("pie").innerHTML = pie();
+  document.getElementById("tiendasSel").innerHTML = ORDEN_T.map(t =>
+    `<label><input type="checkbox" value="${t}" checked><span class="chip" style="background:${TIENDAS[t].c}"></span>${TIENDAS[t].n}</label>`).join(" ");
+  document.querySelectorAll("#tiendasSel input").forEach(i => i.addEventListener("change", () => {
+    i.checked ? sel.add(i.value) : sel.delete(i.value);
+    if (sel.size === 0) { sel.add(i.value); i.checked = true; }
+    render();
+  }));
+  document.getElementById("personas").addEventListener("change", render);
+  const tabla = document.getElementById("tabla");
+  tabla.addEventListener("click", e => {
+    if (e.target.tagName === "INPUT") return;
+    const tr = e.target.closest("tr.cat"); if (!tr) return;
+    const id = tr.dataset.id; abiertas.has(id) ? abiertas.delete(id) : abiertas.add(id); render();
+  });
+  tabla.addEventListener("change", e => {
+    if (!e.target.classList.contains("qty")) return;
+    qtyCustom[e.target.dataset.id] = Math.max(0, +e.target.value || 0);
+    localStorage.setItem(LS, JSON.stringify(qtyCustom)); render();
+  });
+  render();
+}
+cargar("canasta").then(d => { DATA = d; init(); }).catch(e => document.body.insertAdjacentHTML("afterbegin", `<p style="color:red">${e}</p>`));
+</script>
+</body>
+</html>

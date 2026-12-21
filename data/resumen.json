@@ -1,0 +1,3082 @@
+{
+ "meta": {
+  "ciudad": "Río Grande, Tierra del Fuego",
+  "fecha_minorista": "2026-12-20",
+  "fecha_mayorista": "2026-12-18",
+  "fuente": "SEPA — Precios Claros (Secretaría de Comercio). Datos abiertos CC-BY 4.0. datos.produccion.gob.ar",
+  "estado": "EN VERIFICACIÓN: precios oficiales SEPA aún no contrastados en góndola.",
+  "tiendas": {
+   "car": {
+    "nombre": "Carrefour",
+    "tipo": "minorista",
+    "id": "10"
+   },
+   "ano": {
+    "nombre": "La Anónima",
+    "tipo": "minorista",
+    "id": "2"
+   },
+   "dia": {
+    "nombre": "Diarco",
+    "tipo": "mayorista",
+    "id": "65"
+   },
+   "max": {
+    "nombre": "Maxiconsumo",
+    "tipo": "mayorista",
+    "id": "63"
+   }
+  },
+  "notas": [
+   "Diarco informa precios con IVA 21% en Río Grande (Maxiconsumo, sin IVA por el régimen fueguino). Qué precio cobra realmente Diarco está A CONFIRMAR.",
+   "Los mayoristas informan el precio por unidad comprando el bulto cerrado. Si el bulto es mayor a 1, hay que llevar el bulto entero.",
+   "Minorista del 20/12/2026; mayorista del 18/12/2026.",
+   "Cantidades mensuales de la canasta: orientativas para una familia de 4 (supuesto), editables."
+  ]
+ },
+ "stats": {
+  "filas_minorista": 50585,
+  "filas_mayorista": 5244
+ },
+ "errores": {
+  "dif_entre_comercios": 4,
+  "contenido_inconsistente": 16
+ },
+ "comparaciones": {
+  "car_ano": {
+   "n": 4040,
+   "mediana": 1.1,
+   "t2_mas_barato": 12.9
+  },
+  "ano_max": {
+   "n": 1827,
+   "mediana": -18.2,
+   "t2_mas_barato": 83.4
+  },
+  "car_max": {
+   "n": 2066,
+   "mediana": -14.3,
+   "t2_mas_barato": 79.8
+  },
+  "ano_dia": {
+   "n": 380,
+   "mediana": -15.9,
+   "t2_mas_barato": 82.6
+  },
+  "car_dia": {
+   "n": 424,
+   "mediana": -15.3,
+   "t2_mas_barato": 79.5
+  },
+  "max_dia": {
+   "n": 313,
+   "mediana": -1.5,
+   "t2_mas_barato": 52.4
+  }
+ },
+ "n_productos": 19274,
+ "n_sospechosos_catalogo": 37,
+ "promos": [
+  {
+   "e": "7791080001416",
+   "t": "car",
+   "n": "Repa. Toalla 38X58",
+   "p": 11990.0,
+   "promo": 1500.0,
+   "ley": "Promo A valida desde el 17/11/2026 hasta 31/01/2027",
+   "desc": 87.5,
+   "c": null
+  },
+  {
+   "e": "7797196023342",
+   "t": "car",
+   "n": "Portavela Vidrio Estrella",
+   "p": 3000.0,
+   "promo": 500.0,
+   "ley": "Promo A valida desde el 17/11/2026 hasta 31/01/2027",
+   "desc": 83.3,
+   "c": null
+  },
+  {
+   "e": "7791080001393",
+   "t": "car",
+   "n": "Repa. Lienzo 38X50",
+   "p": 8490.0,
+   "promo": 1500.0,
+   "ley": "Promo A valida desde el 17/11/2026 hasta 31/01/2027",
+   "desc": 82.3,
+   "c": null
+  },
+  {
+   "e": "3616475712163",
+   "t": "car",
+   "n": "Aspiradora Robot Eureka Ner200L",
+   "p": 239000.0,
+   "promo": 68390.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 27/12/2026",
+   "desc": 71.4,
+   "c": null
+  },
+  {
+   "e": "7799029039759",
+   "t": "car",
+   "n": "Acolchado Tex Basic 1 Pl",
+   "p": 49990.0,
+   "promo": 15000.0,
+   "ley": "Promo A valida desde el 24/11/2026 hasta 31/03/2027",
+   "desc": 70.0,
+   "c": null
+  },
+  {
+   "e": "7799029036345",
+   "t": "car",
+   "n": "Acolchado Tex Basic 1 Pl",
+   "p": 49990.0,
+   "promo": 15000.0,
+   "ley": "Promo A valida desde el 24/11/2026 hasta 31/03/2027",
+   "desc": 70.0,
+   "c": null
+  },
+  {
+   "e": "7500435252942",
+   "t": "ano",
+   "n": "Suavizante Conc Brisa De Verano Downy Bot x 350 ml",
+   "p": 3490.0,
+   "promo": 1047.0,
+   "ley": "70% de descuento con cualquier medio de pago - Vigencia: Desde el 19/12/2026 Hasta el 29/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 70.0,
+   "c": "suavizante"
+  },
+  {
+   "e": "7797003956290",
+   "t": "car",
+   "n": "Secarropas Cent Columbia Hts5503 5.5 kg Turquesa",
+   "p": 229000.0,
+   "promo": 69000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 69.9,
+   "c": null
+  },
+  {
+   "e": "7797003600018",
+   "t": "car",
+   "n": "Secarropas Por Calor Columbia Scp 6000",
+   "p": 229000.0,
+   "promo": 79000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 65.5,
+   "c": null
+  },
+  {
+   "e": "7790368296650",
+   "t": "car",
+   "n": "Horno Electrico Ultracom 36 L Uc36B",
+   "p": 169000.0,
+   "promo": 59000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 65.1,
+   "c": null
+  },
+  {
+   "e": "7791080001447",
+   "t": "car",
+   "n": "Repasador Multicolor Art 144",
+   "p": 13990.0,
+   "promo": 4900.0,
+   "ley": "Promo A valida desde el 17/11/2026 hasta 31/01/2027",
+   "desc": 65.0,
+   "c": null
+  },
+  {
+   "e": "7798366200877",
+   "t": "car",
+   "n": "Horno Electrico Daewoo 41 L Negro Dw 5094Ca 55 Con",
+   "p": 279000.0,
+   "promo": 99000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 64.5,
+   "c": null
+  },
+  {
+   "e": "7799029030923",
+   "t": "car",
+   "n": "Acolchado Tex Micro Lisos 1 1 2 Pl",
+   "p": 54690.0,
+   "promo": 19900.0,
+   "ley": "Promo A valida desde el 24/11/2026 hasta 31/03/2027",
+   "desc": 63.6,
+   "c": null
+  },
+  {
+   "e": "7770820250062",
+   "t": "car",
+   "n": "Acolchado Tex Micro Rayado Twin",
+   "p": 79990.0,
+   "promo": 29900.0,
+   "ley": "Promo A valida desde el 05/09/2026 hasta 31/12/2026",
+   "desc": 62.6,
+   "c": null
+  },
+  {
+   "e": "3616957985795",
+   "t": "car",
+   "n": "Radio Pocket Bluesky Bpr31",
+   "p": 29000.0,
+   "promo": 11000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 62.1,
+   "c": null
+  },
+  {
+   "e": "3616959279540",
+   "t": "car",
+   "n": "Adorno Herradura 6X17 Cm",
+   "p": 4990.0,
+   "promo": 1900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 61.9,
+   "c": null
+  },
+  {
+   "e": "3616959292617",
+   "t": "car",
+   "n": "Flor De Tela 17 Cm 4 Modelos",
+   "p": 4990.0,
+   "promo": 1900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 61.9,
+   "c": null
+  },
+  {
+   "e": "3616959292792",
+   "t": "car",
+   "n": "Arbol De Mesa Brillante 9X26 Cm 2 Modelos",
+   "p": 19990.0,
+   "promo": 7900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 60.5,
+   "c": null
+  },
+  {
+   "e": "7790368297329",
+   "t": "car",
+   "n": "Horno Electrico Ultracom 32 L Uc32N",
+   "p": 199000.0,
+   "promo": 79000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 60.3,
+   "c": null
+  },
+  {
+   "e": "7796885486727",
+   "t": "car",
+   "n": "Microondas Bgh 20 L Mec Blanco B120M20",
+   "p": 249000.0,
+   "promo": 99000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 60.2,
+   "c": null
+  },
+  {
+   "e": "3616479179054",
+   "t": "car",
+   "n": "Carretilla 3 Ruedas Carrefour Aluminio",
+   "p": 169999.0,
+   "promo": 69900.0,
+   "ley": "Promo A valida desde el 08/09/2026 hasta 31/12/2026",
+   "desc": 58.9,
+   "c": null
+  },
+  {
+   "e": "7791113001567",
+   "t": "car",
+   "n": "Dulce Membrillo Pouch Emeth x 500 g",
+   "p": 4720.0,
+   "promo": 1990.0,
+   "ley": "Promo A valida desde el 26/11/2026 hasta 03/01/2027",
+   "desc": 57.8,
+   "c": null
+  },
+  {
+   "e": "3614613013615",
+   "t": "car",
+   "n": "Juego De Tubos Carrefour 52Pzas",
+   "p": 69990.0,
+   "promo": 29900.0,
+   "ley": "Promo A valida desde el 26/11/2026 hasta 31/12/2026",
+   "desc": 57.3,
+   "c": null
+  },
+  {
+   "e": "0050875828995",
+   "t": "car",
+   "n": "Horno Electrico B D Silver 43 L To4500 Ar",
+   "p": 279000.0,
+   "promo": 119000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 57.3,
+   "c": null
+  },
+  {
+   "e": "7799029047822",
+   "t": "car",
+   "n": "Acolchado Tex Tusor Con Corderito Liso King",
+   "p": 229990.0,
+   "promo": 99900.0,
+   "ley": "Promo A valida desde el 05/09/2026 hasta 31/12/2026",
+   "desc": 56.6,
+   "c": null
+  },
+  {
+   "e": "3616959278895",
+   "t": "car",
+   "n": "Arbol Deco Carrefour Panal 35 Cm Azul",
+   "p": 17900.0,
+   "promo": 7900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 55.9,
+   "c": null
+  },
+  {
+   "e": "7799003450990",
+   "t": "car",
+   "n": "Bufanda Lisa Hombre",
+   "p": 9990.0,
+   "promo": 4490.0,
+   "ley": "Promo A valida desde el 24/11/2026 hasta 31/03/2027",
+   "desc": 55.1,
+   "c": null
+  },
+  {
+   "e": "7799029047853",
+   "t": "car",
+   "n": "Acolchado Tex Tusor Con Corderito Liso 2 1 2 Pl",
+   "p": 199990.0,
+   "promo": 89900.0,
+   "ley": "Promo A valida desde el 05/09/2026 hasta 31/12/2026",
+   "desc": 55.0,
+   "c": null
+  },
+  {
+   "e": "7796941328886",
+   "t": "car",
+   "n": "Smart Tv 43 Tcl Android Fhd L43S5400",
+   "p": 609000.0,
+   "promo": 275000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 54.8,
+   "c": null
+  },
+  {
+   "e": "3617702266053",
+   "t": "car",
+   "n": "Parlante Poss 50W Trolley Speaker",
+   "p": 209000.0,
+   "promo": 99000.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 24/12/2026",
+   "desc": 52.6,
+   "c": null
+  },
+  {
+   "e": "3617702266060",
+   "t": "car",
+   "n": "Parlante Poss 20W Rgb Speaker",
+   "p": 179000.0,
+   "promo": 85000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 52.5,
+   "c": null
+  },
+  {
+   "e": "3616959280546",
+   "t": "car",
+   "n": "Adorno Flatwoodn Rockng 10X11 Cm",
+   "p": 3990.0,
+   "promo": 1900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 52.4,
+   "c": null
+  },
+  {
+   "e": "7798095221037",
+   "t": "car",
+   "n": "Aceite Con Citronella Para Exterior Free Air x 500",
+   "p": 14500.0,
+   "promo": 6900.0,
+   "ley": "Promo A valida desde el 02/12/2026 hasta 31/01/2027",
+   "desc": 52.4,
+   "c": null
+  },
+  {
+   "e": "7791113001543",
+   "t": "car",
+   "n": "Dulce De Batata Pouch Emeth x 500 g",
+   "p": 4160.0,
+   "promo": 1990.0,
+   "ley": "Promo A valida desde el 26/11/2026 hasta 03/01/2027",
+   "desc": 52.2,
+   "c": null
+  },
+  {
+   "e": "7791113001550",
+   "t": "car",
+   "n": "Dulce De Batata C Chocolate Pouch Emeth x 500 g",
+   "p": 4160.0,
+   "promo": 1990.0,
+   "ley": "Promo A valida desde el 26/11/2026 hasta 03/01/2027",
+   "desc": 52.2,
+   "c": null
+  },
+  {
+   "e": "7798060610101",
+   "t": "car",
+   "n": "Queso Camembert Emperador x 200 g",
+   "p": 14600.0,
+   "promo": 6990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 52.1,
+   "c": null
+  },
+  {
+   "e": "7798016680288",
+   "t": "car",
+   "n": "Lavarropas Semi Codini 10 kg C Bombas Silent 4054",
+   "p": 269000.0,
+   "promo": 129000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 52.0,
+   "c": null
+  },
+  {
+   "e": "3616959279700",
+   "t": "car",
+   "n": "Bochas Transpa 6Cm 3 Mod",
+   "p": 3900.0,
+   "promo": 1900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 51.3,
+   "c": null
+  },
+  {
+   "e": "7798005293048",
+   "t": "car",
+   "n": "Display Box Briilante Liso Satinado Liso 40Mm",
+   "p": 7990.0,
+   "promo": 3900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 51.2,
+   "c": null
+  },
+  {
+   "e": "7797026960779",
+   "t": "car",
+   "n": "Auricular Vincha Bt Stromberg Mod Suad Naranja",
+   "p": 59000.0,
+   "promo": 29000.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 31/12/2026",
+   "desc": 50.8,
+   "c": null
+  },
+  {
+   "e": "3616180400232",
+   "t": "car",
+   "n": "Auricular In Ear Poss Psintm11Wh 18 C Cable C Mic",
+   "p": 9900.0,
+   "promo": 4900.0,
+   "ley": "Promo A valida desde el 09/10/2026 hasta 31/12/2026",
+   "desc": 50.5,
+   "c": null
+  },
+  {
+   "e": "7798118961995",
+   "t": "car",
+   "n": "Secarropas Por Calor Axel Ax 3000",
+   "p": 159000.0,
+   "promo": 79000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 50.3,
+   "c": null
+  },
+  {
+   "e": "4895229167216",
+   "t": "car",
+   "n": "Torre Philips Tax2000 00",
+   "p": 299999.0,
+   "promo": 149000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 50.3,
+   "c": null
+  },
+  {
+   "e": "7799029038394",
+   "t": "car",
+   "n": "Frazada Polar Tex Basic Lisa King",
+   "p": 39990.0,
+   "promo": 19900.0,
+   "ley": "Promo A valida desde el 24/11/2026 hasta 31/03/2027",
+   "desc": 50.2,
+   "c": null
+  },
+  {
+   "e": "7796885482491",
+   "t": "car",
+   "n": "Horno Electrico Bgh 30 L Airfry Spiedo Negro",
+   "p": 299000.0,
+   "promo": 149000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 50.2,
+   "c": null
+  },
+  {
+   "e": "7799029048164",
+   "t": "car",
+   "n": "Acolchado Tex Basic Ekos 1 Pl",
+   "p": 59990.0,
+   "promo": 29900.0,
+   "ley": "Promo A valida desde el 05/09/2026 hasta 31/12/2026",
+   "desc": 50.2,
+   "c": null
+  },
+  {
+   "e": "7702201869037",
+   "t": "car",
+   "n": "Gorro Forrado Unisex",
+   "p": 3990.0,
+   "promo": 1990.0,
+   "ley": "Promo A valida desde el 24/11/2026 hasta 31/03/2027",
+   "desc": 50.1,
+   "c": null
+  },
+  {
+   "e": "7791337007253",
+   "t": "ano",
+   "n": "Leche Chocolatada Cindor Tetra X1 Lt",
+   "p": 9900.0,
+   "promo": 4950.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7791337007260",
+   "t": "ano",
+   "n": "Leche Chocolatada Uat Cindor Tetra X200 Cc",
+   "p": 3500.0,
+   "promo": 1750.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798001972",
+   "t": "ano",
+   "n": "Cerveza Varied 24.7Km Ipa Patagonia Lata x 473 ml",
+   "p": 5550.0,
+   "promo": 2775.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7798383575132",
+   "t": "car",
+   "n": "Pulsera Inteligente Health H1 Plata",
+   "p": 49999.0,
+   "promo": 24999.0,
+   "ley": "Promo A valida desde el 28/11/2026 hasta 31/12/2026",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798010882",
+   "t": "ano",
+   "n": "Cerveza Ipa Ow Vera Patagonia x 730 ml",
+   "p": 7850.0,
+   "promo": 3925.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798002399",
+   "t": "ano",
+   "n": "Cerveza Varied 24.7Km Ipa C Sauco Patagonia x 730C",
+   "p": 7850.0,
+   "promo": 3925.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7798383575118",
+   "t": "car",
+   "n": "Pulsera Inteligente Health H1 Azul",
+   "p": 49999.0,
+   "promo": 24999.0,
+   "ley": "Promo A valida desde el 28/11/2026 hasta 31/12/2026",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798002351",
+   "t": "ano",
+   "n": "Cerveza Variedades Amber Lager Patagonia x 730 ml",
+   "p": 7850.0,
+   "promo": 3925.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7798383575125",
+   "t": "car",
+   "n": "Pulsera Inteligente Health H1 Negro",
+   "p": 49999.0,
+   "promo": 24999.0,
+   "ley": "Promo A valida desde el 28/11/2026 hasta 31/12/2026",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7799029048089",
+   "t": "car",
+   "n": "Acolchado Infantil Tex Damero 1 1 2",
+   "p": 89990.0,
+   "promo": 44990.0,
+   "ley": "Promo A valida desde el 29/10/2026 hasta 31/12/2026",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7798383575149",
+   "t": "car",
+   "n": "Pulsera Inteligente Health H1 Rosa",
+   "p": 49999.0,
+   "promo": 24999.0,
+   "ley": "Promo A valida desde el 28/11/2026 hasta 31/12/2026",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7799029042094",
+   "t": "car",
+   "n": "Cobertor Tex Basic Micro Est 1 Pl Matelasse",
+   "p": 44990.0,
+   "promo": 22490.0,
+   "ley": "Promo A valida desde el 16/12/2026 hasta 01/01/2027",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "3616958294469",
+   "t": "car",
+   "n": "Manta Tex Basic 120X160",
+   "p": 15990.0,
+   "promo": 7990.0,
+   "ley": "Promo A valida desde el 29/10/2026 hasta 31/12/2026",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798001927",
+   "t": "ano",
+   "n": "Cerveza Lata Km.24.7 Pack X6, Patagonia, 2838 ml",
+   "p": 33100.0,
+   "promo": 16550.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798001934",
+   "t": "ano",
+   "n": "Cerveza Amber Lager Six Pack, Patagonia, 2838 ml",
+   "p": 33100.0,
+   "promo": 16550.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798002566",
+   "t": "ano",
+   "n": "Cerveza Amber Lager Lata, Patagonia, 473 ml",
+   "p": 5550.0,
+   "promo": 2775.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798003945",
+   "t": "ano",
+   "n": "Cerveza Vera Ipa Six Pack, Patagonia, 2838 ml",
+   "p": 33100.0,
+   "promo": 16550.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798015009",
+   "t": "ano",
+   "n": "Cerveza Lager Del Sur Lata, Patagonia, 473 ml",
+   "p": 5550.0,
+   "promo": 2775.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798015016",
+   "t": "ano",
+   "n": "Cerveza Lager Del Sur Sixpack, Patagonia, 2838 ml",
+   "p": 33100.0,
+   "promo": 16550.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798015023",
+   "t": "ano",
+   "n": "Cerveza Lager Del Sur, Patagonia, 730 ml",
+   "p": 7850.0,
+   "promo": 3925.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7792798003938",
+   "t": "ano",
+   "n": "Cerveza Vera Ipa Lata, Patagonia, 473 ml",
+   "p": 5550.0,
+   "promo": 2775.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7798061192057",
+   "t": "ano",
+   "n": "Salsa Basilico, Oliovita, 340 g",
+   "p": 5050.0,
+   "promo": 2525.0,
+   "ley": "50% de descuento con cualquier medio de pago - Vigencia: Desde el 02/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "7798061192064",
+   "t": "ano",
+   "n": "Salsa Oliva, Oliovita, 340 g",
+   "p": 5050.0,
+   "promo": 2525.0,
+   "ley": "50% de descuento con cualquier medio de pago - Vigencia: Desde el 02/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 50.0,
+   "c": null
+  },
+  {
+   "e": "0711719567974",
+   "t": "car",
+   "n": "Ps5 Marvels Spiderman 2 Lat",
+   "p": 179000.0,
+   "promo": 89999.0,
+   "ley": "Promo A valida desde el 02/12/2026 hasta 24/12/2026",
+   "desc": 49.7,
+   "c": null
+  },
+  {
+   "e": "3616952857387",
+   "t": "car",
+   "n": "Cafetera Express Mandine Inox Mec1450 22 L",
+   "p": 293000.0,
+   "promo": 149000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 49.1,
+   "c": null
+  },
+  {
+   "e": "7799111678439",
+   "t": "car",
+   "n": "Torre Noblex 94Mnx1600",
+   "p": 519000.0,
+   "promo": 267000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 48.6,
+   "c": null
+  },
+  {
+   "e": "7791720036747",
+   "t": "car",
+   "n": "Queso Gouda En Trozo x 200 g Bulnez",
+   "p": 6380.0,
+   "promo": 3290.0,
+   "ley": "Promo A valida desde el 07/12/2026 hasta 27/12/2026",
+   "desc": 48.4,
+   "c": null
+  },
+  {
+   "e": "7791720044568",
+   "t": "car",
+   "n": "Jamon Crudo Feteado x 150 g Bulnez",
+   "p": 8700.0,
+   "promo": 4500.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 31/12/2026",
+   "desc": 48.3,
+   "c": null
+  },
+  {
+   "e": "7909569498033",
+   "t": "car",
+   "n": "Airfryer Electrolux Expert Vaporcrisp 7 L Eaf180.",
+   "p": 385900.0,
+   "promo": 199900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 48.2,
+   "c": null
+  },
+  {
+   "e": "3617702005348",
+   "t": "car",
+   "n": "Auricular In Ear Poss Pskp04 25 C Mic Type C",
+   "p": 19000.0,
+   "promo": 9900.0,
+   "ley": "Promo A valida desde el 09/10/2026 hasta 31/12/2026",
+   "desc": 47.9,
+   "c": null
+  },
+  {
+   "e": "5055374716236",
+   "t": "car",
+   "n": "Auricular Bt Earbud Motorola Buds065 Negro",
+   "p": 54999.0,
+   "promo": 29000.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 31/12/2026",
+   "desc": 47.3,
+   "c": null
+  },
+  {
+   "e": "6925281975271",
+   "t": "car",
+   "n": "Torre Jbl Party Box Ultimate",
+   "p": 4299000.0,
+   "promo": 2271000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 47.2,
+   "c": null
+  },
+  {
+   "e": "7790653062137",
+   "t": "car",
+   "n": "Smart Tv 55 Lg Qned 55Qned80Sra",
+   "p": 2259000.0,
+   "promo": 1197000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 47.0,
+   "c": null
+  },
+  {
+   "e": "4548736140646",
+   "t": "car",
+   "n": "Torre De Sonido Sony Srs Xv900",
+   "p": 2499000.0,
+   "promo": 1327000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 46.9,
+   "c": null
+  },
+  {
+   "e": "7799029048126",
+   "t": "car",
+   "n": "Acolchado Tex Basic Ekos 2 Pl",
+   "p": 74990.0,
+   "promo": 39900.0,
+   "ley": "Promo A valida desde el 05/09/2026 hasta 31/12/2026",
+   "desc": 46.8,
+   "c": null
+  },
+  {
+   "e": "7798005293055",
+   "t": "car",
+   "n": "Display Box Briilante Liso Satinado Liso 50Mm",
+   "p": 7290.0,
+   "promo": 3900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 46.5,
+   "c": null
+  },
+  {
+   "e": "7796962000044",
+   "t": "car",
+   "n": "Smart Tv 50 Jvc Googletv 4K 91 L 50Da71252A",
+   "p": 831000.0,
+   "promo": 451000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 45.7,
+   "c": null
+  },
+  {
+   "e": "7798016680264",
+   "t": "car",
+   "n": "Lavarropas Semi Codini 10 kg Silent 4052 6 Prog",
+   "p": 219000.0,
+   "promo": 119000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 45.7,
+   "c": null
+  },
+  {
+   "e": "7798111356675",
+   "t": "car",
+   "n": "Parlante Aiwa Aw P180",
+   "p": 199000.0,
+   "promo": 109000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 45.2,
+   "c": null
+  },
+  {
+   "e": "7790079016103",
+   "t": "car",
+   "n": "Jamon Cocido Feteado Paladini x 200 g",
+   "p": 10820.0,
+   "promo": 5999.0,
+   "ley": "Promo A valida desde el 06/12/2026 hasta 31/12/2026",
+   "desc": 44.6,
+   "c": null
+  },
+  {
+   "e": "7799029048065",
+   "t": "car",
+   "n": "Acolchado Tex Micro Lisos 1 1 2 Pl",
+   "p": 89990.0,
+   "promo": 49900.0,
+   "ley": "Promo A valida desde el 05/09/2026 hasta 31/12/2026",
+   "desc": 44.5,
+   "c": null
+  },
+  {
+   "e": "7796885402758",
+   "t": "car",
+   "n": "Smart Tv 50 Bgh Android 4K Pne040275",
+   "p": 887000.0,
+   "promo": 493000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 44.4,
+   "c": null
+  },
+  {
+   "e": "3616959279663",
+   "t": "car",
+   "n": "Bocha Blanca C Pluma 5X15Cm",
+   "p": 6990.0,
+   "promo": 3900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 44.2,
+   "c": null
+  },
+  {
+   "e": "3616959279373",
+   "t": "car",
+   "n": "Adorno Arbol 3D 6X11 Cm",
+   "p": 6990.0,
+   "promo": 3900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 44.2,
+   "c": null
+  },
+  {
+   "e": "7795323775348",
+   "t": "car",
+   "n": "Leche Fluida Infantil Et 3 Nutrilon Brik x 200 ml",
+   "p": 3300.0,
+   "promo": 1841.4,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 21/12/2026",
+   "desc": 44.2,
+   "c": null
+  },
+  {
+   "e": "7798060610088",
+   "t": "car",
+   "n": "Queso Brie Emperador x 100 g",
+   "p": 8740.0,
+   "promo": 4900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 43.9,
+   "c": null
+  },
+  {
+   "e": "7791324157534",
+   "t": "car",
+   "n": "Galletitas Rellenas C Mgue Mini Pitusas x 120 g",
+   "p": 2300.0,
+   "promo": 1290.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 27/12/2026",
+   "desc": 43.9,
+   "c": null
+  },
+  {
+   "e": "7791324157084",
+   "t": "car",
+   "n": "Galletitas Rell Vainilla Mouse Mini Pitusas x 160 g",
+   "p": 2300.0,
+   "promo": 1290.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 27/12/2026",
+   "desc": 43.9,
+   "c": null
+  },
+  {
+   "e": "7791324157466",
+   "t": "car",
+   "n": "Galletitas Rell Vain Frutil Mini Pitusas x 160 g",
+   "p": 2300.0,
+   "promo": 1290.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 27/12/2026",
+   "desc": 43.9,
+   "c": null
+  },
+  {
+   "e": "7791324157664",
+   "t": "car",
+   "n": "Galletitas Con Chips Chocolate Parnor x 120 g",
+   "p": 2300.0,
+   "promo": 1290.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 27/12/2026",
+   "desc": 43.9,
+   "c": null
+  },
+  {
+   "e": "7791324157022",
+   "t": "car",
+   "n": "Galletitas Rell Vain Mini Pitusas Bolsa x 160 g",
+   "p": 2300.0,
+   "promo": 1290.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 27/12/2026",
+   "desc": 43.9,
+   "c": null
+  },
+  {
+   "e": "7791324157046",
+   "t": "car",
+   "n": "Galletitas Chocolate Rell Vain Mini Pitusas x 160 g",
+   "p": 2300.0,
+   "promo": 1290.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 27/12/2026",
+   "desc": 43.9,
+   "c": null
+  },
+  {
+   "e": "7790368296124",
+   "t": "car",
+   "n": "Horno Electrico Ultracom 45 L Uc45",
+   "p": 229000.0,
+   "promo": 129000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 43.7,
+   "c": null
+  },
+  {
+   "e": "7791113005947",
+   "t": "car",
+   "n": "Dulce De Membrillo Bandeja Emeth x 500 g",
+   "p": 4410.0,
+   "promo": 2490.0,
+   "ley": "Promo A valida desde el 26/11/2026 hasta 03/01/2027",
+   "desc": 43.5,
+   "c": null
+  },
+  {
+   "e": "3616959279472",
+   "t": "car",
+   "n": "Puntal Estrella Magic Forest 15X21 Cm",
+   "p": 13990.0,
+   "promo": 7900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 43.5,
+   "c": null
+  },
+  {
+   "e": "7791113005749",
+   "t": "car",
+   "n": "Dulce De Batata Bandeja Emeth x 500 g",
+   "p": 4410.0,
+   "promo": 2490.0,
+   "ley": "Promo A valida desde el 26/11/2026 hasta 03/01/2027",
+   "desc": 43.5,
+   "c": null
+  },
+  {
+   "e": "7791113005930",
+   "t": "car",
+   "n": "Dulce De Batata C Choc Bandeja Emeth x 500 g",
+   "p": 4410.0,
+   "promo": 2490.0,
+   "ley": "Promo A valida desde el 26/11/2026 hasta 03/01/2027",
+   "desc": 43.5,
+   "c": null
+  },
+  {
+   "e": "3614610776964",
+   "t": "car",
+   "n": "Taladro Percutor Carrefour 500W 220V 13Mm",
+   "p": 69999.0,
+   "promo": 39900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 43.0,
+   "c": null
+  },
+  {
+   "e": "2507579000007",
+   "t": "car",
+   "n": "Suprema Congelada x Kg",
+   "p": 13500.0,
+   "promo": 7690.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 43.0,
+   "c": "pechuga"
+  },
+  {
+   "e": "7799029053199",
+   "t": "car",
+   "n": "Cubrecama Tex Home Rayas Queen Campo",
+   "p": 69900.0,
+   "promo": 39900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 42.9,
+   "c": null
+  },
+  {
+   "e": "2509634000007",
+   "t": "car",
+   "n": "Calamar Congelado x Kg ( Consolidador)",
+   "p": 13990.0,
+   "promo": 7990.0,
+   "ley": "Promo A valida desde el 08/12/2026 hasta 22/12/2026",
+   "desc": 42.9,
+   "c": null
+  },
+  {
+   "e": "7798419634215",
+   "t": "car",
+   "n": "Jabonera Suka Poliresina Blanco Bamboo",
+   "p": 15750.0,
+   "promo": 8990.0,
+   "ley": "Promo A valida desde el 28/11/2026 hasta 31/03/2027",
+   "desc": 42.9,
+   "c": null
+  },
+  {
+   "e": "2509963000006",
+   "t": "car",
+   "n": "Queso Sardo Silvia Fraccionado x Kg",
+   "p": 39850.0,
+   "promo": 22999.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 42.3,
+   "c": null
+  },
+  {
+   "e": "7791324156926",
+   "t": "car",
+   "n": "Galletitas C Chips Suavecitas Par Nor x 140 g",
+   "p": 1900.0,
+   "promo": 1100.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 27/12/2026",
+   "desc": 42.1,
+   "c": null
+  },
+  {
+   "e": "7790742363206",
+   "t": "car",
+   "n": "Leche Uat Parc Desc Fort 2% La Seren Sima Edge 1 L",
+   "p": 3400.0,
+   "promo": 1970.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 42.1,
+   "c": null
+  },
+  {
+   "e": "7791324156919",
+   "t": "car",
+   "n": "Galletita Mini Mantecas Par Nor Bolsa x 170 g",
+   "p": 1900.0,
+   "promo": 1100.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 27/12/2026",
+   "desc": 42.1,
+   "c": null
+  },
+  {
+   "e": "7790742363107",
+   "t": "car",
+   "n": "Leche Uat Parc Desc Fort 1% La Serenisima Edge 1 L",
+   "p": 3400.0,
+   "promo": 1970.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 42.1,
+   "c": null
+  },
+  {
+   "e": "7790742363008",
+   "t": "car",
+   "n": "Leche Uat Entera Fort 3% La Serenisima Edge 1 L",
+   "p": 3400.0,
+   "promo": 1970.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 42.1,
+   "c": "leche"
+  },
+  {
+   "e": "7798375610490",
+   "t": "car",
+   "n": "Jamon Cocido Feteado Don Jose x 200 g",
+   "p": 4309.0,
+   "promo": 2499.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 42.0,
+   "c": null
+  },
+  {
+   "e": "2509703000006",
+   "t": "car",
+   "n": "Jamon Cocido Lario x Kg",
+   "p": 28080.0,
+   "promo": 16299.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 42.0,
+   "c": null
+  },
+  {
+   "e": "7790742167309",
+   "t": "car",
+   "n": "Queso Danbo Feteado Light La Seren Sima 150 g",
+   "p": 6850.0,
+   "promo": 3979.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 41.9,
+   "c": null
+  },
+  {
+   "e": "2505261000007",
+   "t": "car",
+   "n": "Mozzarella La Paulina Horma x Kg",
+   "p": 21320.0,
+   "promo": 12379.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 41.9,
+   "c": null
+  },
+  {
+   "e": "7798111357580",
+   "t": "car",
+   "n": "Auriculares Vincha Bluetooth Aw Avb502C.",
+   "p": 49900.0,
+   "promo": 29000.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 31/12/2026",
+   "desc": 41.9,
+   "c": null
+  },
+  {
+   "e": "7795947005135",
+   "t": "car",
+   "n": "Sandwich Triple Miga J Q P Negro El Mercado x 3 Un",
+   "p": 6490.0,
+   "promo": 3779.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 41.8,
+   "c": null
+  },
+  {
+   "e": "7795947005128",
+   "t": "car",
+   "n": "Sandwich Triple Miga Jq P Blanco El Mercado x 3Uni",
+   "p": 6490.0,
+   "promo": 3779.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 41.8,
+   "c": null
+  },
+  {
+   "e": "7796962993575",
+   "t": "car",
+   "n": "Smart Tv 55 Noblex Android 4K 91Dk55X7500",
+   "p": 998000.0,
+   "promo": 584000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 41.5,
+   "c": null
+  },
+  {
+   "e": "3616181801892",
+   "t": "car",
+   "n": "Rotomartillo Carrefour 800W 220V",
+   "p": 169999.0,
+   "promo": 99900.0,
+   "ley": "Promo A valida desde el 07/10/2026 hasta 31/12/2026",
+   "desc": 41.2,
+   "c": null
+  },
+  {
+   "e": "3616957596076",
+   "t": "car",
+   "n": "Valijas De Tela 55 Cm 4 Ruedas Negro Mexico",
+   "p": 67990.0,
+   "promo": 39990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 41.2,
+   "c": null
+  },
+  {
+   "e": "3616957596106",
+   "t": "car",
+   "n": "Valijas De Tela 55 Cm 4 Ruedas Roja Mexico",
+   "p": 67990.0,
+   "promo": 39990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 41.2,
+   "c": null
+  },
+  {
+   "e": "7799029048034",
+   "t": "car",
+   "n": "Acolchado Tex Micro Lisos 2 1 2 Pl",
+   "p": 109990.0,
+   "promo": 64990.0,
+   "ley": "Promo A valida desde el 24/11/2026 hasta 31/03/2027",
+   "desc": 40.9,
+   "c": null
+  },
+  {
+   "e": "6932391933633",
+   "t": "car",
+   "n": "Auricular Cable Gamer Marvo Hg 8959 Blanco",
+   "p": 49000.0,
+   "promo": 29000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 40.8,
+   "c": null
+  },
+  {
+   "e": "6932391930052",
+   "t": "car",
+   "n": "Micr Fono Gaming Marvo Mic 06",
+   "p": 49000.0,
+   "promo": 29000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 40.8,
+   "c": null
+  },
+  {
+   "e": "3616957596052",
+   "t": "car",
+   "n": "Valijas De Tela 77 Cm 4 Ruedas Negro Mexico",
+   "p": 96990.0,
+   "promo": 57990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 40.2,
+   "c": null
+  },
+  {
+   "e": "3616957596083",
+   "t": "car",
+   "n": "Valijas De Tela 77 Cm 4 Ruedas Roja Mexico",
+   "p": 96990.0,
+   "promo": 57990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 40.2,
+   "c": null
+  },
+  {
+   "e": "3616957585940",
+   "t": "car",
+   "n": "Parlante Poss Pspts600",
+   "p": 259000.0,
+   "promo": 155000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 40.2,
+   "c": null
+  },
+  {
+   "e": "3616958180205",
+   "t": "car",
+   "n": "Tablet 10 Netgreen 4Gb 64Gb M11Qf8",
+   "p": 249000.0,
+   "promo": 149000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 40.2,
+   "c": null
+  },
+  {
+   "e": "7799029053212",
+   "t": "car",
+   "n": "Cubrecama Tex Home Rayas Twin Campo",
+   "p": 49900.0,
+   "promo": 29900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 40.1,
+   "c": null
+  },
+  {
+   "e": "4548736157477",
+   "t": "car",
+   "n": "Parlante Sony Ult10 Negro",
+   "p": 299000.0,
+   "promo": 179000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 40.1,
+   "c": null
+  },
+  {
+   "e": "7790387120370",
+   "t": "car",
+   "n": "Botella Termica Mate Listo Taragui x 1 Uni",
+   "p": 4389.0,
+   "promo": 2633.4,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 21/12/2026",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "3616952858285",
+   "t": "car",
+   "n": "Teclado C Cable Poss Psk313Bk Negro",
+   "p": 15000.0,
+   "promo": 9000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7792798999866",
+   "t": "ano",
+   "n": "Cerveza Rubia Andes Origen Lata x 473 ml",
+   "p": 3650.0,
+   "promo": 2190.0,
+   "ley": "40% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7796885402833",
+   "t": "car",
+   "n": "Smart Tv 50 Sharp 4K Pne040283",
+   "p": 854000.0,
+   "promo": 512000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7792798002320",
+   "t": "ano",
+   "n": "Cerveza Negra Andes Origen x 473 ml",
+   "p": 3900.0,
+   "promo": 2340.0,
+   "ley": "40% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7792798002726",
+   "t": "ano",
+   "n": "Cerveza Origen Ipa Andes Lata x 473 ml",
+   "p": 3900.0,
+   "promo": 2340.0,
+   "ley": "40% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7792798992317",
+   "t": "ano",
+   "n": "Cerveza Roja Andes Origen x 473 ml",
+   "p": 3900.0,
+   "promo": 2340.0,
+   "ley": "40% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7802500100876",
+   "t": "car",
+   "n": "Mochila Escolar Love Owen",
+   "p": 45990.0,
+   "promo": 27590.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7792798001712",
+   "t": "ano",
+   "n": "Cerveza Rubia Lata Six Pack, Andes Origen, 2838 ml",
+   "p": 21850.0,
+   "promo": 13110.0,
+   "ley": "40% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7792798002337",
+   "t": "ano",
+   "n": "Cerveza Mendocina Roja Lata X6U, Andes Origen, 2838 ml",
+   "p": 23200.0,
+   "promo": 13920.0,
+   "ley": "40% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7792798002344",
+   "t": "ano",
+   "n": "Cerveza Negra Lata Six Pack, Andes Origen, 2838 ml",
+   "p": 23200.0,
+   "promo": 13920.0,
+   "ley": "40% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7792798002788",
+   "t": "ano",
+   "n": "Cerveza Ipa Andina Lata X6U, Andes Origen, 2838 ml",
+   "p": 23200.0,
+   "promo": 13920.0,
+   "ley": "40% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7792798014934",
+   "t": "ano",
+   "n": "Cerveza Rubia Oro Lata, Andes Origen, 473 ml",
+   "p": 3650.0,
+   "promo": 2190.0,
+   "ley": "40% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "7792798014958",
+   "t": "ano",
+   "n": "Cerveza Rubia Oro Six Pack, Andes Origen, 2838 ml",
+   "p": 21850.0,
+   "promo": 13110.0,
+   "ley": "40% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 40.0,
+   "c": null
+  },
+  {
+   "e": "2509259000000",
+   "t": "car",
+   "n": "Queso Por Salut Fracc Silvia Redu En Grasa x Kg",
+   "p": 19760.0,
+   "promo": 11900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 39.8,
+   "c": null
+  },
+  {
+   "e": "7792489490207",
+   "t": "car",
+   "n": "Individual Tusor Natural Home",
+   "p": 3990.0,
+   "promo": 2400.0,
+   "ley": "Promo A valida desde el 24/11/2026 hasta 31/03/2027",
+   "desc": 39.8,
+   "c": null
+  },
+  {
+   "e": "3616957596069",
+   "t": "car",
+   "n": "Valijas De Tela 66.5 Cm 4 Ruedas Negro Mexico",
+   "p": 82990.0,
+   "promo": 49990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 39.8,
+   "c": null
+  },
+  {
+   "e": "3616957596090",
+   "t": "car",
+   "n": "Valijas De Tela 66.5 Cm 4 Ruedas Roja Mexico",
+   "p": 82990.0,
+   "promo": 49990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 39.8,
+   "c": null
+  },
+  {
+   "e": "7791720024195",
+   "t": "car",
+   "n": "Jabon Tocador Antibacterial Carrefour 3 x 90 g",
+   "p": 3450.0,
+   "promo": 2090.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 39.4,
+   "c": "jabon_tocador"
+  },
+  {
+   "e": "3616475715812",
+   "t": "car",
+   "n": "Sandwichera Mandine 3 En 1 Mswpm800 21 L",
+   "p": 91800.0,
+   "promo": 55900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 39.1,
+   "c": null
+  },
+  {
+   "e": "6900458613583",
+   "t": "car",
+   "n": "Bastones De Surimi x 250 g",
+   "p": 4900.0,
+   "promo": 2990.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 31/12/2026",
+   "desc": 39.0,
+   "c": null
+  },
+  {
+   "e": "3616181755669",
+   "t": "car",
+   "n": "Espejo Carrefour Home Smart 120 x 30 Cm",
+   "p": 25990.0,
+   "promo": 15900.0,
+   "ley": "Promo A valida desde el 20/11/2026 hasta 31/12/2026",
+   "desc": 38.8,
+   "c": null
+  },
+  {
+   "e": "7790625009955",
+   "t": "car",
+   "n": "Salamin Picado Fino Atm Lario x 130 g",
+   "p": 7830.0,
+   "promo": 4800.0,
+   "ley": "Promo A valida desde el 12/12/2026 hasta 31/12/2026",
+   "desc": 38.7,
+   "c": null
+  },
+  {
+   "e": "7790625009962",
+   "t": "car",
+   "n": "Salamin Picado Grueso Atm x 130 g",
+   "p": 7830.0,
+   "promo": 4800.0,
+   "ley": "Promo A valida desde el 12/12/2026 hasta 31/12/2026",
+   "desc": 38.7,
+   "c": null
+  },
+  {
+   "e": "7798091700796",
+   "t": "car",
+   "n": "Vent Turbo 16 Indelplas 60W Negro Iv16",
+   "p": 65000.0,
+   "promo": 39900.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 31/12/2026",
+   "desc": 38.6,
+   "c": null
+  },
+  {
+   "e": "3616958742977",
+   "t": "car",
+   "n": "Valija Rigida New York Crf 64Cm Abs 8W Nav",
+   "p": 129990.0,
+   "promo": 79990.0,
+   "ley": "Promo A valida desde el 12/08/2026 hasta 31/12/2026",
+   "desc": 38.5,
+   "c": null
+  },
+  {
+   "e": "3616958742885",
+   "t": "car",
+   "n": "Valija Rigida New York Crf 64Cm Abs 8W Blk",
+   "p": 129990.0,
+   "promo": 79990.0,
+   "ley": "Promo A valida desde el 12/08/2026 hasta 31/12/2026",
+   "desc": 38.5,
+   "c": null
+  },
+  {
+   "e": "3616959278611",
+   "t": "car",
+   "n": "Arbol De Papel Marfil 20 Cm",
+   "p": 7900.0,
+   "promo": 4900.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 31/12/2026",
+   "desc": 38.0,
+   "c": null
+  },
+  {
+   "e": "3616959278871",
+   "t": "car",
+   "n": "Arbol De Papel Azu 20 Cm",
+   "p": 7900.0,
+   "promo": 4900.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 31/12/2026",
+   "desc": 38.0,
+   "c": null
+  },
+  {
+   "e": "3617702284781",
+   "t": "car",
+   "n": "Plancha A Vapor Carrefour Home Hsi2600.",
+   "p": 89900.0,
+   "promo": 55900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 37.8,
+   "c": null
+  },
+  {
+   "e": "2627756000009",
+   "t": "car",
+   "n": "Funda Portanotebook 27X35Cm Negro Bert",
+   "p": 19200.0,
+   "promo": 11990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 37.6,
+   "c": null
+  },
+  {
+   "e": "7794377085533",
+   "t": "car",
+   "n": "Cereal Cubierto Con Chocolate Semiamargo x 150 g",
+   "p": 8000.0,
+   "promo": 4999.0,
+   "ley": "Promo A valida desde el 14/12/2026 hasta 21/12/2026",
+   "desc": 37.5,
+   "c": null
+  },
+  {
+   "e": "3615004657029",
+   "t": "car",
+   "n": "Cafetera De Filtro Bluesky Mod Bcm2025 18 L",
+   "p": 47800.0,
+   "promo": 29900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 37.4,
+   "c": null
+  },
+  {
+   "e": "2670680000003",
+   "t": "car",
+   "n": "Nueces Peladas x 100 g.",
+   "p": 5249.0,
+   "promo": 3299.0,
+   "ley": "Promo A valida desde el 14/12/2026 hasta 21/12/2026",
+   "desc": 37.1,
+   "c": null
+  },
+  {
+   "e": "2511001000008",
+   "t": "car",
+   "n": "Cuadril Pul x Kg",
+   "p": 26900.0,
+   "promo": 16990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 24/12/2026",
+   "desc": 36.8,
+   "c": null
+  },
+  {
+   "e": "7798366206305",
+   "t": "car",
+   "n": "Auricular Tws Daewoo Polar Negro Plateado Dw Pl431",
+   "p": 45900.0,
+   "promo": 29000.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 31/12/2026",
+   "desc": 36.8,
+   "c": null
+  },
+  {
+   "e": "7799048186403",
+   "t": "car",
+   "n": "Canguro Inst Everlast",
+   "p": 62990.0,
+   "promo": 39900.0,
+   "ley": "Promo A valida desde el 14/12/2026 hasta 30/03/2027",
+   "desc": 36.7,
+   "c": null
+  },
+  {
+   "e": "7798419634208",
+   "t": "car",
+   "n": "Vaso Porta Cepillos Suka Poliresina Blanco Bamboo",
+   "p": 15750.0,
+   "promo": 9990.0,
+   "ley": "Promo A valida desde el 28/11/2026 hasta 31/03/2027",
+   "desc": 36.6,
+   "c": null
+  },
+  {
+   "e": "3615004456813",
+   "t": "car",
+   "n": "Aspiradora Bluesky S Bolsa 1200W Bvc1200 18 L",
+   "p": 90231.0,
+   "promo": 57190.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 27/12/2026",
+   "desc": 36.6,
+   "c": null
+  },
+  {
+   "e": "3616475069472",
+   "t": "car",
+   "n": "Teclado Inal Poss 2.4Ghz Pskey530Bk Negro",
+   "p": 25000.0,
+   "promo": 15900.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 36.4,
+   "c": null
+  },
+  {
+   "e": "2507384000001",
+   "t": "car",
+   "n": "Pollo Congelado",
+   "p": 4690.0,
+   "promo": 2989.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 21/12/2026",
+   "desc": 36.3,
+   "c": "pollo"
+  },
+  {
+   "e": "7791822623937",
+   "t": "car",
+   "n": "Vaso Carrefour Home 400 ml Arcos",
+   "p": 2190.0,
+   "promo": 1400.0,
+   "ley": "Promo A valida desde el 03/12/2026 hasta 31/12/2026",
+   "desc": 36.1,
+   "c": null
+  },
+  {
+   "e": "7791822623920",
+   "t": "car",
+   "n": "Vaso Carrefour Home 400 ml Arcos Gr",
+   "p": 2190.0,
+   "promo": 1400.0,
+   "ley": "Promo A valida desde el 03/12/2026 hasta 31/12/2026",
+   "desc": 36.1,
+   "c": null
+  },
+  {
+   "e": "8721038200737",
+   "t": "car",
+   "n": "Combo Philips 2000 Series Wired Mouse And Keyboard",
+   "p": 24900.0,
+   "promo": 15900.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 36.1,
+   "c": null
+  },
+  {
+   "e": "2600690000007",
+   "t": "car",
+   "n": "Bolso Matero 40X22X11 Cm Melange",
+   "p": 31100.0,
+   "promo": 19990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 35.7,
+   "c": null
+  },
+  {
+   "e": "3616958742984",
+   "t": "car",
+   "n": "Valija Rigida New York Crf 74Cm Abs 8W Nav",
+   "p": 139990.0,
+   "promo": 89990.0,
+   "ley": "Promo A valida desde el 12/08/2026 hasta 31/12/2026",
+   "desc": 35.7,
+   "c": null
+  },
+  {
+   "e": "3616958742892",
+   "t": "car",
+   "n": "Valija Rigida New York Crf 74Cm Abs 8W Blk",
+   "p": 139990.0,
+   "promo": 89990.0,
+   "ley": "Promo A valida desde el 12/08/2026 hasta 31/12/2026",
+   "desc": 35.7,
+   "c": null
+  },
+  {
+   "e": "2600699000008",
+   "t": "car",
+   "n": "Bolso Matero 40X22X11 Cm Negro",
+   "p": 31100.0,
+   "promo": 19990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 35.7,
+   "c": null
+  },
+  {
+   "e": "2506185000005",
+   "t": "car",
+   "n": "Quesos Gruyere Cuna La Estancia De Oro x Kg",
+   "p": 46480.0,
+   "promo": 29990.0,
+   "ley": "Promo A valida desde el 16/12/2026 hasta 25/12/2026",
+   "desc": 35.5,
+   "c": null
+  },
+  {
+   "e": "7503034665557",
+   "t": "car",
+   "n": "Auricular Vincha Bt Dekkin Rosa He 032Pi",
+   "p": 44900.0,
+   "promo": 29000.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 31/12/2026",
+   "desc": 35.4,
+   "c": null
+  },
+  {
+   "e": "7797411210243",
+   "t": "car",
+   "n": "Cubierta Firestone 175 65R14 82T F600",
+   "p": 139000.0,
+   "promo": 89900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 35.3,
+   "c": null
+  },
+  {
+   "e": "7791720044353",
+   "t": "car",
+   "n": "Salame Milan Feteado x 150 g Bulnez",
+   "p": 4339.0,
+   "promo": 2810.0,
+   "ley": "Promo A valida desde el 16/12/2026 hasta 31/12/2026",
+   "desc": 35.2,
+   "c": null
+  },
+  {
+   "e": "7794377085113",
+   "t": "car",
+   "n": "Pasa De Uva Con Chocolate",
+   "p": 7700.0,
+   "promo": 4999.0,
+   "ley": "Promo A valida desde el 14/12/2026 hasta 21/12/2026",
+   "desc": 35.1,
+   "c": null
+  },
+  {
+   "e": "9351521039118",
+   "t": "car",
+   "n": "Monitor 32 Qhd K32Qm",
+   "p": 399000.0,
+   "promo": 259000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 35.1,
+   "c": null
+  },
+  {
+   "e": "7798156721322",
+   "t": "car",
+   "n": "Alimento Perros Carrefour Razas Med Gde x 15 kg",
+   "p": 43900.0,
+   "promo": 28500.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 35.1,
+   "c": null
+  },
+  {
+   "e": "7791720044346",
+   "t": "car",
+   "n": "Mortadela Feteada x 150 g Bulnez",
+   "p": 2449.0,
+   "promo": 1590.0,
+   "ley": "Promo A valida desde el 16/12/2026 hasta 31/12/2026",
+   "desc": 35.1,
+   "c": null
+  },
+  {
+   "e": "7790895640025",
+   "t": "ano",
+   "n": "Isotonica Mountain Blast Powerade Pet x 500 ml",
+   "p": 3750.0,
+   "promo": 2437.5,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7790742141705",
+   "t": "ano",
+   "n": "Crema Uat P Cocinar La Serenisima Tetra Brik 330 ml",
+   "p": 5800.0,
+   "promo": 3770.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 01/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7794626014949",
+   "t": "car",
+   "n": "Toalla Femenina Kotex Esencial x 16 Uni",
+   "p": 4900.0,
+   "promo": 3185.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337010772",
+   "t": "ano",
+   "n": "Yogur Desc Batido Vainilla Caramel Ser Pro+ 175 g",
+   "p": 4450.0,
+   "promo": 2892.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7790895648687",
+   "t": "ano",
+   "n": "Isotonica Uva Powerade Pet x 500 ml",
+   "p": 2850.0,
+   "promo": 1852.5,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7790895640032",
+   "t": "ano",
+   "n": "Isotonica Naranja Powerade Pet x 500 ml",
+   "p": 3750.0,
+   "promo": 2437.5,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337010765",
+   "t": "ano",
+   "n": "Yogur Desc Bebible Banana Ser Pro+ Bot X190 Gr",
+   "p": 4450.0,
+   "promo": 2892.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337009677",
+   "t": "ano",
+   "n": "Yogur Desc Batido Frutos Rojos Ser Pro+ 175 g",
+   "p": 4450.0,
+   "promo": 2892.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337061491",
+   "t": "ano",
+   "n": "Queso Crema Clasico Casancrem Pote x 500 g",
+   "p": 11450.0,
+   "promo": 7442.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7790895006104",
+   "t": "ano",
+   "n": "Isotonica Frutas Tropicales Powerade Pet x 995 ml",
+   "p": 5500.0,
+   "promo": 3575.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7290113764439",
+   "t": "car",
+   "n": "Maquina Gasificadora De Agua Sodastream Art Black",
+   "p": 174499.0,
+   "promo": 113425.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7290113764422",
+   "t": "car",
+   "n": "Maquina Gasificadora De Agua Sodastream Art White",
+   "p": 174499.0,
+   "promo": 113425.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7790895006029",
+   "t": "ano",
+   "n": "Isotonica Mountain Blast Powerade Pet x 995 ml",
+   "p": 5500.0,
+   "promo": 3575.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7790742625304",
+   "t": "ano",
+   "n": "Dulce De Leche Clasico La Serenisima x 400 g",
+   "p": 4900.0,
+   "promo": 3185.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 01/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": "ddl"
+  },
+  {
+   "e": "7790895641183",
+   "t": "ano",
+   "n": "Isotonica Frutas Tropicales Powerade Pet x 500 ml",
+   "p": 3750.0,
+   "promo": 2437.5,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7290113763784",
+   "t": "car",
+   "n": "Maquina Gasificadora De Agua Sodastream Terra Negr",
+   "p": 139699.0,
+   "promo": 90805.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337061361",
+   "t": "ano",
+   "n": "Queso Crema Clasico Casancrem x 290 g",
+   "p": 7400.0,
+   "promo": 4810.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337061385",
+   "t": "ano",
+   "n": "Queso Crema Light Casancrem x 290 g",
+   "p": 7400.0,
+   "promo": 4810.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7790895006036",
+   "t": "ano",
+   "n": "Isotonica Manzana Powerade Pet x 995 ml",
+   "p": 5500.0,
+   "promo": 3575.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337060944",
+   "t": "ano",
+   "n": "Queso Crema Light Sin Sal Casancrem Pote x 290 g",
+   "p": 7400.0,
+   "promo": 4810.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "8681317006736",
+   "t": "car",
+   "n": "Set Hermeticos Carrefour Home x 3 Uni",
+   "p": 19990.0,
+   "promo": 12990.0,
+   "ley": "Promo A valida desde el 09/10/2026 hasta 07/01/2027",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337009820",
+   "t": "ano",
+   "n": "Yogur Desc Bebib Frut Y Arand Ser Pro+ Bot X190 Gr",
+   "p": 4450.0,
+   "promo": 2892.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337009660",
+   "t": "ano",
+   "n": "Yogur Descremado Batido Natural Ser Pro+ 175 g",
+   "p": 4450.0,
+   "promo": 2892.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337061507",
+   "t": "ano",
+   "n": "Queso Crema Balance Casancrem Pote x 500 g",
+   "p": 11450.0,
+   "promo": 7442.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7790742141101",
+   "t": "ano",
+   "n": "Crema La Serenisima Uat Tetra Top 330 ml",
+   "p": 6100.0,
+   "promo": 3965.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 01/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7791337939813",
+   "t": "ano",
+   "n": "Yogur Desc Bebible Vainilla Ser Pro+ Bot X190 Gr",
+   "p": 4450.0,
+   "promo": 2892.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 26/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7790895640018",
+   "t": "ano",
+   "n": "Isotonica Manzana Powerade Pet x 500 ml",
+   "p": 3750.0,
+   "promo": 2437.5,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7290116741901",
+   "t": "car",
+   "n": "Maquina Gasificadora De Agua Sodastream E Duo",
+   "p": 302499.0,
+   "promo": 196625.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7790895651649",
+   "t": "ano",
+   "n": "Bebida Mountain Blast Zero.-, Powerade, 500 ml",
+   "p": 3250.0,
+   "promo": 2112.5,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7792798005970",
+   "t": "ano",
+   "n": "Cerveza X6U, Brahma, 2838 ml",
+   "p": 18300.0,
+   "promo": 11895.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7792798013487",
+   "t": "ano",
+   "n": "Cerveza Sin Alcohol Lata, Stella Artois, 473 ml",
+   "p": 3550.0,
+   "promo": 2307.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7792798013494",
+   "t": "ano",
+   "n": "Cerveza Sin Alcohol X6U, Stella Artois, 2838 ml",
+   "p": 21200.0,
+   "promo": 13780.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7792798015153",
+   "t": "ano",
+   "n": "Cerveza Con Limon Pack, Brahma, 2838 ml",
+   "p": 18300.0,
+   "promo": 11895.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7792798015177",
+   "t": "ano",
+   "n": "Cerveza Con Pomelo Pack, Brahma, 2838 ml",
+   "p": 18300.0,
+   "promo": 11895.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7793147572242",
+   "t": "ano",
+   "n": "Cerveza Lata Six Pack, Grolsch, 2838 ml",
+   "p": 25600.0,
+   "promo": 16640.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 01/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7793147572877",
+   "t": "ano",
+   "n": "Cerveza Ipa Six Pack, Grolsch, 2838 ml",
+   "p": 26850.0,
+   "promo": 17452.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 01/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7792798013838",
+   "t": "ano",
+   "n": "Cerveza Lata, Brahma, 473 ml",
+   "p": 3050.0,
+   "promo": 1982.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7792798015146",
+   "t": "ano",
+   "n": "Cerveza Con Pomelo Lata, Brahma, 473 ml",
+   "p": 3050.0,
+   "promo": 1982.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7793147572846",
+   "t": "ano",
+   "n": "Cerveza Ipa Lata, Grolsch, 473 ml",
+   "p": 4500.0,
+   "promo": 2925.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 01/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "7792798015122",
+   "t": "ano",
+   "n": "Cerveza Con Limon Lata, Brahma, 473 ml",
+   "p": 3050.0,
+   "promo": 1982.5,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 17/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": null
+  },
+  {
+   "e": "3616958819877",
+   "t": "car",
+   "n": "Botella Carrefour Home 500 ml",
+   "p": 22900.0,
+   "promo": 14900.0,
+   "ley": "Promo A valida desde el 03/12/2026 hasta 31/12/2026",
+   "desc": 34.9,
+   "c": null
+  },
+  {
+   "e": "3615004485943",
+   "t": "car",
+   "n": "Exprimidor Bluesky Bcj302R 18 L",
+   "p": 39800.0,
+   "promo": 25900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 34.9,
+   "c": null
+  },
+  {
+   "e": "3616959284483",
+   "t": "car",
+   "n": "Cortabarba Recargable Nalk Rey Nrbt900 24 L",
+   "p": 45900.0,
+   "promo": 29900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 34.9,
+   "c": null
+  },
+  {
+   "e": "7890254486209",
+   "t": "car",
+   "n": "Toalla De Bano 500 g Karsten Unika N",
+   "p": 25900.0,
+   "promo": 16900.0,
+   "ley": "Promo A valida desde el 10/12/2026 hasta 31/12/2026",
+   "desc": 34.7,
+   "c": null
+  },
+  {
+   "e": "7798419631566",
+   "t": "car",
+   "n": "Jabonera Suka Poliresina Arena Base Bamboo",
+   "p": 13774.0,
+   "promo": 8990.0,
+   "ley": "Promo A valida desde el 28/11/2026 hasta 31/03/2027",
+   "desc": 34.7,
+   "c": null
+  },
+  {
+   "e": "3617702751627",
+   "t": "car",
+   "n": "Bola De Diamante 8 Cm As4",
+   "p": 2900.0,
+   "promo": 1900.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 31/12/2026",
+   "desc": 34.5,
+   "c": null
+  },
+  {
+   "e": "4710268259367",
+   "t": "car",
+   "n": "Parlantes Genius Sp U125 Usb Blk 9367",
+   "p": 29000.0,
+   "promo": 19000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 34.5,
+   "c": null
+  },
+  {
+   "e": "3616959279533",
+   "t": "car",
+   "n": "Bocha Cuadriculada 6 Cm 2 Modelos",
+   "p": 2900.0,
+   "promo": 1900.0,
+   "ley": "Promo A valida desde el 11/11/2026 hasta 31/12/2026",
+   "desc": 34.5,
+   "c": null
+  },
+  {
+   "e": "3617702751009",
+   "t": "car",
+   "n": "Bolas Plasticas 8 Cm. 6 Mod",
+   "p": 2900.0,
+   "promo": 1900.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 31/12/2026",
+   "desc": 34.5,
+   "c": null
+  },
+  {
+   "e": "2510997000009",
+   "t": "car",
+   "n": "Bola De Lomo Pul x Kg",
+   "p": 22900.0,
+   "promo": 14990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 24/12/2026",
+   "desc": 34.5,
+   "c": "nalga"
+  },
+  {
+   "e": "7798103300327",
+   "t": "car",
+   "n": "Zapatilla Maxi x 1 Mt.",
+   "p": 18300.0,
+   "promo": 11999.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 34.4,
+   "c": null
+  },
+  {
+   "e": "6925777803378",
+   "t": "car",
+   "n": "Lavavajillas S.Mesada Candy Inv Cp8F9Ffa Antracita",
+   "p": 759000.0,
+   "promo": 499000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 34.3,
+   "c": null
+  },
+  {
+   "e": "7798159715106",
+   "t": "car",
+   "n": "Queso Feteado Danbo Classic x 200 g S",
+   "p": 6810.0,
+   "promo": 4490.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 34.1,
+   "c": null
+  },
+  {
+   "e": "7798159719593",
+   "t": "car",
+   "n": "Queso Feteado Tybo Classic x 200 g.",
+   "p": 6810.0,
+   "promo": 4490.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 34.1,
+   "c": null
+  },
+  {
+   "e": "2509912000002",
+   "t": "car",
+   "n": "Queso Provoleta El Vaquero Fracc",
+   "p": 39270.0,
+   "promo": 25900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 34.0,
+   "c": null
+  },
+  {
+   "e": "7793260000493",
+   "t": "car",
+   "n": "Set Green House Escobillon Con Cabo",
+   "p": 8790.0,
+   "promo": 5800.0,
+   "ley": "Promo A valida desde el 02/11/2026 hasta 04/01/2027",
+   "desc": 34.0,
+   "c": null
+  },
+  {
+   "e": "3616479416760",
+   "t": "car",
+   "n": "Hidrolavadora Carrefour Anlu 70 105 Bar 1650 W",
+   "p": 179999.0,
+   "promo": 119000.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 31/12/2026",
+   "desc": 33.9,
+   "c": null
+  },
+  {
+   "e": "7790625000303",
+   "t": "car",
+   "n": "Salame Mil N Picado Fino Feteado Lario x 150 g",
+   "p": 6870.0,
+   "promo": 4540.0,
+   "ley": "Promo A valida desde el 12/12/2026 hasta 31/12/2026",
+   "desc": 33.9,
+   "c": null
+  },
+  {
+   "e": "0050875001589",
+   "t": "car",
+   "n": "Aspiradora Black Decker C Bolsa Vcbd1600 Ar",
+   "p": 179000.0,
+   "promo": 118490.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 27/12/2026",
+   "desc": 33.8,
+   "c": null
+  },
+  {
+   "e": "3616959284513",
+   "t": "car",
+   "n": "Aspiradora De Mano Carrefour Home Hrv75 25 L",
+   "p": 79900.0,
+   "promo": 52900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 33.8,
+   "c": null
+  },
+  {
+   "e": "7790070431370",
+   "t": "car",
+   "n": "Pochoclos Sal Marina Gallo Snacks x 60 g",
+   "p": 3400.0,
+   "promo": 2253.3,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 21/12/2026",
+   "desc": 33.7,
+   "c": null
+  },
+  {
+   "e": "7796885483276",
+   "t": "car",
+   "n": "Horno Electrico Bgh 30 L Grill Mec Duo Bhe30M23N",
+   "p": 149000.0,
+   "promo": 99000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 33.6,
+   "c": null
+  },
+  {
+   "e": "3616959284568",
+   "t": "car",
+   "n": "Aspiradora Stick 2 En 1 Klindo Kvcm296 24 L",
+   "p": 209000.0,
+   "promo": 139000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 33.5,
+   "c": null
+  },
+  {
+   "e": "3613865876887",
+   "t": "car",
+   "n": "Maletin De Herramientas Carrefour 28Pzas",
+   "p": 59999.0,
+   "promo": 39900.0,
+   "ley": "Promo A valida desde el 26/11/2026 hasta 31/12/2026",
+   "desc": 33.5,
+   "c": null
+  },
+  {
+   "e": "7896398331931",
+   "t": "car",
+   "n": "Wok Carrefour Home Con Mango 28Cm",
+   "p": 29900.0,
+   "promo": 19890.0,
+   "ley": "Promo A valida desde el 28/11/2026 hasta 31/03/2027",
+   "desc": 33.5,
+   "c": null
+  },
+  {
+   "e": "7799048185628",
+   "t": "car",
+   "n": "Pantalon Everlast Frisa",
+   "p": 59990.0,
+   "promo": 39900.0,
+   "ley": "Promo A valida desde el 14/12/2026 hasta 30/03/2027",
+   "desc": 33.5,
+   "c": null
+  },
+  {
+   "e": "3616182383793",
+   "t": "car",
+   "n": "Torre Poss 400W Rms Psbtst410",
+   "p": 449000.0,
+   "promo": 299000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "2509886000008",
+   "t": "car",
+   "n": "Bondiola Congelada Br x Kg",
+   "p": 11990.0,
+   "promo": 7990.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 31/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "7797678020395",
+   "t": "car",
+   "n": "Notebook Exo 14 Cel N4020 4Gb 128Ssd T56 Xr2",
+   "p": 299000.0,
+   "promo": 199000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "0198828486035",
+   "t": "car",
+   "n": "Impresora Multifuncion Hp Deskjet 2975 Wi Fi",
+   "p": 299000.0,
+   "promo": 199000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "3614610777282",
+   "t": "car",
+   "n": "Minitorno Crf Con Accesorios",
+   "p": 104999.0,
+   "promo": 69900.0,
+   "ley": "Promo A valida desde el 17/11/2026 hasta 31/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "2511010000006",
+   "t": "car",
+   "n": "Roast Beef Pul x Kg",
+   "p": 19500.0,
+   "promo": 12990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 24/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "2511007000002",
+   "t": "car",
+   "n": "Paleta Pul x Kg",
+   "p": 19500.0,
+   "promo": 12990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 24/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "2506785000009",
+   "t": "car",
+   "n": "Bondiola Congelada Compl.",
+   "p": 11990.0,
+   "promo": 7990.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 31/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "0883314712162",
+   "t": "car",
+   "n": "Plato Hondo Diwali Granit 20 Cm",
+   "p": 8990.0,
+   "promo": 5990.0,
+   "ley": "Promo A valida desde el 20/08/2026 hasta 31/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "7797009249198",
+   "t": "car",
+   "n": "Calefon Universal Autom 14 L Csu146 Ace",
+   "p": 599000.0,
+   "promo": 399000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "2509435000008",
+   "t": "car",
+   "n": "Pepino x Kg (T)",
+   "p": 4490.0,
+   "promo": 2990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 21/12/2026",
+   "desc": 33.4,
+   "c": null
+  },
+  {
+   "e": "7798136926303",
+   "t": "car",
+   "n": "Trapo De Piso Bulnez Cos Gris",
+   "p": 1800.0,
+   "promo": 1200.0,
+   "ley": "Promo A valida desde el 30/11/2026 hasta 31/12/2026",
+   "desc": 33.3,
+   "c": null
+  },
+  {
+   "e": "3615004452525",
+   "t": "car",
+   "n": "Anafe Electrico Bluesky Bhp303 18 L 2 Hornallas",
+   "p": 70640.0,
+   "promo": 47190.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 27/12/2026",
+   "desc": 33.2,
+   "c": null
+  },
+  {
+   "e": "3616958849799",
+   "t": "car",
+   "n": "Airfryer Mandine 6 L Maf6L1600 24 L",
+   "p": 159800.0,
+   "promo": 106990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 33.0,
+   "c": null
+  },
+  {
+   "e": "7796962000402",
+   "t": "car",
+   "n": "Smart Tv 43 Noblex Roku Fhd Db43X3100",
+   "p": 499999.0,
+   "promo": 335000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 33.0,
+   "c": null
+  },
+  {
+   "e": "7790070418340",
+   "t": "car",
+   "n": "Alfajor Arroz Marroc Chocoarroz 6 x 22 g",
+   "p": 10200.0,
+   "promo": 6860.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 21/12/2026",
+   "desc": 32.7,
+   "c": null
+  },
+  {
+   "e": "4895229116627",
+   "t": "car",
+   "n": "Radio De Bolsillo Philips Am Fm Tar1506 00",
+   "p": 49000.0,
+   "promo": 33000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 32.7,
+   "c": null
+  },
+  {
+   "e": "0614143298486",
+   "t": "car",
+   "n": "Mozzarella Silvia Cilindro x 250 g",
+   "p": 5930.0,
+   "promo": 3999.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 31/12/2026",
+   "desc": 32.6,
+   "c": null
+  },
+  {
+   "e": "7797358924593",
+   "t": "car",
+   "n": "Toalla De Bano Cannon 70X140",
+   "p": 24990.0,
+   "promo": 16900.0,
+   "ley": "Promo A valida desde el 22/10/2026 hasta 31/12/2026",
+   "desc": 32.4,
+   "c": null
+  },
+  {
+   "e": "7909569485354",
+   "t": "car",
+   "n": "Plancha A Vapor Electrolux Esi10",
+   "p": 92900.0,
+   "promo": 62999.0,
+   "ley": "Promo A valida desde el 10/12/2026 hasta 27/12/2026",
+   "desc": 32.2,
+   "c": null
+  },
+  {
+   "e": "7790625001171",
+   "t": "car",
+   "n": "Jam N Cocido Feteado Lario x 150 g",
+   "p": 5190.0,
+   "promo": 3520.0,
+   "ley": "Promo A valida desde el 12/12/2026 hasta 31/12/2026",
+   "desc": 32.2,
+   "c": null
+  },
+  {
+   "e": "2650991000008",
+   "t": "car",
+   "n": "Pasas De Uva x 170 g",
+   "p": 2939.0,
+   "promo": 1999.0,
+   "ley": "Promo A valida desde el 14/12/2026 hasta 21/12/2026",
+   "desc": 32.0,
+   "c": null
+  },
+  {
+   "e": "2506181000009",
+   "t": "car",
+   "n": "Queso Pategras La Estancia De Oro x Kg",
+   "p": 27710.0,
+   "promo": 18900.0,
+   "ley": "Promo A valida desde el 16/12/2026 hasta 25/12/2026",
+   "desc": 31.8,
+   "c": null
+  },
+  {
+   "e": "7890250100734",
+   "t": "car",
+   "n": "Mochila Escolar Owen Futbol",
+   "p": 43990.0,
+   "promo": 29990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 07/01/2027",
+   "desc": 31.8,
+   "c": null
+  },
+  {
+   "e": "2510996000000",
+   "t": "car",
+   "n": "Bife De Chorizo Pul x Kg",
+   "p": 29200.0,
+   "promo": 19990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 24/12/2026",
+   "desc": 31.5,
+   "c": null
+  },
+  {
+   "e": "7798419630057",
+   "t": "car",
+   "n": "Set Bano Suka x 4 Portacepillo Dispenser Jabonera",
+   "p": 23280.0,
+   "promo": 15990.0,
+   "ley": "Promo A valida desde el 28/11/2026 hasta 31/03/2027",
+   "desc": 31.3,
+   "c": null
+  },
+  {
+   "e": "7790625000648",
+   "t": "car",
+   "n": "Leberwurst Lario x 200 g",
+   "p": 3190.0,
+   "promo": 2190.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 31.3,
+   "c": null
+  },
+  {
+   "e": "7791720031582",
+   "t": "car",
+   "n": "Queso Tybo Fetado x 150 g Bulnez",
+   "p": 5090.0,
+   "promo": 3499.0,
+   "ley": "Promo A valida desde el 01/12/2026 hasta 31/12/2026",
+   "desc": 31.3,
+   "c": null
+  },
+  {
+   "e": "7799048177340",
+   "t": "car",
+   "n": "Buzo Ancho Frisa Everlast Dm",
+   "p": 57990.0,
+   "promo": 39900.0,
+   "ley": "Promo A valida desde el 24/10/2026 hasta 31/12/2026",
+   "desc": 31.2,
+   "c": null
+  },
+  {
+   "e": "7798419631559",
+   "t": "car",
+   "n": "Vaso Porta Cepillo Suka Poliresina Arena Bamboo",
+   "p": 14500.0,
+   "promo": 9990.0,
+   "ley": "Promo A valida desde el 28/11/2026 hasta 31/03/2027",
+   "desc": 31.1,
+   "c": null
+  },
+  {
+   "e": "2506689000006",
+   "t": "car",
+   "n": "Queso Gouda Don Atilio x Kg.",
+   "p": 26070.0,
+   "promo": 17999.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 31/12/2026",
+   "desc": 31.0,
+   "c": null
+  },
+  {
+   "e": "7890254486216",
+   "t": "car",
+   "n": "Toalla De Rostro 500 g Karsten Unika N",
+   "p": 12900.0,
+   "promo": 8900.0,
+   "ley": "Promo A valida desde el 10/12/2026 hasta 31/01/2027",
+   "desc": 31.0,
+   "c": null
+  },
+  {
+   "e": "8721038200744",
+   "t": "car",
+   "n": "Combo Philips 3000 Series Wireless Mouse And Keyb",
+   "p": 42000.0,
+   "promo": 29000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 31.0,
+   "c": null
+  },
+  {
+   "e": "2510277000002",
+   "t": "car",
+   "n": "Jamon Cocido Trozado x Kg Bulnez",
+   "p": 9990.0,
+   "promo": 6900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 31/12/2026",
+   "desc": 30.9,
+   "c": null
+  },
+  {
+   "e": "0884938509503",
+   "t": "car",
+   "n": "Parlantes Pionner 6X9 90W Mod Ts A6968S",
+   "p": 199000.0,
+   "promo": 138000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 30.7,
+   "c": null
+  },
+  {
+   "e": "7796825000150",
+   "t": "car",
+   "n": "Termotanque Electrico Senorial 90 L Alta Rec Tts 9",
+   "p": 719000.0,
+   "promo": 499000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 30.6,
+   "c": null
+  },
+  {
+   "e": "7796962000204",
+   "t": "car",
+   "n": "Smart Tv 55 Lg 4K Nanocell 55Nano80Tsa",
+   "p": 999000.0,
+   "promo": 694000.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
+   "desc": 30.5,
+   "c": null
+  },
+  {
+   "e": "2695709000000",
+   "t": "car",
+   "n": "Bolsa De Residuos Bulnez 50X70Cm Plana X10",
+   "p": 2300.0,
+   "promo": 1600.0,
+   "ley": "Promo A valida desde el 05/11/2026 hasta 04/01/2027",
+   "desc": 30.4,
+   "c": null
+  },
+  {
+   "e": "7798081286439",
+   "t": "car",
+   "n": "Horno Electrico Smartlife Negro 40 L Sl To0040Pn",
+   "p": 185000.0,
+   "promo": 129000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 30.3,
+   "c": null
+  },
+  {
+   "e": "2509043000001",
+   "t": "car",
+   "n": "Picada Congelada (M)",
+   "p": 12900.0,
+   "promo": 8990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 24/12/2026",
+   "desc": 30.3,
+   "c": null
+  },
+  {
+   "e": "3616475344524",
+   "t": "car",
+   "n": "Licuadora Personal Mandine Msb3002B 24 L",
+   "p": 99000.0,
+   "promo": 69000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 30.3,
+   "c": null
+  },
+  {
+   "e": "2509650000005",
+   "t": "car",
+   "n": "D B C Cacao Arcor x Kg.",
+   "p": 5370.0,
+   "promo": 3749.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 30.2,
+   "c": null
+  },
+  {
+   "e": "7798016682312",
+   "t": "car",
+   "n": "Jarra Electrica Codini Con Termostato Pnah1815Tan",
+   "p": 39990.0,
+   "promo": 27900.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 30.2,
+   "c": null
+  }
+ ],
+ "n_promos": 1247
+}
