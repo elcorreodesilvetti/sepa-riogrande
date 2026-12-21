@@ -41,6 +41,21 @@
   .hist{display:flex;align-items:flex-end;gap:2px;height:140px;padding-top:6px}
   .hist div{flex:1;background:#257de0;border-radius:3px 3px 0 0;min-height:1px}
   .pie{color:var(--ink2);font-size:12px;margin-top:20px}
+  .rk{display:grid;grid-template-columns:34px 76px minmax(180px,1.3fr) minmax(220px,1.6fr) 120px;gap:12px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+  .rk .pos{font-size:18px;font-weight:700;color:var(--ink2);text-align:right}
+  .rk .foto{width:76px;height:76px;border-radius:8px;background:#f4f6f9;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#9aa3b0;font-size:11px;text-align:center}
+  .rk .foto img{max-width:100%;max-height:100%;object-fit:contain}
+  .rk .nom{font-weight:600}
+  .rk .sub{color:var(--ink2);font-size:12px}
+  .rk .credito{font-size:10px;color:#9aa3b0}
+  .rk .credito a{color:inherit}
+  .barras div.b{display:grid;grid-template-columns:84px 1fr;gap:6px;align-items:center;font-size:12px;margin:2px 0}
+  .barras .pista{position:relative;height:16px}
+  .barras .pista i{position:absolute;left:0;top:2px;height:12px;border-radius:0 4px 4px 0}
+  .barras .pista span{position:absolute;top:0;font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .rk .dif{text-align:right}
+  .rk .dif b{font-size:22px;display:block;line-height:1.1}
+  @media (max-width:760px){.rk{grid-template-columns:28px 60px 1fr;}.rk .foto{width:60px;height:60px}.rk .barras,.rk .dif{grid-column:2 / -1;text-align:left}}
   @media (max-width:760px){.app{grid-template-columns:1fr}aside{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px}aside h1,aside small{width:100%}aside button{width:auto}}
 </style>
 </head>
@@ -49,6 +64,7 @@
   <aside>
     <h1>📊 Tablero de precios</h1><small>Río Grande · SEPA</small>
     <button data-v="heat" class="on">Quién es más barato</button>
+    <button data-v="dif">Mayores diferencias</button>
     <button data-v="promo">Ofertas vigentes</button>
     <button data-v="cadenas">Carrefour vs La Anónima</button>
     <button data-v="calidad">Calidad de datos</button>
@@ -57,6 +73,7 @@
     <div id="aviso"></div>
     <div class="kpis" id="kpis"></div>
     <section id="v-heat"></section>
+    <section id="v-dif" hidden></section>
     <section id="v-promo" hidden></section>
     <section id="v-cadenas" hidden></section>
     <section id="v-calidad" hidden></section>
@@ -66,7 +83,7 @@
 <div class="tip" id="tip"></div>
 <script src="../comun.js"></script>
 <script>
-let CAN, RES, CAT = null;
+let CAN, RES, CAT = null, DIF = null;
 // rampa secuencial azul (un solo tono, claro→oscuro = más caro)
 const RAMPA = ["#e8f1fc", "#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac"];
 const colorIdx = r => r <= 1.0001 ? RAMPA[0] : RAMPA[Math.min(RAMPA.length - 1, 1 + Math.floor((r - 1) / 0.08))];
@@ -187,12 +204,60 @@ async function vistaCalidad() {
   } catch (e) { document.getElementById("calCat").innerHTML = "No se pudo cargar el catálogo."; }
 }
 
+
+// ---------- ranking: mismo código de barras, más caro vs. más barato ----------
+async function vistaDif() {
+  const el = document.getElementById("v-dif");
+  if (!el.innerHTML) {
+    el.innerHTML = `<div class="panel"><h2>Mayores diferencias de precio por el mismo producto</h2>
+      <p class="d">Mismo código de barras en dos o más comercios: cuánto más cuesta en el más caro que en el más barato. Mayoristas: precio por unidad comprando el bulto cerrado; Diarco con IVA (a confirmar). Diferencias de más de 2,5 veces quedan afuera salvo que las incluyas: casi siempre son un pack informado con el código de la unidad. Fotos: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> y bases hermanas (CC-BY-SA), buscadas por código; no todos los productos tienen.</p>
+      <div class="ctrl"><label>Comparar <select id="dmodo"><option value="todos">todos los comercios</option><option value="minoristas">sólo supermercados (Carrefour vs La Anónima)</option><option value="mvs">mayorista vs supermercado</option></select></label>
+      <label>Ordenar por <select id="dorden"><option value="pct">diferencia en %</option><option value="abs">diferencia en pesos</option></select></label>
+      <label><input type="checkbox" id="ddud"> Incluir datos dudosos (más de 2,5 veces)</label></div>
+      <div id="dlista"><p class="d">Cargando…</p></div></div>`;
+    ["dmodo", "dorden", "ddud"].forEach(id => document.getElementById(id).addEventListener("input", rankDif));
+  }
+  try { DIF = DIF || await cargar("diferencias"); rankDif(); }
+  catch (e) { document.getElementById("dlista").innerHTML = "No se pudo cargar el ranking."; }
+}
+function rankDif() {
+  const modo = document.getElementById("dmodo").value, orden = document.getElementById("dorden").value, dud = document.getElementById("ddud").checked;
+  const ts = modo === "minoristas" ? ["car", "ano"] : ORDEN_T;
+  const filas = [];
+  DIF.items.forEach(it => {
+    const ps = ts.filter(t => it[t]).map(t => [t, it[t][0]]);
+    if (ps.length < 2) return;
+    ps.sort((a, b) => a[1] - b[1]);
+    const [lo, plo] = ps[0], [hi, phi] = ps[ps.length - 1];
+    if (modo === "mvs" && (TIENDAS[lo].tipo === TIENDAS[hi].tipo)) return;
+    const ratio = phi / plo;
+    if (!dud && ratio > DIF.limite_dudoso) return;
+    filas.push({ it, ps, lo, hi, plo, phi, pct: (ratio - 1) * 100, abs: phi - plo, dudoso: ratio > DIF.limite_dudoso });
+  });
+  filas.sort((a, b) => b[orden] - a[orden]);
+  const top = filas.slice(0, DIF.top);
+  document.getElementById("dlista").innerHTML = top.length ? top.map((f, i) => {
+    const it = f.it, mx = f.phi;
+    const foto = it.img ? `<img src="${it.img.u}" alt="${it.n.replace(/"/g, "")}" loading="lazy" referrerpolicy="no-referrer">` : "sin foto";
+    const barras = f.ps.slice().reverse().map(([t, p]) => {
+      const w = Math.max(2, p / mx * 100), bul = it[t][1] > 1 ? ` · bulto de ${it[t][1]}` : "";
+      const info = `${TIENDAS[t].n}: ${pesos(p)} c/u${bul ? `<br>Sólo por bulto de ${it[t][1]}: pagás ${pesos(p * it[t][1])}` : ""}${t === "dia" ? "<br>IVA a confirmar" : ""}`;
+      return `<div class="b" data-tip="${info}"><span><span class="dot" style="background:${TIENDAS[t].c}"></span>${TIENDAS[t].n}</span><div class="pista"><i style="width:${w * 0.62}%;background:${TIENDAS[t].c}"></i><span style="left:calc(${w * 0.62}% + 5px)">${pesos(p)}${t === f.lo ? " <b>más barato</b>" : ""}<span class="muted" style="position:static;color:#888">${bul}</span></span></div></div>`;
+    }).join("");
+    const tags = (f.dudoso ? '<span class="tag r">dato dudoso: ¿pack vs unidad?</span>' : "") + (f.ps.some(([t]) => t === "dia") ? '<span class="tag a">Diarco: IVA a confirmar</span>' : "");
+    return `<div class="rk"><div class="pos">${i + 1}</div><div><div class="foto">${foto}</div>${it.img ? `<div class="credito"><a href="${it.img.l}" target="_blank" rel="noopener">${it.img.f}</a></div>` : ""}</div>
+      <div><div class="nom">${it.n}</div><div class="sub">${it.m || ""} · código ${it.e}</div><div>${tags}</div></div>
+      <div class="barras">${barras}</div>
+      <div class="dif"><b>${orden === "pct" ? "+" + Math.round(f.pct).toLocaleString("es-AR") + "%" : pesos(f.abs)}</b><span class="sub">${orden === "pct" ? pesos(f.abs) + " más" : "+" + Math.round(f.pct).toLocaleString("es-AR") + "%"} en ${TIENDAS[f.hi].n}</span></div></div>`;
+  }).join("") : '<p class="d">No hay productos para esta combinación.</p>';
+}
+
 function ver(v) {
   document.querySelectorAll("aside button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
-  ["heat", "promo", "cadenas", "calidad"].forEach(x => document.getElementById("v-" + x).hidden = x !== v);
-  ({ heat: vistaHeat, promo: vistaPromo, cadenas: vistaCadenas, calidad: vistaCalidad })[v]();
+  ["heat", "dif", "promo", "cadenas", "calidad"].forEach(x => document.getElementById("v-" + x).hidden = x !== v);
+  ({ heat: vistaHeat, dif: vistaDif, promo: vistaPromo, cadenas: vistaCadenas, calidad: vistaCalidad })[v]();
 }
-document.querySelector("aside").addEventListener("click", e => { if (e.target.dataset.v) ver(e.target.dataset.v); });
+document.querySelector("aside").addEventListener("click", e => { if (e.target.dataset.v) { ver(e.target.dataset.v); history.replaceState(null, "", "#" + e.target.dataset.v); } });
 const tip = document.getElementById("tip");
 document.addEventListener("mousemove", e => {
   const el = e.target.closest("[data-tip]");
@@ -204,7 +269,7 @@ Promise.all([cargar("canasta"), cargar("resumen")]).then(([c, r]) => {
   CAN = c; RES = r;
   document.getElementById("aviso").innerHTML = bannerVerificacion(c.meta);
   document.getElementById("pie").innerHTML = pie();
-  kpis(); ver("heat");
+  kpis(); ver(["dif", "promo", "cadenas", "calidad"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "heat");
 }).catch(e => document.querySelector("main").insertAdjacentHTML("afterbegin", `<p style="color:red">${e}</p>`));
 </script>
 </body>
