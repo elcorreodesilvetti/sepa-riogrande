@@ -78,6 +78,666 @@
  "n_sospechosos_catalogo": 37,
  "promos": [
   {
+   "e": "7500435252942",
+   "t": "ano",
+   "n": "Suavizante Conc Brisa De Verano Downy Bot x 350 ml",
+   "p": 3490.0,
+   "promo": 1047.0,
+   "ley": "70% de descuento con cualquier medio de pago - Vigencia: Desde el 19/12/2026 Hasta el 29/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 70.0,
+   "c": "suavizante"
+  },
+  {
+   "e": "2507579000007",
+   "t": "car",
+   "n": "Suprema Congelada x Kg",
+   "p": 13500.0,
+   "promo": 7690.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 43.0,
+   "c": "pechuga"
+  },
+  {
+   "e": "7790742363008",
+   "t": "car",
+   "n": "Leche Uat Entera Fort 3% La Serenisima Edge 1 L",
+   "p": 3400.0,
+   "promo": 1970.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 42.1,
+   "c": "leche"
+  },
+  {
+   "e": "7791720024195",
+   "t": "car",
+   "n": "Jabon Tocador Antibacterial Carrefour 3 x 90 g",
+   "p": 3450.0,
+   "promo": 2090.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 39.4,
+   "c": "jabon_tocador"
+  },
+  {
+   "e": "2507384000001",
+   "t": "car",
+   "n": "Pollo Congelado",
+   "p": 4690.0,
+   "promo": 2989.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 21/12/2026",
+   "desc": 36.3,
+   "c": "pollo"
+  },
+  {
+   "e": "7790742625304",
+   "t": "ano",
+   "n": "Dulce De Leche Clasico La Serenisima x 400 g",
+   "p": 4900.0,
+   "promo": 3185.0,
+   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 01/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 35.0,
+   "c": "ddl"
+  },
+  {
+   "e": "2510997000009",
+   "t": "car",
+   "n": "Bola De Lomo Pul x Kg",
+   "p": 22900.0,
+   "promo": 14990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 24/12/2026",
+   "desc": 34.5,
+   "c": "nalga"
+  },
+  {
+   "e": "7790742363008",
+   "t": "ano",
+   "n": "Leche Uat Entera Fort 3% La Serenisima Edge 1 L",
+   "p": 3450.0,
+   "promo": 2415.0,
+   "ley": "30% de descuento con cualquier medio de pago - Vigencia: Desde el 01/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 30.0,
+   "c": "leche"
+  },
+  {
+   "e": "7790895651250",
+   "t": "ano",
+   "n": "Agua De Mesa S/G 1.5 L Pack X4, Benedictino, 6000 ml",
+   "p": 7700.0,
+   "promo": 5390.0,
+   "ley": "30% de descuento con cualquier medio de pago - Vigencia: Desde el 01/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 30.0,
+   "c": "agua"
+  },
+  {
+   "e": "7506195143834",
+   "t": "car",
+   "n": "Suavizante Conc Brisa De Verano Downy Bot x 500 ml",
+   "p": 10000.0,
+   "promo": 7091.25,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 21/12/2026",
+   "desc": 29.1,
+   "c": "suavizante"
+  },
+  {
+   "e": "2505259000002",
+   "t": "car",
+   "n": "Queso Cremoso Supercrem Horma x Kg",
+   "p": 11899.0,
+   "promo": 8490.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 28.6,
+   "c": "queso_cremoso"
+  },
+  {
+   "e": "7790895647666",
+   "t": "ano",
+   "n": "Agua De Mesa Sin Gas Benedictino Pet x 2.25 L",
+   "p": 3200.0,
+   "promo": 2400.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 25.0,
+   "c": "agua"
+  },
+  {
+   "e": "7790895008146",
+   "t": "ano",
+   "n": "Agua Mineral Sin Gas Bonaqua Pet x 2.5 L",
+   "p": 3900.0,
+   "promo": 2925.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 25.0,
+   "c": "agua"
+  },
+  {
+   "e": "2509644000004",
+   "t": "car",
+   "n": "Queso Cremoso Puyehue Porcion x Kg",
+   "p": 16190.0,
+   "promo": 12149.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 20/12/2026",
+   "desc": 25.0,
+   "c": "queso_cremoso"
+  },
+  {
+   "e": "7790895003882",
+   "t": "ano",
+   "n": "Agua Mineral Sin Gas Bonaqua Pet x 2 L",
+   "p": 3650.0,
+   "promo": 2737.5,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 25.0,
+   "c": "agua"
+  },
+  {
+   "e": "7790895647642",
+   "t": "ano",
+   "n": "Agua De Mesa Sin Gas Benedictino x 500 ml",
+   "p": 1850.0,
+   "promo": 1387.5,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 25.0,
+   "c": "agua"
+  },
+  {
+   "e": "7790895647659",
+   "t": "ano",
+   "n": "Agua De Mesa Sin Gas Benedictino Pet x 1.5 L",
+   "p": 2800.0,
+   "promo": 2100.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 25.0,
+   "c": "agua"
+  },
+  {
+   "e": "7790895003868",
+   "t": "ano",
+   "n": "Agua Mineral Sin Gas Bonaqua Pet x 500 ml",
+   "p": 1950.0,
+   "promo": 1462.5,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 25.0,
+   "c": "agua"
+  },
+  {
+   "e": "7790895003875",
+   "t": "ano",
+   "n": "Agua Mineral Sin Gas Bonaqua Pet x 1.5 L",
+   "p": 3000.0,
+   "promo": 2250.0,
+   "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 25.0,
+   "c": "agua"
+  },
+  {
+   "e": "7798364400538",
+   "t": "ano",
+   "n": "Crema Dental Multibenef. 5En1, Meraki, 90 g",
+   "p": 8550.0,
+   "promo": 6412.5,
+   "ley": "25% de descuento con cualquier medio de pago - Vigencia: Desde el 02/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 25.0,
+   "c": "pasta_dental"
+  },
+  {
+   "e": "7793253006709",
+   "t": "car",
+   "n": "Lavandina Original Desinfectante Ayudin x 2 L",
+   "p": 3100.0,
+   "promo": 2349.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 24.2,
+   "c": "lavandina"
+  },
+  {
+   "e": "7791905023210",
+   "t": "car",
+   "n": "Lavandina Original Odex x 2 L",
+   "p": 2600.0,
+   "promo": 1999.99,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 23.1,
+   "c": "lavandina"
+  },
+  {
+   "e": "2510865000001",
+   "t": "car",
+   "n": "Queso Cremoso Horma Classic x Kg",
+   "p": 12949.0,
+   "promo": 9999.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 22.8,
+   "c": "queso_cremoso"
+  },
+  {
+   "e": "7791905023227",
+   "t": "car",
+   "n": "Lavandina Original Odex x 4 L",
+   "p": 4950.0,
+   "promo": 3899.99,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 21.2,
+   "c": "lavandina"
+  },
+  {
+   "e": "7791720018521",
+   "t": "car",
+   "n": "Shampoo Anticaspa Carrefour x 200 ml",
+   "p": 3750.0,
+   "promo": 2990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 20.3,
+   "c": "shampoo"
+  },
+  {
+   "e": "7792180001665",
+   "t": "ano",
+   "n": "Aceite Girasol Canuelas Pet x 1.5 L",
+   "p": 7250.0,
+   "promo": 5800.0,
+   "ley": "20% de descuento con cualquier medio de pago - Vigencia: Desde el 18/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 20.0,
+   "c": "aceite_girasol"
+  },
+  {
+   "e": "7793890262476",
+   "t": "car",
+   "n": "Pan Blanco Rodajas Finas Lactal Bolsa x 550 g",
+   "p": 5263.7,
+   "promo": 4209.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 20.0,
+   "c": "pan_lactal"
+  },
+  {
+   "e": "7798159716257",
+   "t": "car",
+   "n": "Huevo Blanco Carrefour Maple x 30 U",
+   "p": 7590.0,
+   "promo": 6079.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 22/12/2026",
+   "desc": 19.9,
+   "c": "huevos"
+  },
+  {
+   "e": "2509067000001",
+   "t": "car",
+   "n": "Queso Cremoso Fracc Silvia",
+   "p": 18670.0,
+   "promo": 14999.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 19.7,
+   "c": "queso_cremoso"
+  },
+  {
+   "e": "0736684257071",
+   "t": "car",
+   "n": "Pan Molde Multicereal Gastronomia Del Sur x 610 g",
+   "p": 7450.0,
+   "promo": 5999.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 15/01/2027",
+   "desc": 19.5,
+   "c": "pan_lactal"
+  },
+  {
+   "e": "7791720031858",
+   "t": "car",
+   "n": "Detergente Baja Esp Carrefour Expert Dp 3000 ml",
+   "p": 9390.0,
+   "promo": 7590.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 19.2,
+   "c": "detergente"
+  },
+  {
+   "e": "7791905000020",
+   "t": "car",
+   "n": "Lavandina Concentrada Querubin x 1 L",
+   "p": 1600.0,
+   "promo": 1299.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 18.8,
+   "c": "lavandina"
+  },
+  {
+   "e": "7791720032909",
+   "t": "car",
+   "n": "Jabon Tocador Rosa Carrefour Soft 3 x 125 g",
+   "p": 3050.0,
+   "promo": 2490.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 18.4,
+   "c": "jabon_tocador"
+  },
+  {
+   "e": "7791720032886",
+   "t": "car",
+   "n": "Jabon Tocador Blanco Carrefour Soft 3X125 Gr",
+   "p": 3050.0,
+   "promo": 2490.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 18.4,
+   "c": "jabon_tocador"
+  },
+  {
+   "e": "7794270035529",
+   "t": "car",
+   "n": "Harina De Trigo 0000 Barbara x 1 kg",
+   "p": 1649.0,
+   "promo": 1349.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 18.2,
+   "c": "harina"
+  },
+  {
+   "e": "7791720031834",
+   "t": "car",
+   "n": "Jabon Liquido P Ropa Carrefour Expert Bot x 800 ml",
+   "p": 3650.0,
+   "promo": 2990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 18.1,
+   "c": "jabon_liq_ropa"
+  },
+  {
+   "e": "2508695000001",
+   "t": "car",
+   "n": "Queso Cremoso 1 8 Cremac x Kg",
+   "p": 17610.0,
+   "promo": 14599.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 17.1,
+   "c": "queso_cremoso"
+  },
+  {
+   "e": "7791905000372",
+   "t": "car",
+   "n": "Lavandina Concentrada Querubin x 4 L",
+   "p": 5900.0,
+   "promo": 4899.99,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 16.9,
+   "c": "lavandina"
+  },
+  {
+   "e": "7791905000037",
+   "t": "car",
+   "n": "Lavandina Concentrada Querubin x 2 L",
+   "p": 3000.0,
+   "promo": 2499.99,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 16.7,
+   "c": "lavandina"
+  },
+  {
+   "e": "7794270035512",
+   "t": "car",
+   "n": "Harina 000 Barbara x 1 kg",
+   "p": 1199.0,
+   "promo": 999.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 16.7,
+   "c": "harina"
+  },
+  {
+   "e": "2507578000008",
+   "t": "car",
+   "n": "Pechuga De Pollo Congelada x Kg",
+   "p": 8990.0,
+   "promo": 7490.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 31/12/2026",
+   "desc": 16.7,
+   "c": "pechuga"
+  },
+  {
+   "e": "7908612900264",
+   "t": "car",
+   "n": "Suprema Congelada Imp x 2 Kilos.",
+   "p": 18900.0,
+   "promo": 15900.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 31/12/2026",
+   "desc": 15.9,
+   "c": "pechuga"
+  },
+  {
+   "e": "7790070562258",
+   "t": "car",
+   "n": "Harina De Trigo 000 C Vitaminas Favorita x 1 kg",
+   "p": 1150.0,
+   "promo": 977.5,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 21/12/2026",
+   "desc": 15.0,
+   "c": "harina"
+  },
+  {
+   "e": "7791720023549",
+   "t": "car",
+   "n": "Jabon Liquido P Ropa Carrefour Dp x 800 ml",
+   "p": 2790.0,
+   "promo": 2390.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 14.3,
+   "c": "jabon_liq_ropa"
+  },
+  {
+   "e": "7791720031865",
+   "t": "car",
+   "n": "Detergente Baja Esp Carrefour Expert Dp 800 ml",
+   "p": 2790.0,
+   "promo": 2390.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 14.3,
+   "c": "detergente"
+  },
+  {
+   "e": "7798159716004",
+   "t": "car",
+   "n": "Jabon Tocador Glicerina Carrefour 3 x 90 g",
+   "p": 3490.0,
+   "promo": 2990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 14.3,
+   "c": "jabon_tocador"
+  },
+  {
+   "e": "7798159715847",
+   "t": "car",
+   "n": "Suavizante Premmium Sol De Verano Carrefour X900Cc",
+   "p": 3490.0,
+   "promo": 2990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 14.3,
+   "c": "suavizante"
+  },
+  {
+   "e": "7791720029862",
+   "t": "car",
+   "n": "Suavizante Clasico Carrefour Essential Dp x 3 L",
+   "p": 9290.0,
+   "promo": 7990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 14.0,
+   "c": "suavizante"
+  },
+  {
+   "e": "7798108342858",
+   "t": "car",
+   "n": "Crema Dental Blanqueadora Carrefour Soft x 90 g",
+   "p": 3390.0,
+   "promo": 2990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 11.8,
+   "c": "pasta_dental"
+  },
+  {
+   "e": "7791720031827",
+   "t": "car",
+   "n": "Jabon Liquido P Ropa Carrefour Expert Bot x 3 L",
+   "p": 11290.0,
+   "promo": 9990.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 11.5,
+   "c": "jabon_liq_ropa"
+  },
+  {
+   "e": "0736684257057",
+   "t": "car",
+   "n": "Pan De Molde Blanco Gastronomia Del Sur x 540 g",
+   "p": 4500.0,
+   "promo": 3999.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 15/01/2027",
+   "desc": 11.1,
+   "c": "pan_lactal"
+  },
+  {
+   "e": "2506116000005",
+   "t": "car",
+   "n": "Carne Picada De Novillo x Kg",
+   "p": 11900.0,
+   "promo": 10699.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 20/12/2026",
+   "desc": 10.1,
+   "c": "picada"
+  },
+  {
+   "e": "7791913000791",
+   "t": "ano",
+   "n": "Gaseosa Cola Pet, Doble Cola, 3000 ml",
+   "p": 2950.0,
+   "promo": 2655.0,
+   "ley": "10% de descuento con cualquier medio de pago - Vigencia: Desde el 09/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
+   "desc": 10.0,
+   "c": "gaseosa_cola"
+  },
+  {
+   "e": "2507196000008",
+   "t": "car",
+   "n": "Pechuga De Pollo E Bandejas x Kg Pollolin",
+   "p": 9990.0,
+   "promo": 8999.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 9.9,
+   "c": "pechuga"
+  },
+  {
+   "e": "2509005000001",
+   "t": "car",
+   "n": "Queso Cremoso 1 8 Classic x Kg C",
+   "p": 14990.0,
+   "promo": 13499.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 9.9,
+   "c": "queso_cremoso"
+  },
+  {
+   "e": "7798042381166",
+   "t": "car",
+   "n": "Huevo Blanco Mediano Granja Almeyra Maple x 30 Un",
+   "p": 6590.0,
+   "promo": 5949.0,
+   "ley": "Promo A valida desde el 19/12/2026 hasta 20/12/2026",
+   "desc": 9.7,
+   "c": "huevos"
+  },
+  {
+   "e": "7790787960668",
+   "t": "car",
+   "n": "Manteca Extra Calidad Ilolay x 200 g",
+   "p": 4600.0,
+   "promo": 4159.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 9.6,
+   "c": "manteca"
+  },
+  {
+   "e": "7791290794085",
+   "t": "car",
+   "n": "Detergente Bioactive Limon Cif Repuesto x 450 ml",
+   "p": 4300.0,
+   "promo": 3900.0,
+   "ley": "Promo A valida desde el 11/12/2026 hasta 31/12/2026",
+   "desc": 9.3,
+   "c": "detergente"
+  },
+  {
+   "e": "2509416000003",
+   "t": "car",
+   "n": "Manzana Royal Gala x Kg (T)",
+   "p": 3790.0,
+   "promo": 3490.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 21/12/2026",
+   "desc": 7.9,
+   "c": "manzana"
+  },
+  {
+   "e": "2509415000004",
+   "t": "car",
+   "n": "Manzana Rome x Kg (T)",
+   "p": 3790.0,
+   "promo": 3490.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 21/12/2026",
+   "desc": 7.9,
+   "c": "manzana"
+  },
+  {
+   "e": "7791720036273",
+   "t": "car",
+   "n": "Pure De Tomates Bulnez x 520 g",
+   "p": 859.0,
+   "promo": 809.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 31/12/2026",
+   "desc": 5.8,
+   "c": "pure_tomate"
+  },
+  {
+   "e": "7790580132194",
+   "t": "car",
+   "n": "Mermelada Naranja Arcor x 454 g",
+   "p": 3500.0,
+   "promo": 3319.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 31/12/2026",
+   "desc": 5.2,
+   "c": "mermelada"
+  },
+  {
+   "e": "7790580123437",
+   "t": "car",
+   "n": "Mermelada Ciruela Arcor x 454 g",
+   "p": 3500.0,
+   "promo": 3319.0,
+   "ley": "Promo A valida desde el 04/12/2026 hasta 31/12/2026",
+   "desc": 5.2,
+   "c": "mermelada"
+  },
+  {
+   "e": "7790580132163",
+   "t": "car",
+   "n": "Mermelada Durazno Arcor x 454 g",
+   "p": 2900.0,
+   "promo": 2800.0,
+   "ley": "Promo A valida desde el 12/12/2026 hasta 31/12/2026",
+   "desc": 3.4,
+   "c": "mermelada"
+  },
+  {
+   "e": "7791720032930",
+   "t": "car",
+   "n": "Papel Higienico Dh Carrefour Essential 4X30 Mts",
+   "p": 4190.0,
+   "promo": 4145.33,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 1.1,
+   "c": "papel_hig"
+  },
+  {
+   "e": "7798159718961",
+   "t": "car",
+   "n": "Papel Higienico D Hoja Carrefour 4 x 30 Mts",
+   "p": 4190.0,
+   "promo": 4145.33,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 1.1,
+   "c": "papel_hig"
+  },
+  {
    "e": "7791080001416",
    "t": "car",
    "n": "Repa. Toalla 38X58",
@@ -136,16 +796,6 @@
    "ley": "Promo A valida desde el 24/11/2026 hasta 31/03/2027",
    "desc": 70.0,
    "c": null
-  },
-  {
-   "e": "7500435252942",
-   "t": "ano",
-   "n": "Suavizante Conc Brisa De Verano Downy Bot x 350 ml",
-   "p": 3490.0,
-   "promo": 1047.0,
-   "ley": "70% de descuento con cualquier medio de pago - Vigencia: Desde el 19/12/2026 Hasta el 29/12/2026 - Stock: Hasta agotar stock.",
-   "desc": 70.0,
-   "c": "suavizante"
   },
   {
    "e": "7797003956290",
@@ -1128,16 +1778,6 @@
    "c": null
   },
   {
-   "e": "2507579000007",
-   "t": "car",
-   "n": "Suprema Congelada x Kg",
-   "p": 13500.0,
-   "promo": 7690.0,
-   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
-   "desc": 43.0,
-   "c": "pechuga"
-  },
-  {
    "e": "7799029053199",
    "t": "car",
    "n": "Cubrecama Tex Home Rayas Queen Campo",
@@ -1216,16 +1856,6 @@
    "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
    "desc": 42.1,
    "c": null
-  },
-  {
-   "e": "7790742363008",
-   "t": "car",
-   "n": "Leche Uat Entera Fort 3% La Serenisima Edge 1 L",
-   "p": 3400.0,
-   "promo": 1970.0,
-   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
-   "desc": 42.1,
-   "c": "leche"
   },
   {
    "e": "7798375610490",
@@ -1608,16 +2238,6 @@
    "c": null
   },
   {
-   "e": "7791720024195",
-   "t": "car",
-   "n": "Jabon Tocador Antibacterial Carrefour 3 x 90 g",
-   "p": 3450.0,
-   "promo": 2090.0,
-   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
-   "desc": 39.4,
-   "c": "jabon_tocador"
-  },
-  {
    "e": "3616475715812",
    "t": "car",
    "n": "Sandwichera Mandine 3 En 1 Mswpm800 21 L",
@@ -1826,16 +2446,6 @@
    "ley": "Promo A valida desde el 04/12/2026 hasta 27/12/2026",
    "desc": 36.4,
    "c": null
-  },
-  {
-   "e": "2507384000001",
-   "t": "car",
-   "n": "Pollo Congelado",
-   "p": 4690.0,
-   "promo": 2989.0,
-   "ley": "Promo A valida desde el 18/12/2026 hasta 21/12/2026",
-   "desc": 36.3,
-   "c": "pollo"
   },
   {
    "e": "7791822623937",
@@ -2116,16 +2726,6 @@
    "ley": "Llevando 2 unidades - Vigencia: Desde el 17/12/2026 Hasta el 31/12/2026 - Stock: Hasta agotar stock.",
    "desc": 35.0,
    "c": null
-  },
-  {
-   "e": "7790742625304",
-   "t": "ano",
-   "n": "Dulce De Leche Clasico La Serenisima x 400 g",
-   "p": 4900.0,
-   "promo": 3185.0,
-   "ley": "35% de descuento con cualquier medio de pago - Vigencia: Desde el 01/12/2026 Hasta el 20/12/2026 - Stock: Hasta agotar stock.",
-   "desc": 35.0,
-   "c": "ddl"
   },
   {
    "e": "7790895641183",
@@ -2476,16 +3076,6 @@
    "ley": "Promo A valida desde el 01/12/2026 hasta 31/12/2026",
    "desc": 34.5,
    "c": null
-  },
-  {
-   "e": "2510997000009",
-   "t": "car",
-   "n": "Bola De Lomo Pul x Kg",
-   "p": 22900.0,
-   "promo": 14990.0,
-   "ley": "Promo A valida desde el 18/12/2026 hasta 24/12/2026",
-   "desc": 34.5,
-   "c": "nalga"
   },
   {
    "e": "7798103300327",
@@ -3075,6 +3665,76 @@
    "promo": 27900.0,
    "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
    "desc": 30.2,
+   "c": null
+  },
+  {
+   "e": "7799125116538",
+   "t": "car",
+   "n": "Zapatilla Deportiva Acordonada 3944 Gummi Line",
+   "p": 39990.0,
+   "promo": 27900.0,
+   "ley": "Promo A valida desde el 05/12/2026 hasta 18/01/2027",
+   "desc": 30.2,
+   "c": null
+  },
+  {
+   "e": "7791113006395",
+   "t": "car",
+   "n": "Dulce De Batata Light Bandeja Emeth x 480 g",
+   "p": 3560.0,
+   "promo": 2490.0,
+   "ley": "Promo A valida desde el 26/11/2026 hasta 03/01/2027",
+   "desc": 30.1,
+   "c": null
+  },
+  {
+   "e": "3616479421009",
+   "t": "car",
+   "n": "Crique Carrito Hidraulico Carrefour",
+   "p": 99990.0,
+   "promo": 69900.0,
+   "ley": "Promo A valida desde el 14/11/2026 hasta 31/12/2026",
+   "desc": 30.1,
+   "c": null
+  },
+  {
+   "e": "7792180143785",
+   "t": "car",
+   "n": "Donut Ban Choco Ddl + Granas Blister x 2 Uni",
+   "p": 2289.0,
+   "promo": 1599.0,
+   "ley": "Promo A valida desde el 17/12/2026 hasta 20/12/2026",
+   "desc": 30.1,
+   "c": null
+  },
+  {
+   "e": "7909569485330",
+   "t": "car",
+   "n": "Licuadora De Mano Electrolux 3 En 1 Truflow Eib20",
+   "p": 143000.0,
+   "promo": 99999.0,
+   "ley": "Promo A valida desde el 10/12/2026 hasta 27/12/2026",
+   "desc": 30.1,
+   "c": null
+  },
+  {
+   "e": "7797009513084",
+   "t": "car",
+   "n": "Termotanque Elect 130 L Universal Tue130",
+   "p": 499000.0,
+   "promo": 349000.0,
+   "ley": "Promo A valida desde el 18/12/2026 hasta 27/12/2026",
+   "desc": 30.1,
+   "c": null
+  },
+  {
+   "e": "7622210795908",
+   "t": "car",
+   "n": "Tableta Chocolate Blanco Milka Oreo x 20 g",
+   "p": 1980.0,
+   "promo": 1386.0,
+   "ley": "Promo A valida desde el 15/12/2026 hasta 21/12/2026",
+   "desc": 30.0,
    "c": null
   }
  ],

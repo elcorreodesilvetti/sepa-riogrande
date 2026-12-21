@@ -547,7 +547,7 @@ def main(csv_min, csv_may):
         ],
     }
     resumen = {"meta": meta, "stats": dict(stats), "errores": dict(total_flag), "comparaciones": comparaciones,
-               "n_productos": len(cat_items), "n_sospechosos_catalogo": sospechosos, "promos": promos[:300],
+               "n_productos": len(cat_items), "n_sospechosos_catalogo": sospechosos, "promos": [x for x in promos if x["c"]] + [x for x in promos if not x["c"]][:300],
                "n_promos": len(promos)}
 
     SALIDA.mkdir(exist_ok=True)

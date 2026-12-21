@@ -133,7 +133,7 @@ function tablaPromo() {
   const q = normTxt(document.getElementById("pq").value), t = document.getElementById("pt").value, soloC = document.getElementById("pc").checked;
   const nombres = {}; CAN.categorias.forEach(c => nombres[c.id] = c.nombre);
   const fs = RES.promos.filter(p => (!q || normTxt(p.n).includes(q)) && (!t || p.t === t) && (!soloC || p.c));
-  document.getElementById("pn").textContent = `${fs.length} ofertas${soloC ? " de la canasta" : " (de las 300 con mayor descuento)"}`;
+  document.getElementById("pn").textContent = `${fs.length} ofertas${soloC ? " de la canasta" : " (todas las de la canasta + las 300 de otros rubros con mayor descuento)"}`;
   document.getElementById("ptab").innerHTML = `<thead><tr><th>Producto</th><th>Cadena</th><th class="n">Lista</th><th class="n">Promo c/u</th><th class="n">Descuento</th><th>Condición y vigencia</th></tr></thead><tbody>` +
     fs.map(p => `<tr><td>${p.n}${p.c ? `<span class="tag">${nombres[p.c]}</span>` : ""}${raro(p.p) ? '<span class="tag a">lista con centavos raros</span>' : ""}</td>
       <td><span class="dot" style="background:${TIENDAS[p.t].c}"></span>${TIENDAS[p.t].n}</td><td class="n">${pesos(p.p)}</td><td class="n"><b>${pesos(p.promo)}</b></td><td class="n">${p.desc.toFixed(0)}%</td>
