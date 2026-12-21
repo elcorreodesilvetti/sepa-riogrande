@@ -90,7 +90,7 @@ CANASTA = [
     dict(id="polenta", nombre="Polenta / harina de maíz", grupo="Almacén", base="kg", qty=1,
          pat=r"^(POLENTA|HARINA DE MAIZ)", ex=r"PREPARAD|LISTA|SNACK|SIN TACC.*COCID"),
     dict(id="lentejas", nombre="Lentejas", grupo="Almacén", base="kg", qty=0.5,
-         pat=r"^LENTEJAS?", ex=r"GUISO|LISTA|SNACK|HARINA|ROJAS PARTIDAS"),
+         pat=r"^LENTEJAS?", ex=r"GUISO|LISTA|SNACK|HARINA|ROJAS PARTIDAS|CHOCOLATE|CONFITE|MANI|CHOC"),
     dict(id="sal", nombre="Sal fina", grupo="Almacén", base="kg", qty=0.5,
          pat=r"^SAL (FINA|ENTREFINA|COMUN|DE MESA)", ex=r"GRUESA|PARRILLA|LIGHT|BAJO|DIETETIC|DOSIF|SOBRE|SALERO|HIERBAS|MARINA|ROSADA|HIMAL"),
     dict(id="mermelada", nombre="Mermelada", grupo="Almacén", base="kg", qty=0.5,

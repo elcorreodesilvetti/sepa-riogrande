@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121417">
+<title>P2 · Góndola — buscador de precios Río Grande</title>
+<style>
+  :root{--bg:#121417;--card:#1c1f24;--card2:#23272e;--ink:#eef0f3;--ink2:#9aa3ad;--line:#2e333b;--acc:#4fd1a5;--good:#0aac23}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:70px}
+  .top{position:sticky;top:0;z-index:5;background:linear-gradient(var(--bg) 85%,transparent);padding:10px 12px 6px}
+  .marca{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .marca h1{font-size:19px;margin:0}
+  .marca small{color:var(--ink2)}
+  .busca{display:flex;gap:8px}
+  .busca input{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px}
+  .busca button,.btn{background:var(--card2);border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:0 14px;font:inherit;cursor:pointer}
+  .filtros{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+  .filtros select,.pill{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;white-space:nowrap;cursor:pointer}
+  .pill.on{border-color:var(--acc);color:var(--acc)}
+  main{padding:0 12px;max-width:760px;margin:0 auto}
+  .aviso-verif{background:#3a3010!important;color:#ffe6a3!important;border-color:#6b5716!important}
+  .sug{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .info{color:var(--ink2);font-size:13px;margin:6px 2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+  .card h3{font-size:15px;margin:0 0 2px;font-weight:600}
+  .card .meta{color:var(--ink2);font-size:12.5px}
+  .fila{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}
+  .fila:first-of-type{border-top:0}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .precio{text-align:right;font-variant-numeric:tabular-nums}
+  .precio b{font-size:16px}
+  .precio .pp{display:block;color:var(--ink2);font-size:12.5px}
+  .mejor{color:var(--acc)}
+  .tag{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;margin:2px 4px 0 0;border:1px solid var(--line);color:var(--ink2)}
+  .tag.promo{border-color:#f18a59;color:#f6b48f}
+  .tag.bulto{border-color:#6b5716;color:#ffd770}
+  .tag.err{border-color:#dc3c3d;color:#ff8a8a}
+  .estrella{float:right;background:none;border:0;font-size:22px;cursor:pointer;color:var(--ink2);line-height:1}
+  .estrella.on{color:#fbb315}
+  nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#0d0f12;border-top:1px solid var(--line);z-index:6}
+  nav.tabs button{flex:1;background:none;border:0;color:var(--ink2);padding:12px 0 calc(12px + env(safe-area-inset-bottom));font:inherit;cursor:pointer}
+  nav.tabs button.on{color:var(--acc);font-weight:700}
+  .sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:10}
+  .sheet.on{display:block}
+  .sheet .in{position:absolute;bottom:0;left:0;right:0;max-height:88vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;padding:16px;max-width:760px;margin:0 auto}
+  .bar{display:grid;grid-template-columns:105px 1fr 95px;gap:8px;align-items:center;margin:8px 0;font-size:13.5px}
+  .bar .b{height:14px;border-radius:0 4px 4px 0}
+  .bar .v{text-align:right;font-variant-numeric:tabular-nums}
+  video{width:100%;border-radius:12px;background:#000}
+  .tot{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-variant-numeric:tabular-nums}
+  .pie{color:var(--ink2);font-size:12px;margin:24px 0}
+  .pie a{color:var(--acc)}
+  a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="marca"><h1>🔎 Góndola <small>Río Grande</small></h1><small id="cuenta"></small></div>
+  <div class="busca">
+    <input id="q" type="search" placeholder="Buscá producto, marca o código de barras" autocomplete="off" aria-label="Buscar producto">
+    <button id="scan" title="Escanear código de barras" aria-label="Escanear código de barras">📷</button>
+  </div>
+  <div class="filtros">
+    <select id="cat" aria-label="Categoría"><option value="">Todas las categorías</option></select>
+    <select id="orden" aria-label="Orden">
+      <option value="rel">Orden: relevancia</option>
+      <option value="pp">Más barato por kg/L</option>
+      <option value="dif">Mayor diferencia entre comercios</option>
+    </select>
+    <span class="pill" id="f2" role="button" tabindex="0">En 2+ comercios</span>
+    <span class="pill" id="fmin" role="button" tabindex="0">Sólo minoristas</span>
+  </div>
+</div>
+<main>
+  <div id="vistaBuscar">
+    <div id="aviso"></div>
+    <div class="sug" id="sug"></div>
+    <div class="info" id="info">Cargando 19 mil productos…</div>
+    <div id="res"></div>
+  </div>
+  <div id="vistaLista" hidden>
+    <h2 style="font-size:18px">⭐ Mi lista</h2>
+    <p class="info">Los productos que marcás con ⭐ quedan guardados en este teléfono. Abajo, cuánto sale la lista (1 de cada uno) en cada comercio.</p>
+    <div id="lista"></div>
+  </div>
+  <div class="pie" id="pie"></div>
+</main>
+<nav class="tabs"><button id="tBuscar" class="on">Buscar</button><button id="tLista">⭐ Mi lista (<span id="nLista">0</span>)</button></nav>
+
+<div class="sheet" id="sheet"><div class="in" id="sheetIn"></div></div>
+
+<script src="../comun.js"></script>
+<script>
+let ITEMS = [], CATS = {}, IDX = [], lista = new Set(JSON.parse(localStorage.getItem("p2_lista") || "[]"));
+let solo2 = false, soloMin = false;
+
+function ppDe(it, p) {
+  if (!it.q) return null;
+  const [v, u] = it.q;
+  if (u === "g") return { v: p / (v / 1000), u: "/kg" };
+  if (u === "ml") return { v: p / (v / 1000), u: "/L" };
+  if (u === "u" && v > 1) return { v: p / v, u: "/u" };
+  return null;
+}
+function ofertas(it) {
+  return ORDEN_T.filter(t => it[t] && !(soloMin && TIENDAS[t].tipo === "mayorista")).map(t => {
+    const a = it[t];
+    const o = { t, p: a[0], promo: TIENDAS[t].tipo === "minorista" ? a[1] : null, bulto: TIENDAS[t].tipo === "mayorista" ? a[2] : null };
+    o.pp = ppDe(it, o.p);
+    return o;
+  });
+}
+function contTxt(it) {
+  if (!it.q) return "";
+  const [v, u] = it.q;
+  if (u === "g") return v >= 1000 ? (v / 1000).toString().replace(".", ",") + " kg" : Math.round(v) + " g";
+  if (u === "ml") return v >= 1000 ? (v / 1000).toString().replace(".", ",") + " L" : Math.round(v) + " ml";
+  return Math.round(v) + " u";
+}
+
+function tarjeta(it) {
+  const os = ofertas(it);
+  const conPP = os.filter(o => o.pp);
+  const mejorP = Math.min(...os.map(o => o.pp ? o.pp.v : o.p));
+  let h = `<div class="card" data-e="${it.e}"><button class="estrella ${lista.has(it.e) ? "on" : ""}" data-star="${it.e}" aria-label="Agregar a mi lista">${lista.has(it.e) ? "★" : "☆"}</button>
+    <h3>${it.n}</h3><div class="meta">${it.m} · ${contTxt(it) || "contenido no informado"} · ${it.c ? CATS[it.c] || "" : ""}</div>`;
+  if (it.x) h += `<span class="tag err">⚠ dato dudoso: mismo código con precios muy distintos (¿pack vs unidad?)</span>`;
+  os.forEach(o => {
+    const val = o.pp ? o.pp.v : o.p;
+    const esMejor = os.length > 1 && val === mejorP && !it.x;
+    h += `<div class="fila"><span class="dot" style="background:${TIENDAS[o.t].cd}"></span>
+      <span>${TIENDAS[o.t].n}${esMejor ? ' <span class="mejor">· más barato</span>' : ""}<br>
+      ${o.promo ? `<span class="tag promo">promo ${pesos(o.promo)}</span>` : ""}
+      ${o.bulto > 1 ? `<span class="tag bulto">bulto de ${o.bulto} ≈ ${pesos(o.p * o.bulto)}</span>` : o.bulto === 1 ? `<span class="tag">por unidad</span>` : ""}
+      ${o.t === "dia" ? `<span class="tag">IVA a confirmar</span>` : ""}</span>
+      <span class="precio"><b class="${esMejor ? "mejor" : ""}">${pesos(o.p)}</b> c/u<span class="pp">${o.pp ? pesos(o.pp.v) + o.pp.u : ""}</span></span></div>`;
+  });
+  return h + "</div>";
+}
+
+function buscar() {
+  const q = normTxt(document.getElementById("q").value.trim());
+  const cat = document.getElementById("cat").value;
+  const orden = document.getElementById("orden").value;
+  const toks = q.split(/\s+/).filter(Boolean);
+  if (!toks.length && !cat) {
+    document.getElementById("res").innerHTML = "";
+    document.getElementById("info").textContent = `${ITEMS.length.toLocaleString("es-AR")} productos de Carrefour, La Anónima, Diarco y Maxiconsumo. Escribí algo para buscar o tocá una sugerencia.`;
+    return;
+  }
+  let r = [];
+  for (let i = 0; i < ITEMS.length; i++) {
+    const it = ITEMS[i];
+    if (cat && it.c !== cat) continue;
+    if (toks.length && !toks.every(t => IDX[i].includes(t))) continue;
+    const os = ofertas(it);
+    if (!os.length) continue;
+    if (solo2 && os.length < 2) continue;
+    r.push(it);
+  }
+  const clave = it => {
+    const os = ofertas(it);
+    if (orden === "pp") return Math.min(...os.map(o => o.pp ? o.pp.v : 9e12));
+    if (orden === "dif") { const ps = os.map(o => o.p); return os.length < 2 || it.x ? 1 : -(Math.max(...ps) / Math.min(...ps)); }
+    // relevancia: empieza con la búsqueda, luego cantidad de comercios
+    return (normTxt(it.n).startsWith(toks[0] || "") ? 0 : 1) * 10 - os.length;
+  };
+  r.sort((a, b) => clave(a) - clave(b));
+  document.getElementById("info").textContent = `${r.length.toLocaleString("es-AR")} resultados${r.length > 60 ? " (se muestran 60)" : ""}`;
+  document.getElementById("res").innerHTML = r.slice(0, 60).map(tarjeta).join("");
+}
+
+function detalle(e) {
+  const it = ITEMS.find(x => x.e === e); if (!it) return;
+  const os = ofertas(it);
+  const usaPP = os.every(o => o.pp);
+  const vals = os.map(o => usaPP ? o.pp.v : o.p);
+  const mx = Math.max(...vals);
+  let h = `<button class="btn" style="float:right;padding:6px 12px" id="cerrar">Cerrar</button><h3 style="margin:0 0 4px">${it.n}</h3>
+    <div class="info">${it.m} · ${contTxt(it)} · código ${it.e}</div>
+    <div class="info">Precio ${usaPP ? "por " + (os[0].pp.u === "/kg" ? "kilo" : os[0].pp.u === "/L" ? "litro" : "unidad") : "por unidad"}:</div>`;
+  os.map((o, i) => ({ o, v: vals[i] })).sort((a, b) => a.v - b.v).forEach(({ o, v }) => {
+    h += `<div class="bar" title="${TIENDAS[o.t].n}: ${pesos(v)}"><span>${TIENDAS[o.t].n}</span><div class="b" style="width:${(v / mx * 100).toFixed(1)}%;background:${TIENDAS[o.t].cd}"></div><span class="v">${pesos(v)}</span></div>`;
+  });
+  if (os.length > 1) {
+    const mn = Math.min(...vals);
+    h += `<p>Diferencia entre el más caro y el más barato: <b>${pesos(mx - mn)}</b> por ${usaPP ? os[0].pp.u.slice(1) : "unidad"} (el más caro cuesta ${pct((mx / mn - 1) * 100)} más).</p>`;
+  }
+  os.filter(o => o.bulto).forEach(o => {
+    h += `<p class="info">${TIENDAS[o.t].n}: ${o.bulto > 1 ? `vende sólo por bulto de ${o.bulto}; desembolso ≈ ${pesos(o.p * o.bulto)}.` : "vende por unidad."}${o.t === "dia" ? " Informa precio con IVA 21%: cuál cobra en caja está a confirmar." : ""}</p>`;
+  });
+  if (it.x) h += `<p class="tag err">⚠ Dato dudoso: el mismo código tiene precios muy distintos entre comercios. Puede ser un pack cargado con el código de la unidad.</p>`;
+  h += `<p><button class="btn" style="padding:10px 14px" data-star="${it.e}">${lista.has(it.e) ? "★ Quitar de mi lista" : "☆ Agregar a mi lista"}</button></p>
+    <p class="info">Precios informados al SEPA, en verificación. Sin historia todavía: más adelante se mostrará si este precio es bueno comparado con su precio habitual.</p>`;
+  document.getElementById("sheetIn").innerHTML = h;
+  document.getElementById("sheet").classList.add("on");
+  document.getElementById("cerrar").onclick = () => document.getElementById("sheet").classList.remove("on");
+}
+
+function toggleStar(e) {
+  lista.has(e) ? lista.delete(e) : lista.add(e);
+  localStorage.setItem("p2_lista", JSON.stringify([...lista]));
+  document.getElementById("nLista").textContent = lista.size;
+  document.querySelectorAll(`[data-star="${e}"]`).forEach(b => {
+    if (b.classList.contains("estrella")) { b.classList.toggle("on", lista.has(e)); b.textContent = lista.has(e) ? "★" : "☆"; }
+    else b.textContent = lista.has(e) ? "★ Quitar de mi lista" : "☆ Agregar a mi lista";
+  });
+  if (!document.getElementById("vistaLista").hidden) verLista();
+}
+
+function verLista() {
+  const its = [...lista].map(e => ITEMS.find(x => x.e === e)).filter(Boolean);
+  if (!its.length) { document.getElementById("lista").innerHTML = `<p class="info">Todavía no marcaste productos. Buscá y tocá ☆.</p>`; return; }
+  const tot = {}; ORDEN_T.forEach(t => tot[t] = { s: 0, n: 0 });
+  let mix = 0;
+  its.forEach(it => {
+    const os = ofertas(it);
+    os.forEach(o => { tot[o.t].s += o.p; tot[o.t].n++; });
+    if (os.length) mix += Math.min(...os.map(o => o.p));
+  });
+  let h = `<div class="card"><div class="tot">`;
+  ORDEN_T.filter(t => !(soloMin && TIENDAS[t].tipo === "mayorista")).forEach(t => {
+    h += `<span><span class="dot" style="background:${TIENDAS[t].cd}"></span> ${TIENDAS[t].n} <span class="info">(tiene ${tot[t].n} de ${its.length})</span></span><b>${tot[t].n ? pesos(tot[t].s) : "—"}</b>`;
+  });
+  h += `<span class="mejor"><b>Comprando cada uno donde está más barato</b></span><b class="mejor">${pesos(mix)}</b></div>
+    <p class="info">Ojo: los totales sólo suman lo que cada comercio tiene; en mayoristas el precio exige el bulto.</p></div>`;
+  h += its.map(tarjeta).join("");
+  document.getElementById("lista").innerHTML = h;
+}
+
+async function escanear() {
+  if (!("BarcodeDetector" in window)) {
+    alert("Este navegador no tiene lector de códigos de barras (funciona en Chrome para Android). Podés escribir el número del código en el buscador.");
+    return;
+  }
+  const det = new BarcodeDetector({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
+  document.getElementById("sheetIn").innerHTML = `<button class="btn" style="float:right;padding:6px 12px" id="cerrar">Cerrar</button><h3>Apuntá al código de barras</h3><video id="vid" playsinline muted></video>`;
+  document.getElementById("sheet").classList.add("on");
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); }
+  catch (e) { document.getElementById("sheetIn").insertAdjacentHTML("beforeend", `<p>No se pudo abrir la cámara: ${e.message}</p>`); return; }
+  const v = document.getElementById("vid"); v.srcObject = stream; await v.play();
+  let activo = true;
+  const parar = () => { activo = false; stream.getTracks().forEach(t => t.stop()); document.getElementById("sheet").classList.remove("on"); };
+  document.getElementById("cerrar").onclick = parar;
+  const loop = async () => {
+    if (!activo) return;
+    try {
+      const cods = await det.detect(v);
+      if (cods.length) {
+        const code = cods[0].rawValue; parar();
+        document.getElementById("q").value = code; buscar();
+        if (ITEMS.find(x => x.e === code)) detalle(code); else alert("Código " + code + ": no está en los datos SEPA de Río Grande.");
+        return;
+      }
+    } catch (e) {}
+    requestAnimationFrame(loop);
+  };
+  loop();
+}
+
+function init() {
+  document.getElementById("pie").innerHTML = pie();
+  document.getElementById("nLista").textContent = lista.size;
+  const sel = document.getElementById("cat");
+  Object.entries(CATS).forEach(([id, n]) => sel.insertAdjacentHTML("beforeend", `<option value="${id}">${n}</option>`));
+  ["aceite cocinero", "yerba", "leche entera", "fideos matarazzo", "papel higienico", "queso cremoso", "lavandina", "pañales"].forEach(s =>
+    document.getElementById("sug").insertAdjacentHTML("beforeend", `<span class="pill" data-s="${s}" role="button" tabindex="0">${s}</span>`));
+  document.getElementById("sug").onclick = e => { const s = e.target.dataset.s; if (s) { document.getElementById("q").value = s; buscar(); } };
+  let tmo; document.getElementById("q").addEventListener("input", () => { clearTimeout(tmo); tmo = setTimeout(buscar, 180); });
+  document.getElementById("cat").onchange = buscar;
+  document.getElementById("orden").onchange = buscar;
+  document.getElementById("f2").onclick = e => { solo2 = !solo2; e.target.classList.toggle("on", solo2); buscar(); };
+  document.getElementById("fmin").onclick = e => { soloMin = !soloMin; e.target.classList.toggle("on", soloMin); buscar(); if (!document.getElementById("vistaLista").hidden) verLista(); };
+  document.getElementById("scan").onclick = escanear;
+  document.body.addEventListener("click", e => {
+    const st = e.target.closest("[data-star]");
+    if (st) { e.stopPropagation(); toggleStar(st.dataset.star); return; }
+    const c = e.target.closest(".card[data-e]");
+    if (c && !e.target.closest(".sheet")) detalle(c.dataset.e);
+  });
+  document.getElementById("sheet").addEventListener("click", e => { if (e.target.id === "sheet") e.target.classList.remove("on"); });
+  document.getElementById("tBuscar").onclick = () => { vista(false); };
+  document.getElementById("tLista").onclick = () => { vista(true); };
+  buscar();
+}
+function vista(l) {
+  document.getElementById("vistaBuscar").hidden = l; document.getElementById("vistaLista").hidden = !l;
+  document.getElementById("tBuscar").classList.toggle("on", !l); document.getElementById("tLista").classList.toggle("on", l);
+  if (l) verLista(); window.scrollTo(0, 0);
+}
+Promise.all([cargar("catalogo"), cargar("canasta")]).then(([cat, can]) => {
+  ITEMS = cat.items;
+  IDX = ITEMS.map(it => normTxt(it.n + " " + it.m + " " + it.e));
+  can.categorias.forEach(c => CATS[c.id] = c.nombre);
+  document.getElementById("aviso").innerHTML = bannerVerificacion(cat.meta);
+  document.getElementById("cuenta").textContent = ITEMS.length.toLocaleString("es-AR") + " productos";
+  init();
+}).catch(e => { document.getElementById("info").textContent = "Error cargando datos: " + e.message; });
+</script>
+</body>
+</html>

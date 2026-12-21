@@ -63,6 +63,7 @@
   <div class="tiles" id="tiles"></div>
   <div class="barras" id="barras" aria-label="Total de la canasta por comercio"></div>
   <p class="muted" id="notaComparable"></p>
+  <div class="tile" style="margin:10px 0"><b>¿Por qué acá el mayorista no sale más barato?</b> Comparando <i>el mismo producto</i> (mismo código de barras), Maxiconsumo y Diarco son en la mitad de los casos un 14–18% más baratos que los minoristas (ver prototipo 4). Pero esta canasta toma <i>el más barato de cualquier marca</i> en cada comercio, y ahí ganan las marcas económicas que sólo vende Carrefour (Bulnez: 264 productos; Carrefour Classic: 488) o La Anónima (Best, La Anónima). Conclusión: para quien acepta segundas marcas, el minorista con marca propia puede convenir más que el mayorista.</div>
 
   <h2>Detalle por producto <span class="muted" style="font-size:13px;font-weight:400">(tocá una fila para ver qué producto se eligió en cada comercio; podés cambiar las cantidades)</span></h2>
   <div class="tabla-scroll"><table id="tabla"></table></div>
@@ -131,7 +132,7 @@ function render() {
     const mn = vals.length ? Math.min(...vals) : null;
     const mix = mixto.items[c.id];
     th += `<tr class="cat" data-id="${c.id}"><td>${abiertas.has(c.id) ? "▾" : "▸"} ${c.nombre}</td>
-      <td class="num"><input class="qty" type="number" min="0" step="0.1" value="${+(c.qty).toFixed(2)}" data-id="${c.id}" aria-label="Cantidad de ${c.nombre}"> <span class="muted">${UNI[c.base]}${c.base === "u" || c.base === "m" ? "s" : ""}</span>${f !== 1 ? `<br><span class="muted" style="font-size:12px">× ${f.toFixed(2).replace(".", ",")} personas</span>` : ""}</td>
+      <td class="num"><input class="qty" type="number" min="0" step="0.1" value="${+(c.qty).toFixed(2)}" data-id="${c.id}" aria-label="Cantidad de ${c.nombre}"> <span class="muted">${UNI[c.base]}${c.base === "u" || c.base === "m" ? "s" : ""}</span>${f !== 1 ? `<br><span class="muted" style="font-size:12px">para ${document.getElementById("personas").value} pers.: ${+(c.qty * f).toFixed(2)}</span>` : ""}</td>
       ${pps.map(v => `<td class="num">${v == null ? '<span class="muted">no informa</span>' : `<span class="${v === mn && vals.length > 1 ? "min" : ""}">${pesos(v)}</span>`}</td>`).join("")}
       <td class="num oc">${c.qty ? (mix ? `${pesos(mix.costo)}<br><span class="muted" style="font-size:12px">${TIENDAS[mix.t].n}</span>` : "—") : '<span class="muted">no se incluye</span>'}</td></tr>`;
     if (abiertas.has(c.id)) {
