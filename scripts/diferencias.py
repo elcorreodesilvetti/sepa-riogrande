@@ -1,12 +1,16 @@
 """Ranking de mayores diferencias de precio por mismo código de barras (EAN).
 
 Lee data/catalogo.json (generado por procesar.py) y escribe data/diferencias.json.
-Fotos: Open Food Facts / Open Beauty Facts / Open Products Facts (datos abiertos, ODbL/CC-BY-SA).
+Fotos: Open Food Facts / Open Beauty Facts / Open Products Facts (datos abiertos, ODbL/CC-BY-SA)
+y, si no hay, las tiendas online de Carrefour, Jumbo y Masonline (sólo con código idéntico).
+Las de tiendas se enlazan con su fuente, no se copian: son de los comercios o las marcas.
+Sólo para los ~100 productos del ranking; no usar para bajar el catálogo entero.
 Las búsquedas se guardan en data/imagenes_cache.json para no repetirlas.
 
 Uso: python scripts/diferencias.py [--sin-fotos]
 """
 import json
+import re
 import sys
 import time
 import urllib.error
@@ -24,6 +28,12 @@ FUENTES = [
     ("Open Beauty Facts", "https://world.openbeautyfacts.org"),
     ("Open Products Facts", "https://world.openproductsfacts.org"),
 ]
+TIENDAS_ONLINE = [
+    ("Carrefour", "https://www.carrefour.com.ar"),
+    ("Jumbo", "https://www.jumbo.com.ar"),
+    ("Masonline", "https://www.masonline.com.ar"),
+]
+LOTE = 20  # códigos por consulta a cada tienda
 UA = "sepa-riogrande-prototipo/0.1 (datos abiertos SEPA)"
 
 
@@ -98,6 +108,40 @@ def buscar_foto(ean, cache):
     return res
 
 
+def buscar_en_tiendas(eans, cache):
+    """Completa las fotos que faltan. En cache: None = falta mirar en tiendas; False = no está en ninguna."""
+    faltan = [e for e in eans if e in cache and cache[e] is None and e.isdigit() and len(e) in (8, 12, 13, 14)]
+    completo = True
+    for nombre, base in TIENDAS_ONLINE:
+        hallados = 0
+        for i in range(0, len(faltan), LOTE):
+            lote = set(faltan[i:i + LOTE])
+            fq = ",".join(f"alternateIds_Ean:{e}" for e in sorted(lote))
+            url = f"{base}/api/catalog_system/pub/products/search?_from=0&_to=49&fq={fq}"
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": UA})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    productos = json.load(r)
+            except Exception as e:  # no marcar como inexistente: se reintenta la próxima vez
+                print("  error", nombre, e)
+                completo = False
+                continue
+            for p in productos:
+                for sku in p.get("items", []):
+                    ean = sku.get("ean")
+                    if ean in lote and not cache[ean] and sku.get("images"):
+                        # pedir la versión de 200 px en vez de la original
+                        img = re.sub(r"/ids/(\d+)/", r"/ids/\1-200-200/", sku["images"][0]["imageUrl"])
+                        cache[ean] = {"u": img, "f": nombre, "l": p["link"]}
+                        hallados += 1
+            time.sleep(1.5)
+        faltan = [e for e in faltan if not cache[e]]
+        print(f"  {nombre}: {hallados} fotos; faltan {len(faltan)}")
+    if completo:
+        for e in faltan:
+            cache[e] = False
+
+
 def main():
     sin_fotos = "--sin-fotos" in sys.argv
     cat = json.loads((DATA / "catalogo.json").read_text(encoding="utf-8"))
@@ -113,13 +157,16 @@ def main():
             if t in f:
                 fila[t] = [f[t][0]] + ([f[t][2]] if len(f[t]) > 2 else [])  # precio [, bulto]
         if not sin_fotos:
-            foto = buscar_foto(f["e"], cache)
-            if foto:
-                fila["img"] = foto
+            buscar_foto(f["e"], cache)
         salida.append(fila)
         if (i + 1) % 20 == 0:
             print(f"  {i + 1}/{len(items)}")
             cache_p.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    if not sin_fotos:
+        buscar_en_tiendas([x["e"] for x in salida], cache)
+        for x in salida:
+            if cache.get(x["e"]):
+                x["img"] = cache[x["e"]]
     cache_p.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     out = {"meta": cat["meta"], "top": TOP, "limite_dudoso": LIMITE_DUDOSO, "items": salida}
     (DATA / "diferencias.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
