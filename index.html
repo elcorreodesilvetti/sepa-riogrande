@@ -1,1 +1,58 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Precios Río Grande — 5 prototipos</title></head><body><p>En construcción…</p></body></html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Precios Río Grande — 5 prototipos</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f5f7;color:#191919;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:24px 16px 40px}
+  h1{font-size:30px;margin:0 0 4px}
+  .sub{color:#555;margin:0 0 10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:16px}
+  a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid #e1e4ea;border-radius:16px;padding:16px;transition:transform .1s,box-shadow .1s}
+  a.card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+  .num{font-size:12px;font-weight:700;letter-spacing:.1em;color:#888}
+  .card h2{font-size:19px;margin:2px 0 6px}
+  .card p{margin:0 0 8px;color:#444;font-size:14.5px}
+  .card ul{margin:0;padding-left:18px;color:#555;font-size:13.5px}
+  .muestra{height:8px;border-radius:4px;margin:10px 0 0}
+  .datos{background:#fff;border:1px solid #e1e4ea;border-radius:16px;padding:14px 16px;margin-top:18px;font-size:14.5px}
+  .pie{color:#777;font-size:12.5px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🛒 Precios de Río Grande — 5 prototipos</h1>
+  <p class="sub">Cinco formas distintas de mostrar los mismos datos reales del SEPA (Carrefour, La Anónima, Diarco y Maxiconsumo), para elegir qué gusta de cada una.</p>
+  <div id="aviso"></div>
+  <div class="grid">
+    <a class="card" href="p1/"><div class="num">PROTOTIPO 1</div><h2>🛒 La canasta del mes</h2>
+      <p>Cuánto cuesta la canasta familiar en cada comercio y combinándolos.</p>
+      <ul><li>Totales por comercio y "combinando"</li><li>Cantidades editables, personas en la casa</li><li>Detalle del producto elegido en cada lugar</li></ul>
+      <div class="muestra" style="background:#2a6f4e"></div></a>
+    <a class="card" href="p2/"><div class="num">PROTOTIPO 2</div><h2>🔎 Góndola</h2>
+      <p>Buscador tipo app de celular con los 19 mil productos.</p>
+      <ul><li>Búsqueda por nombre, marca o código</li><li>Escáner de código de barras (Chrome Android)</li><li>"Mi lista" con totales por comercio</li></ul>
+      <div class="muestra" style="background:#121417"></div></a>
+    <a class="card" href="p3/"><div class="num">PROTOTIPO 3</div><h2>🚦 Mi semáforo</h2>
+      <p>Tus productos, tus marcas y tu precio objetivo: ¿conviene hoy?</p>
+      <ul><li>Producto exacto, marcas aceptadas o cualquier marca</li><li>"Cuánto te cuesta la fidelidad a la marca"</li><li>Exportar / importar tu lista</li></ul>
+      <div class="muestra" style="background:linear-gradient(90deg,#0aac23,#fbb315,#dc3c3d)"></div></a>
+    <a class="card" href="p4/"><div class="num">PROTOTIPO 4</div><h2>📰 ¿Conviene ir al mayorista?</h2>
+      <p>Análisis tipo nota periodística: ahorro contra desembolso del bulto.</p>
+      <ul><li>Cifras clave mayorista vs minorista</li><li>Gráfico ahorro % vs plata a poner</li><li>Mejores bultos por ahorro mensual y meses que dura</li></ul>
+      <div class="muestra" style="background:#9c2f1f"></div></a>
+    <a class="card" href="p5/"><div class="num">PROTOTIPO 5</div><h2>📊 Tablero de precios</h2>
+      <p>Panel de datos: quién es más barato en cada categoría, ofertas y calidad.</p>
+      <ul><li>Mapa de calor categoría × comercio</li><li>Ofertas vigentes con alerta de "lista sospechosa"</li><li>Errores de carga detectados, a la vista</li></ul>
+      <div class="muestra" style="background:#0f1b2d"></div></a>
+  </div>
+  <div class="datos"><b>Sobre los datos.</b> Precios oficiales informados por los comercios al SEPA (Precios Claros, Secretaría de Comercio), datos abiertos CC‑BY 4.0. Minoristas del 20/12/2026 (Carrefour: 2 sucursales; La Anónima: 5) y mayoristas del 18/12/2026 (Diarco y Maxiconsumo). Nada inventado; todo <b>en verificación</b> hasta contrastarlo en góndola. Comparaciones por kilo, litro, unidad o metro, con filtro de errores de carga. Todavía no hay historia de precios: es una foto de un día.</div>
+  <p class="pie">Prototipos sin relación con los comercios mencionados. Código y datos procesados en este repositorio.</p>
+</div>
+<script src="comun.js"></script>
+<script>document.getElementById("aviso").innerHTML = bannerVerificacion(null);</script>
+</body>
+</html>
