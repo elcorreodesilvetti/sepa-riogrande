@@ -16,7 +16,7 @@ Regenerar en la computadora, con la rama `historia` bajada en `hist/`:
 
 ```
 python scripts/sepa.py armar hist csv
-python scripts/procesar.py csv/min.csv csv/may.csv
+python scripts/procesar.py csv/min.csv csv/may.csv csv/fechas.json
 python scripts/diferencias.py --sin-red
 python scripts/sepa.py serie hist data/historia.json
 ```
