@@ -29,6 +29,7 @@
   button.b.s{background:var(--acc2);color:var(--acc)}
   button.b.x{background:none;color:var(--bad);padding:12px 8px}
   button.b:disabled{opacity:.45;cursor:default}
+  .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
   .chip{font:inherit;font-size:14px;background:#fff;border:1px solid #b9c0b8;border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--ink)}
   :focus-visible{outline:3px solid #5aa583;outline-offset:2px}
   .ver{border-radius:12px;padding:16px;margin:14px 0}
@@ -67,17 +68,18 @@
 <body>
 <div class="wrap">
   <h1 id="tit">¿Es precio?</h1>
-  <div id="aviso"></div>
+  <p class="m" id="corto" style="margin:4px 0 8px"></p>
   <main>
     <section id="v-es"></section>
     <section id="v-buscar" hidden></section>
     <section id="v-ofertas" hidden></section>
     <section id="v-refs" hidden></section>
   </main>
+  <div id="aviso"></div>
   <div class="pie" id="pie"></div>
 </div>
 <nav aria-label="Secciones">
-  <button data-v="es">¿Es precio?</button><button data-v="buscar">Buscar</button><button data-v="ofertas">Ofertas</button><button data-v="refs">Mis referencias</button>
+  <button data-v="es">¿Es precio?</button><button data-v="buscar">Buscar</button><button data-v="ofertas">Ofertas</button><button data-v="refs">Referencias</button>
 </nav>
 <dialog id="ed" aria-label="Editar precio de referencia"></dialog>
 <script src="../comun.js"></script>
@@ -140,7 +142,12 @@ function veredicto(d) {
 }
 const difTxt = d => Math.abs(d) < 0.5 ? "igual que" : `${Math.abs(d).toFixed(0)}% ${d < 0 ? "menos" : "más"} que`;
 function refsDe(i) { return REFS.filter(r => r.base === i.b && i.q && (r.items.some(x => x.e === i.e) || (r.busq && r.set && r.set.has(i.e)))); }
-function prepararRefs() { REFS.forEach(r => Object.defineProperty(r, "set", { value: new Set(r.busq ? buscar(r.busq).r.map(i => i.e) : []), configurable: true, enumerable: false })); }
+// Parecidos = lo que encuentra la búsqueda; si todo lo elegido es del mismo tipo (p. ej. aceite de girasol), sólo ese tipo.
+function parecidos(r) {
+  const el = r.items.map(x => PORE[x.e]).filter(Boolean), c = el.length && el.every(i => i.c && i.c === el[0].c) ? el[0].c : null;
+  return (r.busq ? buscar(r.busq).r : []).filter(i => !c || i.c === c);
+}
+function prepararRefs() { REFS.forEach(r => Object.defineProperty(r, "set", { value: new Set(parecidos(r).map(i => i.e)), configurable: true, enumerable: false })); }
 const tagRef = (i, pp) => refsDe(i).map(r => { const d = (pp / valorRef(r) - 1) * 100, v = veredicto(d); return `<span class="tag ${v.c}">${v.i} ${difTxt(d)} tu referencia ${esc(r.nombre)}</span>`; }).join("");
 
 // ---------- 1. ¿Es precio? ----------
@@ -195,7 +202,8 @@ function resultadoEs() {
 }
 
 // ---------- 2. Buscar ----------
-let bu = { q: "", orden: "dif", amplio: false, n: 30 };
+let bu = { q: "", orden: "dif", amplio: false, cat: "", n: 30 };
+const nomCat = id => (CATS.find(c => c.id === id) || {}).nombre;
 const chkSuper = () => `<label class="chk"><input type="checkbox" data-super ${soloSuper ? "checked" : ""}>Sólo supermercados (sin mayoristas)</label>`;
 function vistaBuscar() {
   $("v-buscar").innerHTML = `<p class="sub">Escribí un producto y te muestro dónde está más barato.</p>
@@ -208,21 +216,27 @@ function vistaBuscar() {
 function listaBuscar() {
   const el = $("bres");
   if (palabras(bu.q).join("").length < 2) { el.innerHTML = `<div class="fila" style="margin-top:8px">${["Vinos", "Aceite girasol", "Yerba", "Fideos", "Café", "Detergente"].map(s => `<button class="chip" data-suge="${s}">${s}</button>`).join("")}</div>`; return; }
-  const { r, otros } = buscar(bu.q, bu.amplio), base = baseComun(r);
+  let { r, otros } = buscar(bu.q, bu.amplio);
+  // tipos dentro de lo buscado: aceite → girasol, oliva, mezcla…
+  const cc = {}; r.forEach(i => { if (i.c && nomCat(i.c)) cc[i.c] = (cc[i.c] || 0) + 1; });
+  const tipos = Object.keys(cc).filter(c => cc[c] > 2 || c === bu.cat).sort((a, b) => cc[b] - cc[a]);
+  const mezcla = tipos.length > 1 && !bu.cat;
+  if (bu.cat) { r = r.filter(i => i.c === bu.cat); otros = 0; }
+  const base = baseComun(r), tema = bu.cat ? nomCat(bu.cat) : bu.q;
   let fs = r.map(i => {
     const ps = precios(i); if (!ps.length) return null;
     const of = ofertasDe(i).filter(o => !o.vencida).sort((a, b) => b.desc - a.desc);
     const lo = ps[0], hi = ps[ps.length - 1];
     return { i, ps, of, lo, hi, dif: ps.length > 1 ? (1 - lo.p / hi.p) * 100 : -1, pp: i.b === base && lo.pp ? lo.pp : Infinity, d: of.length ? of[0].desc : -1 };
   }).filter(Boolean);
-  const med = mediana(fs.filter(f => f.pp < Infinity && !f.i.x).map(f => f.pp));
+  const med = mezcla ? null : mediana(fs.filter(f => f.pp < Infinity && !f.i.x).map(f => f.pp));
   if (bu.orden === "of") fs = fs.filter(f => f.d > 0);
   const ord = { dif: (a, b) => b.dif - a.dif, pp: (a, b) => a.pp - b.pp, of: (a, b) => b.d - a.d }[bu.orden];
   fs.sort((a, b) => (a.i.x || 0) - (b.i.x || 0) || ord(a, b));
-  el.innerHTML = `<div class="card"><b>${fs.length.toLocaleString("es-AR")} ${bu.orden === "of" ? "en oferta" : "productos"}</b>${med ? ` · precio típico ${porU(med, base)}` : ""}
+  el.innerHTML = (tipos.length && (tipos.length > 1 || bu.cat || cc[tipos[0]] < r.length) ? `<div class="fila" style="margin-top:8px" role="group" aria-label="Tipo">${["", ...tipos].map(c => `<button class="chip" data-cat="${c}" aria-pressed="${bu.cat === c}">${c ? esc(nomCat(c)) : "Todo"}</button>`).join("")}</div>` : "") + `<div class="card"><b>${fs.length.toLocaleString("es-AR")} ${bu.orden === "of" ? "en oferta" : "productos"}</b>${med ? ` · precio típico ${porU(med, base)}` : ""}
       ${bu.orden === "dif" ? `<p class="d" style="margin:4px 0 0">El % es cuánto ahorrás comprando en el más barato en vez del más caro, para el mismo producto exacto.</p>` : ""}
       ${otros ? `<label class="chk"><input type="checkbox" id="bamp">Incluir otros ${otros} que sólo lo mencionan</label>` : bu.amplio ? `<label class="chk"><input type="checkbox" id="bamp" checked>Incluir los que sólo lo mencionan</label>` : ""}
-      ${r.length ? `<div style="margin-top:8px"><button class="b s" data-nueva="${esc(bu.q)}">Crear mi referencia de «${esc(bu.q)}»</button></div>` : ""}</div>` +
+      ${r.length ? `<div style="margin-top:8px"><button class="b s" data-nueva="${esc(tema)}">Crear mi referencia de «${esc(tema)}»</button></div>` : ""}</div>` +
     (fs.length ? fs.slice(0, bu.n).map(f => tarjeta(f, med, base)).join("") : `<div class="card">No encontré nada. Probá con una palabra más corta o sin la marca.</div>`) +
     (fs.length > bu.n ? `<button class="b s" data-acc="mas" style="width:100%">Ver más</button>` : "");
 }
@@ -241,7 +255,7 @@ function vistaOfertas() {
   $("v-ofertas").innerHTML = `<p class="sub">Ofertas informadas por los supermercados. Los mayoristas no informan ofertas y las promociones de bancos no figuran.</p>
     <input type="search" id="oq" placeholder="Todas, o escribí: vinos, café…" aria-label="Filtrar ofertas" value="${esc(ofe.q)}" autocomplete="off">
     <div class="dos"><div><label class="c" for="ot">Supermercado</label><select id="ot"><option value="">Los dos</option><option value="car">Carrefour</option><option value="ano">La Anónima</option></select></div>
-    <div><label class="c" for="oord">Ordenar por</label><select id="oord"><option value="desc">Mayor % de descuento</option><option value="pp">Más barato por litro o kilo</option></select></div></div>
+    <div><label class="c" for="oord">Ordenar por</label><select id="oord"><option value="desc">Mayor descuento</option><option value="pp">Precio por L o kg</option></select></div></div>
     <div class="fila"><label class="chk"><input type="checkbox" id="ouna" ${ofe.una ? "checked" : ""}>Ocultar las de «llevando 2»</label>
     ${REFS.length ? `<label class="chk"><input type="checkbox" id="oref" ${ofe.ref ? "checked" : ""}>Sólo productos de mis referencias</label>` : ""}</div><div id="ores"></div>`;
   $("ot").value = ofe.t; $("oord").value = ofe.orden; listaOfertas();
@@ -280,12 +294,14 @@ function vistaRefs() {
   $("v-refs").innerHTML = cab + `<button class="b" data-nueva="">Nueva referencia</button>` + REFS.map(r => {
     const v = valorRef(r), its = [...r.set].map(e => PORE[e]).filter(i => i && i.b === r.base && i.q && !i.x);
     const ops = its.flatMap(i => [...precios(i).map(o => ({ i, ...o })), ...ofertasDe(i).filter(o => !o.vencida).map(o => ({ i, ...o, oferta: o }))]).filter(o => o.pp < v * 0.995).sort((a, b) => a.pp - b.pp);
+    const marcas = new Set(r.items.map(x => PORE[x.e] && normTxt(PORE[x.e].m)).filter(Boolean));
+    ops.forEach(o => { o.mia = marcas.has(normTxt(o.i.m)); }); ops.sort((a, b) => b.mia - a.mia || a.pp - b.pp);
     const ts = tamanos({ base: r.base, items: its });
     const camb = r.items.some(x => { const h = hoyDe(x); return h && Math.abs(h - x.p) > .5; });
     return `<article class="card"><div class="cab"><h2>${esc(r.nombre)}</h2><div class="gr">${porU(v, r.base)}<small>${r.items.length > 1 ? `promedio de ${r.items.length} precios` : "1 precio"}</small></div></div>
       ${ts.length ? `<table><tr><th>Tamaño</th><th class="n">Hasta cuánto pagar</th></tr>${ts.map(q => `<tr><td>${cantTxt(q, r.base)}</td><td class="n"><b>${pesos(v * q)}</b></td></tr>`).join("")}</table>` : ""}
       <details><summary>Precios que promedié (${r.items.length})</summary><table>${r.items.map(x => { const h = hoyDe(x); return `<tr><td>${esc(x.n)}<br><span class="m">${x.t ? TIENDAS[x.t].n : "Visto por mí"} · ${fechaCorta(x.f)}${h && Math.abs(h - x.p) > .5 ? ` · hoy ${pesos(h)}` : ""}</span></td><td class="n">${pesos(x.p)}<br><span class="m">${porU(x.p / x.q, r.base)}</span></td></tr>`; }).join("")}</table>${camb ? `<button class="b s" data-acc="actualizar" data-id="${r.id}">Actualizar a los precios de hoy</button>` : ""}</details>
-      <details ${ops.length ? "open" : ""}><summary>Hoy por debajo de tu referencia (${ops.length})</summary>${ops.length ? `<table>${ops.slice(0, 5).map(o => `<tr><td>${esc(o.i.n)}<br><span class="m"><span class="dot" style="background:${TIENDAS[o.t].c}"></span>${TIENDAS[o.t].n} · ${pesos(o.p)} c/u${o.bulto > 1 ? ` · sólo por bulto de ${o.bulto}` : ""}${o.oferta ? ` · oferta: ${condTxt(o.oferta).toLowerCase()}` : ""}</span></td><td class="n"><b>−${((1 - o.pp / v) * 100).toFixed(0)}%</b><br><span class="m">${porU(o.pp, r.base)}</span></td></tr>`).join("")}</table>` : `<p class="d">Nada más barato que tu referencia${soloSuper ? " en los supermercados" : ""}.</p>`}</details>
+      <details ${ops.length ? "open" : ""}><summary>Hoy por debajo de tu referencia (${ops.length})</summary>${ops.length ? `<p class="d">Primero tus marcas, después el resto.</p><table>${ops.slice(0, 6).map(o => `<tr><td>${esc(o.i.n)}${o.mia ? ` <span class="tag good" style="margin:0">Tu marca</span>` : ""}<br><span class="m"><span class="dot" style="background:${TIENDAS[o.t].c}"></span>${TIENDAS[o.t].n} · ${pesos(o.p)} c/u${o.bulto > 1 ? ` · sólo por bulto de ${o.bulto}` : ""}${o.oferta ? ` · oferta: ${condTxt(o.oferta).toLowerCase()}` : ""}</span></td><td class="n"><b>−${((1 - o.pp / v) * 100).toFixed(0)}%</b><br><span class="m">${porU(o.pp, r.base)}</span></td></tr>`).join("")}</table>` : `<p class="d">Nada más barato que tu referencia${soloSuper ? " en los supermercados" : ""}.</p>`}</details>
       <div class="fila"><button class="b s" data-acc="usar" data-id="${r.id}">Comparar un precio</button><button class="b s" data-acc="editar" data-id="${r.id}">Editar</button><button class="b x" data-acc="borrar" data-id="${r.id}">Borrar</button></div></article>`;
   }).join("") + chkSuper() + pasar;
 }
@@ -360,7 +376,8 @@ document.addEventListener("click", ev => {
   if (d.v) ver(d.v);
   else if (d.acc) ACC[d.acc](b);
   else if (d.nueva !== undefined) abrirEditor(null, d.nueva);
-  else if (d.suge) { bu.q = d.suge; bu.n = 30; vistaBuscar(); }
+  else if (d.suge) { bu.q = d.suge; bu.cat = ""; bu.n = 30; vistaBuscar(); }
+  else if (d.cat !== undefined) { bu.cat = d.cat; bu.n = 30; listaBuscar(); }
   else if (d.tam) { const q = +d.tam, b0 = elegido().base; es.uni = UNIDADES[b0].length > 1 && q >= 1 ? 1 : 0; es.cont = String(+(q / UNIDADES[b0][es.uni][1]).toFixed(3)).replace(".", ","); $("econ").value = es.cont; $("euni").value = es.uni; resultadoEs(); if (!es.precio) $("epre").focus(); }
   else if (d.quitar) { E.items.splice(+d.quitar, 1); if (!E.items.length) E.base = null; listaEditor(); pieEditor(); }
   else if (d.e) {
@@ -377,7 +394,7 @@ document.addEventListener("input", ev => {
   if (t.matches("[data-super]")) { soloSuper = t.checked; try { localStorage.setItem(LS_SUP, soloSuper); } catch (e) {} if ($("ed").open) listaEditor(); else ver(vista, false); return; }
   ({ epre() { es.precio = t.value; resultadoEs(); }, econ() { es.cont = t.value; resultadoEs(); }, euni() { es.uni = +t.value; resultadoEs(); },
     esel() { es.sel = t.value; es.cont = ""; es.uni = 0; vistaEs(); },
-    bq() { bu.q = t.value; bu.n = 30; bu.amplio = false; luego(listaBuscar); }, bord() { bu.orden = t.value; listaBuscar(); }, bamp() { bu.amplio = t.checked; listaBuscar(); },
+    bq() { bu.q = t.value; bu.n = 30; bu.amplio = false; bu.cat = ""; luego(listaBuscar); }, bord() { bu.orden = t.value; listaBuscar(); }, bamp() { bu.amplio = t.checked; listaBuscar(); },
     oq() { ofe.q = t.value; ofe.n = 30; luego(listaOfertas); }, ot() { ofe.t = t.value; listaOfertas(); }, oord() { ofe.orden = t.value; listaOfertas(); }, ouna() { ofe.una = t.checked; listaOfertas(); }, oref() { ofe.ref = t.checked; listaOfertas(); },
     ebus() { E.busq = t.value; E.n = 25; luego(listaEditor); } }[t.id] || (() => {}))();
 });
@@ -399,11 +416,13 @@ Promise.all([cargar("catalogo"), cargar("canasta"), cargar("ofertas")]).then(([c
     } else i.q = null;
     if (k && Object.values(k.p.o).some(o => o.err)) i.x = 1;
     i.tk = tokens(i.n + " " + i.m + " " + (k ? k.c.nombre : ""));
-    i.tk0 = [tokens(i.n)[0] || ""]; if (k) i.tk0.push(tokens(k.c.nombre)[0]);
+    i.tk0 = /\b\d{1,2}w\b|hornillo|\bmotor/i.test(i.n) ? [] : [tokens(i.n)[0] || ""]; // aceite de motor no es "aceite" if (k) i.tk0.push(tokens(k.c.nombre)[0]);
     PORE[i.e] = i;
   });
   ITEMS = cat.items; prepararRefs();
-  $("aviso").innerHTML = bannerVerificacion(META); $("pie").innerHTML = pie();
+  $("aviso").innerHTML = bannerVerificacion(META);
+  $("corto").innerHTML = `⚠ Precios del ${fechaCorta(META.fecha_minorista)} (mayoristas, ${fechaCorta(META.fecha_mayorista)}), <a href="#aviso" style="color:inherit">en verificación</a>`;
+  $("corto").querySelector("a").onclick = e => { e.preventDefault(); $("aviso").scrollIntoView(); }; $("pie").innerHTML = pie();
   ver(location.hash.slice(1));
 }).catch(e => { console.error(e); $("v-es").innerHTML = `<div class="card">No se pudieron cargar los precios. Revisá la conexión y volvé a abrir la página.</div>`; });
 </script>
