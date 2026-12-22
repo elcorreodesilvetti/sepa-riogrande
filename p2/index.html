@@ -93,7 +93,7 @@
 
 <script src="../comun.js"></script>
 <script>
-let ITEMS = [], CATS = {}, IDX = [], lista = new Set(JSON.parse(localStorage.getItem("p2_lista") || "[]"));
+let OFE = {}, ITEMS = [], CATS = {}, IDX = [], lista = new Set(JSON.parse(localStorage.getItem("p2_lista") || "[]"));
 let solo2 = false, soloMin = false;
 
 function ppDe(it, p) {
@@ -132,7 +132,7 @@ function tarjeta(it) {
     const esMejor = os.length > 1 && val === mejorP && !it.x;
     h += `<div class="fila"><span class="dot" style="background:${TIENDAS[o.t].cd}"></span>
       <span>${TIENDAS[o.t].n}${esMejor ? ' <span class="mejor">· más barato</span>' : ""}<br>
-      ${o.promo ? `<span class="tag promo">promo ${pesos(o.promo)}</span>` : ""}
+      ${o.promo ? `<span class="tag promo">promo ${pesos(o.promo)}${OFE[it.e] && OFE[it.e][o.t] && OFE[it.e][o.t][1] === "2u" ? " llevando 2" : ""}</span>` : ""}
       ${o.bulto > 1 ? `<span class="tag bulto">bulto de ${o.bulto} ≈ ${pesos(o.p * o.bulto)}</span>` : o.bulto === 1 ? `<span class="tag">por unidad</span>` : ""}
       ${o.t === "dia" ? `<span class="tag">IVA a confirmar</span>` : ""}</span>
       <span class="precio"><b class="${esMejor ? "mejor" : ""}">${pesos(o.p)}</b> c/u<span class="pp">${o.pp ? pesos(o.pp.v) + o.pp.u : ""}</span></span></div>`;
@@ -291,7 +291,8 @@ function vista(l) {
   document.getElementById("tBuscar").classList.toggle("on", !l); document.getElementById("tLista").classList.toggle("on", l);
   if (l) verLista(); window.scrollTo(0, 0);
 }
-Promise.all([cargar("catalogo"), cargar("canasta")]).then(([cat, can]) => {
+Promise.all([cargar("catalogo"), cargar("canasta"), cargar("ofertas")]).then(([cat, can, ofe]) => {
+  OFE = ofe.items;
   ITEMS = cat.items;
   IDX = ITEMS.map(it => normTxt(it.n + " " + it.m + " " + it.e));
   can.categorias.forEach(c => CATS[c.id] = c.nombre);

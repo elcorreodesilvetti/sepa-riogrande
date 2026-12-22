@@ -79,6 +79,7 @@
  "promos": [
   {
    "e": "7500435252942",
+   "cond": "todos",
    "t": "ano",
    "n": "Suavizante Conc Brisa De Verano Downy Bot x 350 ml",
    "p": 3490.0,
@@ -89,6 +90,7 @@
   },
   {
    "e": "2507579000007",
+   "cond": "sd",
    "t": "car",
    "n": "Suprema Congelada x Kg",
    "p": 13500.0,
@@ -99,6 +101,7 @@
   },
   {
    "e": "7790742363008",
+   "cond": "sd",
    "t": "car",
    "n": "Leche Uat Entera Fort 3% La Serenisima Edge 1 L",
    "p": 3400.0,
@@ -109,6 +112,7 @@
   },
   {
    "e": "7791720024195",
+   "cond": "sd",
    "t": "car",
    "n": "Jabon Tocador Antibacterial Carrefour 3 x 90 g",
    "p": 3450.0,
@@ -119,6 +123,7 @@
   },
   {
    "e": "2507384000001",
+   "cond": "sd",
    "t": "car",
    "n": "Pollo Congelado",
    "p": 4690.0,
@@ -129,6 +134,7 @@
   },
   {
    "e": "7790742625304",
+   "cond": "todos",
    "t": "ano",
    "n": "Dulce De Leche Clasico La Serenisima x 400 g",
    "p": 4900.0,
@@ -139,6 +145,7 @@
   },
   {
    "e": "2510997000009",
+   "cond": "sd",
    "t": "car",
    "n": "Bola De Lomo Pul x Kg",
    "p": 22900.0,
@@ -149,6 +156,7 @@
   },
   {
    "e": "7790742363008",
+   "cond": "todos",
    "t": "ano",
    "n": "Leche Uat Entera Fort 3% La Serenisima Edge 1 L",
    "p": 3450.0,
@@ -159,6 +167,7 @@
   },
   {
    "e": "7790895651250",
+   "cond": "todos",
    "t": "ano",
    "n": "Agua De Mesa S/G 1.5 L Pack X4, Benedictino, 6000 ml",
    "p": 7700.0,
@@ -169,6 +178,7 @@
   },
   {
    "e": "7506195143834",
+   "cond": "sd",
    "t": "car",
    "n": "Suavizante Conc Brisa De Verano Downy Bot x 500 ml",
    "p": 10000.0,
@@ -179,6 +189,7 @@
   },
   {
    "e": "2505259000002",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Cremoso Supercrem Horma x Kg",
    "p": 11899.0,
@@ -189,6 +200,7 @@
   },
   {
    "e": "7790895647666",
+   "cond": "2u",
    "t": "ano",
    "n": "Agua De Mesa Sin Gas Benedictino Pet x 2.25 L",
    "p": 3200.0,
@@ -199,6 +211,7 @@
   },
   {
    "e": "7790895008146",
+   "cond": "2u",
    "t": "ano",
    "n": "Agua Mineral Sin Gas Bonaqua Pet x 2.5 L",
    "p": 3900.0,
@@ -209,6 +222,7 @@
   },
   {
    "e": "2509644000004",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Cremoso Puyehue Porcion x Kg",
    "p": 16190.0,
@@ -219,6 +233,7 @@
   },
   {
    "e": "7790895003882",
+   "cond": "2u",
    "t": "ano",
    "n": "Agua Mineral Sin Gas Bonaqua Pet x 2 L",
    "p": 3650.0,
@@ -229,6 +244,7 @@
   },
   {
    "e": "7790895647642",
+   "cond": "2u",
    "t": "ano",
    "n": "Agua De Mesa Sin Gas Benedictino x 500 ml",
    "p": 1850.0,
@@ -239,6 +255,7 @@
   },
   {
    "e": "7790895647659",
+   "cond": "2u",
    "t": "ano",
    "n": "Agua De Mesa Sin Gas Benedictino Pet x 1.5 L",
    "p": 2800.0,
@@ -249,6 +266,7 @@
   },
   {
    "e": "7790895003868",
+   "cond": "2u",
    "t": "ano",
    "n": "Agua Mineral Sin Gas Bonaqua Pet x 500 ml",
    "p": 1950.0,
@@ -259,6 +277,7 @@
   },
   {
    "e": "7790895003875",
+   "cond": "2u",
    "t": "ano",
    "n": "Agua Mineral Sin Gas Bonaqua Pet x 1.5 L",
    "p": 3000.0,
@@ -269,6 +288,7 @@
   },
   {
    "e": "7798364400538",
+   "cond": "todos",
    "t": "ano",
    "n": "Crema Dental Multibenef. 5En1, Meraki, 90 g",
    "p": 8550.0,
@@ -279,6 +299,7 @@
   },
   {
    "e": "7793253006709",
+   "cond": "sd",
    "t": "car",
    "n": "Lavandina Original Desinfectante Ayudin x 2 L",
    "p": 3100.0,
@@ -289,6 +310,7 @@
   },
   {
    "e": "7791905023210",
+   "cond": "sd",
    "t": "car",
    "n": "Lavandina Original Odex x 2 L",
    "p": 2600.0,
@@ -299,6 +321,7 @@
   },
   {
    "e": "2510865000001",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Cremoso Horma Classic x Kg",
    "p": 12949.0,
@@ -309,6 +332,7 @@
   },
   {
    "e": "7791905023227",
+   "cond": "sd",
    "t": "car",
    "n": "Lavandina Original Odex x 4 L",
    "p": 4950.0,
@@ -319,6 +343,7 @@
   },
   {
    "e": "7791720018521",
+   "cond": "sd",
    "t": "car",
    "n": "Shampoo Anticaspa Carrefour x 200 ml",
    "p": 3750.0,
@@ -329,6 +354,7 @@
   },
   {
    "e": "7792180001665",
+   "cond": "todos",
    "t": "ano",
    "n": "Aceite Girasol Canuelas Pet x 1.5 L",
    "p": 7250.0,
@@ -339,6 +365,7 @@
   },
   {
    "e": "7793890262476",
+   "cond": "sd",
    "t": "car",
    "n": "Pan Blanco Rodajas Finas Lactal Bolsa x 550 g",
    "p": 5263.7,
@@ -349,6 +376,7 @@
   },
   {
    "e": "7798159716257",
+   "cond": "sd",
    "t": "car",
    "n": "Huevo Blanco Carrefour Maple x 30 U",
    "p": 7590.0,
@@ -359,6 +387,7 @@
   },
   {
    "e": "2509067000001",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Cremoso Fracc Silvia",
    "p": 18670.0,
@@ -369,6 +398,7 @@
   },
   {
    "e": "0736684257071",
+   "cond": "sd",
    "t": "car",
    "n": "Pan Molde Multicereal Gastronomia Del Sur x 610 g",
    "p": 7450.0,
@@ -379,6 +409,7 @@
   },
   {
    "e": "7791720031858",
+   "cond": "sd",
    "t": "car",
    "n": "Detergente Baja Esp Carrefour Expert Dp 3000 ml",
    "p": 9390.0,
@@ -389,6 +420,7 @@
   },
   {
    "e": "7791905000020",
+   "cond": "sd",
    "t": "car",
    "n": "Lavandina Concentrada Querubin x 1 L",
    "p": 1600.0,
@@ -399,6 +431,7 @@
   },
   {
    "e": "7791720032909",
+   "cond": "sd",
    "t": "car",
    "n": "Jabon Tocador Rosa Carrefour Soft 3 x 125 g",
    "p": 3050.0,
@@ -409,6 +442,7 @@
   },
   {
    "e": "7791720032886",
+   "cond": "sd",
    "t": "car",
    "n": "Jabon Tocador Blanco Carrefour Soft 3X125 Gr",
    "p": 3050.0,
@@ -419,6 +453,7 @@
   },
   {
    "e": "7794270035529",
+   "cond": "sd",
    "t": "car",
    "n": "Harina De Trigo 0000 Barbara x 1 kg",
    "p": 1649.0,
@@ -429,6 +464,7 @@
   },
   {
    "e": "7791720031834",
+   "cond": "sd",
    "t": "car",
    "n": "Jabon Liquido P Ropa Carrefour Expert Bot x 800 ml",
    "p": 3650.0,
@@ -439,6 +475,7 @@
   },
   {
    "e": "2508695000001",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Cremoso 1 8 Cremac x Kg",
    "p": 17610.0,
@@ -449,6 +486,7 @@
   },
   {
    "e": "7791905000372",
+   "cond": "sd",
    "t": "car",
    "n": "Lavandina Concentrada Querubin x 4 L",
    "p": 5900.0,
@@ -459,6 +497,7 @@
   },
   {
    "e": "7791905000037",
+   "cond": "sd",
    "t": "car",
    "n": "Lavandina Concentrada Querubin x 2 L",
    "p": 3000.0,
@@ -469,6 +508,7 @@
   },
   {
    "e": "7794270035512",
+   "cond": "sd",
    "t": "car",
    "n": "Harina 000 Barbara x 1 kg",
    "p": 1199.0,
@@ -479,6 +519,7 @@
   },
   {
    "e": "2507578000008",
+   "cond": "sd",
    "t": "car",
    "n": "Pechuga De Pollo Congelada x Kg",
    "p": 8990.0,
@@ -489,6 +530,7 @@
   },
   {
    "e": "7908612900264",
+   "cond": "sd",
    "t": "car",
    "n": "Suprema Congelada Imp x 2 Kilos.",
    "p": 18900.0,
@@ -499,6 +541,7 @@
   },
   {
    "e": "7790070562258",
+   "cond": "sd",
    "t": "car",
    "n": "Harina De Trigo 000 C Vitaminas Favorita x 1 kg",
    "p": 1150.0,
@@ -509,6 +552,7 @@
   },
   {
    "e": "7791720023549",
+   "cond": "sd",
    "t": "car",
    "n": "Jabon Liquido P Ropa Carrefour Dp x 800 ml",
    "p": 2790.0,
@@ -519,6 +563,7 @@
   },
   {
    "e": "7791720031865",
+   "cond": "sd",
    "t": "car",
    "n": "Detergente Baja Esp Carrefour Expert Dp 800 ml",
    "p": 2790.0,
@@ -529,6 +574,7 @@
   },
   {
    "e": "7798159716004",
+   "cond": "sd",
    "t": "car",
    "n": "Jabon Tocador Glicerina Carrefour 3 x 90 g",
    "p": 3490.0,
@@ -539,6 +585,7 @@
   },
   {
    "e": "7798159715847",
+   "cond": "sd",
    "t": "car",
    "n": "Suavizante Premmium Sol De Verano Carrefour X900Cc",
    "p": 3490.0,
@@ -549,6 +596,7 @@
   },
   {
    "e": "7791720029862",
+   "cond": "sd",
    "t": "car",
    "n": "Suavizante Clasico Carrefour Essential Dp x 3 L",
    "p": 9290.0,
@@ -559,6 +607,7 @@
   },
   {
    "e": "7798108342858",
+   "cond": "sd",
    "t": "car",
    "n": "Crema Dental Blanqueadora Carrefour Soft x 90 g",
    "p": 3390.0,
@@ -569,6 +618,7 @@
   },
   {
    "e": "7791720031827",
+   "cond": "sd",
    "t": "car",
    "n": "Jabon Liquido P Ropa Carrefour Expert Bot x 3 L",
    "p": 11290.0,
@@ -579,6 +629,7 @@
   },
   {
    "e": "0736684257057",
+   "cond": "sd",
    "t": "car",
    "n": "Pan De Molde Blanco Gastronomia Del Sur x 540 g",
    "p": 4500.0,
@@ -589,6 +640,7 @@
   },
   {
    "e": "2506116000005",
+   "cond": "sd",
    "t": "car",
    "n": "Carne Picada De Novillo x Kg",
    "p": 11900.0,
@@ -599,6 +651,7 @@
   },
   {
    "e": "7791913000791",
+   "cond": "todos",
    "t": "ano",
    "n": "Gaseosa Cola Pet, Doble Cola, 3000 ml",
    "p": 2950.0,
@@ -609,6 +662,7 @@
   },
   {
    "e": "2507196000008",
+   "cond": "sd",
    "t": "car",
    "n": "Pechuga De Pollo E Bandejas x Kg Pollolin",
    "p": 9990.0,
@@ -619,6 +673,7 @@
   },
   {
    "e": "2509005000001",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Cremoso 1 8 Classic x Kg C",
    "p": 14990.0,
@@ -629,6 +684,7 @@
   },
   {
    "e": "7798042381166",
+   "cond": "sd",
    "t": "car",
    "n": "Huevo Blanco Mediano Granja Almeyra Maple x 30 Un",
    "p": 6590.0,
@@ -639,6 +695,7 @@
   },
   {
    "e": "7790787960668",
+   "cond": "sd",
    "t": "car",
    "n": "Manteca Extra Calidad Ilolay x 200 g",
    "p": 4600.0,
@@ -649,6 +706,7 @@
   },
   {
    "e": "7791290794085",
+   "cond": "sd",
    "t": "car",
    "n": "Detergente Bioactive Limon Cif Repuesto x 450 ml",
    "p": 4300.0,
@@ -659,6 +717,7 @@
   },
   {
    "e": "2509416000003",
+   "cond": "sd",
    "t": "car",
    "n": "Manzana Royal Gala x Kg (T)",
    "p": 3790.0,
@@ -669,6 +728,7 @@
   },
   {
    "e": "2509415000004",
+   "cond": "sd",
    "t": "car",
    "n": "Manzana Rome x Kg (T)",
    "p": 3790.0,
@@ -679,6 +739,7 @@
   },
   {
    "e": "7791720036273",
+   "cond": "sd",
    "t": "car",
    "n": "Pure De Tomates Bulnez x 520 g",
    "p": 859.0,
@@ -689,6 +750,7 @@
   },
   {
    "e": "7790580132194",
+   "cond": "sd",
    "t": "car",
    "n": "Mermelada Naranja Arcor x 454 g",
    "p": 3500.0,
@@ -699,6 +761,7 @@
   },
   {
    "e": "7790580123437",
+   "cond": "sd",
    "t": "car",
    "n": "Mermelada Ciruela Arcor x 454 g",
    "p": 3500.0,
@@ -709,6 +772,7 @@
   },
   {
    "e": "7790580132163",
+   "cond": "sd",
    "t": "car",
    "n": "Mermelada Durazno Arcor x 454 g",
    "p": 2900.0,
@@ -719,6 +783,7 @@
   },
   {
    "e": "7791720032930",
+   "cond": "sd",
    "t": "car",
    "n": "Papel Higienico Dh Carrefour Essential 4X30 Mts",
    "p": 4190.0,
@@ -729,6 +794,7 @@
   },
   {
    "e": "7798159718961",
+   "cond": "sd",
    "t": "car",
    "n": "Papel Higienico D Hoja Carrefour 4 x 30 Mts",
    "p": 4190.0,
@@ -739,6 +805,7 @@
   },
   {
    "e": "7791080001416",
+   "cond": "sd",
    "t": "car",
    "n": "Repa. Toalla 38X58",
    "p": 11990.0,
@@ -749,6 +816,7 @@
   },
   {
    "e": "7797196023342",
+   "cond": "sd",
    "t": "car",
    "n": "Portavela Vidrio Estrella",
    "p": 3000.0,
@@ -759,6 +827,7 @@
   },
   {
    "e": "7791080001393",
+   "cond": "sd",
    "t": "car",
    "n": "Repa. Lienzo 38X50",
    "p": 8490.0,
@@ -769,6 +838,7 @@
   },
   {
    "e": "3616475712163",
+   "cond": "sd",
    "t": "car",
    "n": "Aspiradora Robot Eureka Ner200L",
    "p": 239000.0,
@@ -779,6 +849,7 @@
   },
   {
    "e": "7799029039759",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Tex Basic 1 Pl",
    "p": 49990.0,
@@ -789,6 +860,7 @@
   },
   {
    "e": "7799029036345",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Tex Basic 1 Pl",
    "p": 49990.0,
@@ -799,6 +871,7 @@
   },
   {
    "e": "7797003956290",
+   "cond": "sd",
    "t": "car",
    "n": "Secarropas Cent Columbia Hts5503 5.5 kg Turquesa",
    "p": 229000.0,
@@ -809,6 +882,7 @@
   },
   {
    "e": "7797003600018",
+   "cond": "sd",
    "t": "car",
    "n": "Secarropas Por Calor Columbia Scp 6000",
    "p": 229000.0,
@@ -819,6 +893,7 @@
   },
   {
    "e": "7790368296650",
+   "cond": "sd",
    "t": "car",
    "n": "Horno Electrico Ultracom 36 L Uc36B",
    "p": 169000.0,
@@ -829,6 +904,7 @@
   },
   {
    "e": "7791080001447",
+   "cond": "sd",
    "t": "car",
    "n": "Repasador Multicolor Art 144",
    "p": 13990.0,
@@ -839,6 +915,7 @@
   },
   {
    "e": "7798366200877",
+   "cond": "sd",
    "t": "car",
    "n": "Horno Electrico Daewoo 41 L Negro Dw 5094Ca 55 Con",
    "p": 279000.0,
@@ -849,6 +926,7 @@
   },
   {
    "e": "7799029030923",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Tex Micro Lisos 1 1 2 Pl",
    "p": 54690.0,
@@ -859,6 +937,7 @@
   },
   {
    "e": "7770820250062",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Tex Micro Rayado Twin",
    "p": 79990.0,
@@ -869,6 +948,7 @@
   },
   {
    "e": "3616957985795",
+   "cond": "sd",
    "t": "car",
    "n": "Radio Pocket Bluesky Bpr31",
    "p": 29000.0,
@@ -879,6 +959,7 @@
   },
   {
    "e": "3616959279540",
+   "cond": "sd",
    "t": "car",
    "n": "Adorno Herradura 6X17 Cm",
    "p": 4990.0,
@@ -889,6 +970,7 @@
   },
   {
    "e": "3616959292617",
+   "cond": "sd",
    "t": "car",
    "n": "Flor De Tela 17 Cm 4 Modelos",
    "p": 4990.0,
@@ -899,6 +981,7 @@
   },
   {
    "e": "3616959292792",
+   "cond": "sd",
    "t": "car",
    "n": "Arbol De Mesa Brillante 9X26 Cm 2 Modelos",
    "p": 19990.0,
@@ -909,6 +992,7 @@
   },
   {
    "e": "7790368297329",
+   "cond": "sd",
    "t": "car",
    "n": "Horno Electrico Ultracom 32 L Uc32N",
    "p": 199000.0,
@@ -919,6 +1003,7 @@
   },
   {
    "e": "7796885486727",
+   "cond": "sd",
    "t": "car",
    "n": "Microondas Bgh 20 L Mec Blanco B120M20",
    "p": 249000.0,
@@ -929,6 +1014,7 @@
   },
   {
    "e": "3616479179054",
+   "cond": "sd",
    "t": "car",
    "n": "Carretilla 3 Ruedas Carrefour Aluminio",
    "p": 169999.0,
@@ -939,6 +1025,7 @@
   },
   {
    "e": "7791113001567",
+   "cond": "sd",
    "t": "car",
    "n": "Dulce Membrillo Pouch Emeth x 500 g",
    "p": 4720.0,
@@ -949,6 +1036,7 @@
   },
   {
    "e": "3614613013615",
+   "cond": "sd",
    "t": "car",
    "n": "Juego De Tubos Carrefour 52Pzas",
    "p": 69990.0,
@@ -959,6 +1047,7 @@
   },
   {
    "e": "0050875828995",
+   "cond": "sd",
    "t": "car",
    "n": "Horno Electrico B D Silver 43 L To4500 Ar",
    "p": 279000.0,
@@ -969,6 +1058,7 @@
   },
   {
    "e": "7799029047822",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Tex Tusor Con Corderito Liso King",
    "p": 229990.0,
@@ -979,6 +1069,7 @@
   },
   {
    "e": "3616959278895",
+   "cond": "sd",
    "t": "car",
    "n": "Arbol Deco Carrefour Panal 35 Cm Azul",
    "p": 17900.0,
@@ -989,6 +1080,7 @@
   },
   {
    "e": "7799003450990",
+   "cond": "sd",
    "t": "car",
    "n": "Bufanda Lisa Hombre",
    "p": 9990.0,
@@ -999,6 +1091,7 @@
   },
   {
    "e": "7799029047853",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Tex Tusor Con Corderito Liso 2 1 2 Pl",
    "p": 199990.0,
@@ -1009,6 +1102,7 @@
   },
   {
    "e": "7796941328886",
+   "cond": "sd",
    "t": "car",
    "n": "Smart Tv 43 Tcl Android Fhd L43S5400",
    "p": 609000.0,
@@ -1019,6 +1113,7 @@
   },
   {
    "e": "3617702266053",
+   "cond": "sd",
    "t": "car",
    "n": "Parlante Poss 50W Trolley Speaker",
    "p": 209000.0,
@@ -1029,6 +1124,7 @@
   },
   {
    "e": "3617702266060",
+   "cond": "sd",
    "t": "car",
    "n": "Parlante Poss 20W Rgb Speaker",
    "p": 179000.0,
@@ -1039,6 +1135,7 @@
   },
   {
    "e": "3616959280546",
+   "cond": "sd",
    "t": "car",
    "n": "Adorno Flatwoodn Rockng 10X11 Cm",
    "p": 3990.0,
@@ -1049,6 +1146,7 @@
   },
   {
    "e": "7798095221037",
+   "cond": "sd",
    "t": "car",
    "n": "Aceite Con Citronella Para Exterior Free Air x 500",
    "p": 14500.0,
@@ -1059,6 +1157,7 @@
   },
   {
    "e": "7791113001543",
+   "cond": "sd",
    "t": "car",
    "n": "Dulce De Batata Pouch Emeth x 500 g",
    "p": 4160.0,
@@ -1069,6 +1168,7 @@
   },
   {
    "e": "7791113001550",
+   "cond": "sd",
    "t": "car",
    "n": "Dulce De Batata C Chocolate Pouch Emeth x 500 g",
    "p": 4160.0,
@@ -1079,6 +1179,7 @@
   },
   {
    "e": "7798060610101",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Camembert Emperador x 200 g",
    "p": 14600.0,
@@ -1089,6 +1190,7 @@
   },
   {
    "e": "7798016680288",
+   "cond": "sd",
    "t": "car",
    "n": "Lavarropas Semi Codini 10 kg C Bombas Silent 4054",
    "p": 269000.0,
@@ -1099,6 +1201,7 @@
   },
   {
    "e": "3616959279700",
+   "cond": "sd",
    "t": "car",
    "n": "Bochas Transpa 6Cm 3 Mod",
    "p": 3900.0,
@@ -1109,6 +1212,7 @@
   },
   {
    "e": "7798005293048",
+   "cond": "sd",
    "t": "car",
    "n": "Display Box Briilante Liso Satinado Liso 40Mm",
    "p": 7990.0,
@@ -1119,6 +1223,7 @@
   },
   {
    "e": "7797026960779",
+   "cond": "sd",
    "t": "car",
    "n": "Auricular Vincha Bt Stromberg Mod Suad Naranja",
    "p": 59000.0,
@@ -1129,6 +1234,7 @@
   },
   {
    "e": "3616180400232",
+   "cond": "sd",
    "t": "car",
    "n": "Auricular In Ear Poss Psintm11Wh 18 C Cable C Mic",
    "p": 9900.0,
@@ -1139,6 +1245,7 @@
   },
   {
    "e": "7798118961995",
+   "cond": "sd",
    "t": "car",
    "n": "Secarropas Por Calor Axel Ax 3000",
    "p": 159000.0,
@@ -1149,6 +1256,7 @@
   },
   {
    "e": "4895229167216",
+   "cond": "sd",
    "t": "car",
    "n": "Torre Philips Tax2000 00",
    "p": 299999.0,
@@ -1159,6 +1267,7 @@
   },
   {
    "e": "7799029038394",
+   "cond": "sd",
    "t": "car",
    "n": "Frazada Polar Tex Basic Lisa King",
    "p": 39990.0,
@@ -1169,6 +1278,7 @@
   },
   {
    "e": "7796885482491",
+   "cond": "sd",
    "t": "car",
    "n": "Horno Electrico Bgh 30 L Airfry Spiedo Negro",
    "p": 299000.0,
@@ -1179,6 +1289,7 @@
   },
   {
    "e": "7799029048164",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Tex Basic Ekos 1 Pl",
    "p": 59990.0,
@@ -1189,6 +1300,7 @@
   },
   {
    "e": "7702201869037",
+   "cond": "sd",
    "t": "car",
    "n": "Gorro Forrado Unisex",
    "p": 3990.0,
@@ -1199,6 +1311,7 @@
   },
   {
    "e": "7791337007253",
+   "cond": "2u",
    "t": "ano",
    "n": "Leche Chocolatada Cindor Tetra X1 Lt",
    "p": 9900.0,
@@ -1209,6 +1322,7 @@
   },
   {
    "e": "7791337007260",
+   "cond": "2u",
    "t": "ano",
    "n": "Leche Chocolatada Uat Cindor Tetra X200 Cc",
    "p": 3500.0,
@@ -1219,6 +1333,7 @@
   },
   {
    "e": "7792798001972",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Varied 24.7Km Ipa Patagonia Lata x 473 ml",
    "p": 5550.0,
@@ -1229,6 +1344,7 @@
   },
   {
    "e": "7798383575132",
+   "cond": "sd",
    "t": "car",
    "n": "Pulsera Inteligente Health H1 Plata",
    "p": 49999.0,
@@ -1239,6 +1355,7 @@
   },
   {
    "e": "7792798010882",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Ipa Ow Vera Patagonia x 730 ml",
    "p": 7850.0,
@@ -1249,6 +1366,7 @@
   },
   {
    "e": "7792798002399",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Varied 24.7Km Ipa C Sauco Patagonia x 730C",
    "p": 7850.0,
@@ -1259,6 +1377,7 @@
   },
   {
    "e": "7798383575118",
+   "cond": "sd",
    "t": "car",
    "n": "Pulsera Inteligente Health H1 Azul",
    "p": 49999.0,
@@ -1269,6 +1388,7 @@
   },
   {
    "e": "7792798002351",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Variedades Amber Lager Patagonia x 730 ml",
    "p": 7850.0,
@@ -1279,6 +1399,7 @@
   },
   {
    "e": "7798383575125",
+   "cond": "sd",
    "t": "car",
    "n": "Pulsera Inteligente Health H1 Negro",
    "p": 49999.0,
@@ -1289,6 +1410,7 @@
   },
   {
    "e": "7799029048089",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Infantil Tex Damero 1 1 2",
    "p": 89990.0,
@@ -1299,6 +1421,7 @@
   },
   {
    "e": "7798383575149",
+   "cond": "sd",
    "t": "car",
    "n": "Pulsera Inteligente Health H1 Rosa",
    "p": 49999.0,
@@ -1309,6 +1432,7 @@
   },
   {
    "e": "7799029042094",
+   "cond": "sd",
    "t": "car",
    "n": "Cobertor Tex Basic Micro Est 1 Pl Matelasse",
    "p": 44990.0,
@@ -1319,6 +1443,7 @@
   },
   {
    "e": "3616958294469",
+   "cond": "sd",
    "t": "car",
    "n": "Manta Tex Basic 120X160",
    "p": 15990.0,
@@ -1329,6 +1454,7 @@
   },
   {
    "e": "7792798001927",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Lata Km.24.7 Pack X6, Patagonia, 2838 ml",
    "p": 33100.0,
@@ -1339,6 +1465,7 @@
   },
   {
    "e": "7792798001934",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Amber Lager Six Pack, Patagonia, 2838 ml",
    "p": 33100.0,
@@ -1349,6 +1476,7 @@
   },
   {
    "e": "7792798002566",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Amber Lager Lata, Patagonia, 473 ml",
    "p": 5550.0,
@@ -1359,6 +1487,7 @@
   },
   {
    "e": "7792798003945",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Vera Ipa Six Pack, Patagonia, 2838 ml",
    "p": 33100.0,
@@ -1369,6 +1498,7 @@
   },
   {
    "e": "7792798015009",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Lager Del Sur Lata, Patagonia, 473 ml",
    "p": 5550.0,
@@ -1379,6 +1509,7 @@
   },
   {
    "e": "7792798015016",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Lager Del Sur Sixpack, Patagonia, 2838 ml",
    "p": 33100.0,
@@ -1389,6 +1520,7 @@
   },
   {
    "e": "7792798015023",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Lager Del Sur, Patagonia, 730 ml",
    "p": 7850.0,
@@ -1399,6 +1531,7 @@
   },
   {
    "e": "7792798003938",
+   "cond": "2u",
    "t": "ano",
    "n": "Cerveza Vera Ipa Lata, Patagonia, 473 ml",
    "p": 5550.0,
@@ -1409,6 +1542,7 @@
   },
   {
    "e": "7798061192057",
+   "cond": "todos",
    "t": "ano",
    "n": "Salsa Basilico, Oliovita, 340 g",
    "p": 5050.0,
@@ -1419,6 +1553,7 @@
   },
   {
    "e": "7798061192064",
+   "cond": "todos",
    "t": "ano",
    "n": "Salsa Oliva, Oliovita, 340 g",
    "p": 5050.0,
@@ -1429,6 +1564,7 @@
   },
   {
    "e": "0711719567974",
+   "cond": "sd",
    "t": "car",
    "n": "Ps5 Marvels Spiderman 2 Lat",
    "p": 179000.0,
@@ -1439,6 +1575,7 @@
   },
   {
    "e": "3616952857387",
+   "cond": "sd",
    "t": "car",
    "n": "Cafetera Express Mandine Inox Mec1450 22 L",
    "p": 293000.0,
@@ -1449,6 +1586,7 @@
   },
   {
    "e": "7799111678439",
+   "cond": "sd",
    "t": "car",
    "n": "Torre Noblex 94Mnx1600",
    "p": 519000.0,
@@ -1459,6 +1597,7 @@
   },
   {
    "e": "7791720036747",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Gouda En Trozo x 200 g Bulnez",
    "p": 6380.0,
@@ -1469,6 +1608,7 @@
   },
   {
    "e": "7791720044568",
+   "cond": "sd",
    "t": "car",
    "n": "Jamon Crudo Feteado x 150 g Bulnez",
    "p": 8700.0,
@@ -1479,6 +1619,7 @@
   },
   {
    "e": "7909569498033",
+   "cond": "sd",
    "t": "car",
    "n": "Airfryer Electrolux Expert Vaporcrisp 7 L Eaf180.",
    "p": 385900.0,
@@ -1489,6 +1630,7 @@
   },
   {
    "e": "3617702005348",
+   "cond": "sd",
    "t": "car",
    "n": "Auricular In Ear Poss Pskp04 25 C Mic Type C",
    "p": 19000.0,
@@ -1499,6 +1641,7 @@
   },
   {
    "e": "5055374716236",
+   "cond": "sd",
    "t": "car",
    "n": "Auricular Bt Earbud Motorola Buds065 Negro",
    "p": 54999.0,
@@ -1509,6 +1652,7 @@
   },
   {
    "e": "6925281975271",
+   "cond": "sd",
    "t": "car",
    "n": "Torre Jbl Party Box Ultimate",
    "p": 4299000.0,
@@ -1519,6 +1663,7 @@
   },
   {
    "e": "7790653062137",
+   "cond": "sd",
    "t": "car",
    "n": "Smart Tv 55 Lg Qned 55Qned80Sra",
    "p": 2259000.0,
@@ -1529,6 +1674,7 @@
   },
   {
    "e": "4548736140646",
+   "cond": "sd",
    "t": "car",
    "n": "Torre De Sonido Sony Srs Xv900",
    "p": 2499000.0,
@@ -1539,6 +1685,7 @@
   },
   {
    "e": "7799029048126",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Tex Basic Ekos 2 Pl",
    "p": 74990.0,
@@ -1549,6 +1696,7 @@
   },
   {
    "e": "7798005293055",
+   "cond": "sd",
    "t": "car",
    "n": "Display Box Briilante Liso Satinado Liso 50Mm",
    "p": 7290.0,
@@ -1559,6 +1707,7 @@
   },
   {
    "e": "7796962000044",
+   "cond": "sd",
    "t": "car",
    "n": "Smart Tv 50 Jvc Googletv 4K 91 L 50Da71252A",
    "p": 831000.0,
@@ -1569,6 +1718,7 @@
   },
   {
    "e": "7798016680264",
+   "cond": "sd",
    "t": "car",
    "n": "Lavarropas Semi Codini 10 kg Silent 4052 6 Prog",
    "p": 219000.0,
@@ -1579,6 +1729,7 @@
   },
   {
    "e": "7798111356675",
+   "cond": "sd",
    "t": "car",
    "n": "Parlante Aiwa Aw P180",
    "p": 199000.0,
@@ -1589,6 +1740,7 @@
   },
   {
    "e": "7790079016103",
+   "cond": "sd",
    "t": "car",
    "n": "Jamon Cocido Feteado Paladini x 200 g",
    "p": 10820.0,
@@ -1599,6 +1751,7 @@
   },
   {
    "e": "7799029048065",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Tex Micro Lisos 1 1 2 Pl",
    "p": 89990.0,
@@ -1609,6 +1762,7 @@
   },
   {
    "e": "7796885402758",
+   "cond": "sd",
    "t": "car",
    "n": "Smart Tv 50 Bgh Android 4K Pne040275",
    "p": 887000.0,
@@ -1619,6 +1773,7 @@
   },
   {
    "e": "3616959279663",
+   "cond": "sd",
    "t": "car",
    "n": "Bocha Blanca C Pluma 5X15Cm",
    "p": 6990.0,
@@ -1629,6 +1784,7 @@
   },
   {
    "e": "3616959279373",
+   "cond": "sd",
    "t": "car",
    "n": "Adorno Arbol 3D 6X11 Cm",
    "p": 6990.0,
@@ -1639,6 +1795,7 @@
   },
   {
    "e": "7795323775348",
+   "cond": "sd",
    "t": "car",
    "n": "Leche Fluida Infantil Et 3 Nutrilon Brik x 200 ml",
    "p": 3300.0,
@@ -1649,6 +1806,7 @@
   },
   {
    "e": "7798060610088",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Brie Emperador x 100 g",
    "p": 8740.0,
@@ -1659,6 +1817,7 @@
   },
   {
    "e": "7791324157534",
+   "cond": "sd",
    "t": "car",
    "n": "Galletitas Rellenas C Mgue Mini Pitusas x 120 g",
    "p": 2300.0,
@@ -1669,6 +1828,7 @@
   },
   {
    "e": "7791324157084",
+   "cond": "sd",
    "t": "car",
    "n": "Galletitas Rell Vainilla Mouse Mini Pitusas x 160 g",
    "p": 2300.0,
@@ -1679,6 +1839,7 @@
   },
   {
    "e": "7791324157466",
+   "cond": "sd",
    "t": "car",
    "n": "Galletitas Rell Vain Frutil Mini Pitusas x 160 g",
    "p": 2300.0,
@@ -1689,6 +1850,7 @@
   },
   {
    "e": "7791324157664",
+   "cond": "sd",
    "t": "car",
    "n": "Galletitas Con Chips Chocolate Parnor x 120 g",
    "p": 2300.0,
@@ -1699,6 +1861,7 @@
   },
   {
    "e": "7791324157022",
+   "cond": "sd",
    "t": "car",
    "n": "Galletitas Rell Vain Mini Pitusas Bolsa x 160 g",
    "p": 2300.0,
@@ -1709,6 +1872,7 @@
   },
   {
    "e": "7791324157046",
+   "cond": "sd",
    "t": "car",
    "n": "Galletitas Chocolate Rell Vain Mini Pitusas x 160 g",
    "p": 2300.0,
@@ -1719,6 +1883,7 @@
   },
   {
    "e": "7790368296124",
+   "cond": "sd",
    "t": "car",
    "n": "Horno Electrico Ultracom 45 L Uc45",
    "p": 229000.0,
@@ -1729,6 +1894,7 @@
   },
   {
    "e": "7791113005947",
+   "cond": "sd",
    "t": "car",
    "n": "Dulce De Membrillo Bandeja Emeth x 500 g",
    "p": 4410.0,
@@ -1739,6 +1905,7 @@
   },
   {
    "e": "3616959279472",
+   "cond": "sd",
    "t": "car",
    "n": "Puntal Estrella Magic Forest 15X21 Cm",
    "p": 13990.0,
@@ -1749,6 +1916,7 @@
   },
   {
    "e": "7791113005749",
+   "cond": "sd",
    "t": "car",
    "n": "Dulce De Batata Bandeja Emeth x 500 g",
    "p": 4410.0,
@@ -1759,6 +1927,7 @@
   },
   {
    "e": "7791113005930",
+   "cond": "sd",
    "t": "car",
    "n": "Dulce De Batata C Choc Bandeja Emeth x 500 g",
    "p": 4410.0,
@@ -1769,6 +1938,7 @@
   },
   {
    "e": "3614610776964",
+   "cond": "sd",
    "t": "car",
    "n": "Taladro Percutor Carrefour 500W 220V 13Mm",
    "p": 69999.0,
@@ -1779,6 +1949,7 @@
   },
   {
    "e": "7799029053199",
+   "cond": "sd",
    "t": "car",
    "n": "Cubrecama Tex Home Rayas Queen Campo",
    "p": 69900.0,
@@ -1789,6 +1960,7 @@
   },
   {
    "e": "2509634000007",
+   "cond": "sd",
    "t": "car",
    "n": "Calamar Congelado x Kg ( Consolidador)",
    "p": 13990.0,
@@ -1799,6 +1971,7 @@
   },
   {
    "e": "7798419634215",
+   "cond": "sd",
    "t": "car",
    "n": "Jabonera Suka Poliresina Blanco Bamboo",
    "p": 15750.0,
@@ -1809,6 +1982,7 @@
   },
   {
    "e": "2509963000006",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Sardo Silvia Fraccionado x Kg",
    "p": 39850.0,
@@ -1819,6 +1993,7 @@
   },
   {
    "e": "7791324156926",
+   "cond": "sd",
    "t": "car",
    "n": "Galletitas C Chips Suavecitas Par Nor x 140 g",
    "p": 1900.0,
@@ -1829,6 +2004,7 @@
   },
   {
    "e": "7790742363206",
+   "cond": "sd",
    "t": "car",
    "n": "Leche Uat Parc Desc Fort 2% La Seren Sima Edge 1 L",
    "p": 3400.0,
@@ -1839,6 +2015,7 @@
   },
   {
    "e": "7791324156919",
+   "cond": "sd",
    "t": "car",
    "n": "Galletita Mini Mantecas Par Nor Bolsa x 170 g",
    "p": 1900.0,
@@ -1849,6 +2026,7 @@
   },
   {
    "e": "7790742363107",
+   "cond": "sd",
    "t": "car",
    "n": "Leche Uat Parc Desc Fort 1% La Serenisima Edge 1 L",
    "p": 3400.0,
@@ -1859,6 +2037,7 @@
   },
   {
    "e": "7798375610490",
+   "cond": "sd",
    "t": "car",
    "n": "Jamon Cocido Feteado Don Jose x 200 g",
    "p": 4309.0,
@@ -1869,6 +2048,7 @@
   },
   {
    "e": "2509703000006",
+   "cond": "sd",
    "t": "car",
    "n": "Jamon Cocido Lario x Kg",
    "p": 28080.0,
@@ -1879,6 +2059,7 @@
   },
   {
    "e": "7790742167309",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Danbo Feteado Light La Seren Sima 150 g",
    "p": 6850.0,
@@ -1889,6 +2070,7 @@
   },
   {
    "e": "2505261000007",
+   "cond": "sd",
    "t": "car",
    "n": "Mozzarella La Paulina Horma x Kg",
    "p": 21320.0,
@@ -1899,6 +2081,7 @@
   },
   {
    "e": "7798111357580",
+   "cond": "sd",
    "t": "car",
    "n": "Auriculares Vincha Bluetooth Aw Avb502C.",
    "p": 49900.0,
@@ -1909,6 +2092,7 @@
   },
   {
    "e": "7795947005135",
+   "cond": "sd",
    "t": "car",
    "n": "Sandwich Triple Miga J Q P Negro El Mercado x 3 Un",
    "p": 6490.0,
@@ -1919,6 +2103,7 @@
   },
   {
    "e": "7795947005128",
+   "cond": "sd",
    "t": "car",
    "n": "Sandwich Triple Miga Jq P Blanco El Mercado x 3Uni",
    "p": 6490.0,
@@ -1929,6 +2114,7 @@
   },
   {
    "e": "7796962993575",
+   "cond": "sd",
    "t": "car",
    "n": "Smart Tv 55 Noblex Android 4K 91Dk55X7500",
    "p": 998000.0,
@@ -1939,6 +2125,7 @@
   },
   {
    "e": "3616181801892",
+   "cond": "sd",
    "t": "car",
    "n": "Rotomartillo Carrefour 800W 220V",
    "p": 169999.0,
@@ -1949,6 +2136,7 @@
   },
   {
    "e": "3616957596076",
+   "cond": "sd",
    "t": "car",
    "n": "Valijas De Tela 55 Cm 4 Ruedas Negro Mexico",
    "p": 67990.0,
@@ -1959,6 +2147,7 @@
   },
   {
    "e": "3616957596106",
+   "cond": "sd",
    "t": "car",
    "n": "Valijas De Tela 55 Cm 4 Ruedas Roja Mexico",
    "p": 67990.0,
@@ -1969,6 +2158,7 @@
   },
   {
    "e": "7799029048034",
+   "cond": "sd",
    "t": "car",
    "n": "Acolchado Tex Micro Lisos 2 1 2 Pl",
    "p": 109990.0,
@@ -1979,6 +2169,7 @@
   },
   {
    "e": "6932391933633",
+   "cond": "sd",
    "t": "car",
    "n": "Auricular Cable Gamer Marvo Hg 8959 Blanco",
    "p": 49000.0,
@@ -1989,6 +2180,7 @@
   },
   {
    "e": "6932391930052",
+   "cond": "sd",
    "t": "car",
    "n": "Micr Fono Gaming Marvo Mic 06",
    "p": 49000.0,
@@ -1999,6 +2191,7 @@
   },
   {
    "e": "3616957596052",
+   "cond": "sd",
    "t": "car",
    "n": "Valijas De Tela 77 Cm 4 Ruedas Negro Mexico",
    "p": 96990.0,
@@ -2009,6 +2202,7 @@
   },
   {
    "e": "3616957596083",
+   "cond": "sd",
    "t": "car",
    "n": "Valijas De Tela 77 Cm 4 Ruedas Roja Mexico",
    "p": 96990.0,
@@ -2019,6 +2213,7 @@
   },
   {
    "e": "3616957585940",
+   "cond": "sd",
    "t": "car",
    "n": "Parlante Poss Pspts600",
    "p": 259000.0,
@@ -2029,6 +2224,7 @@
   },
   {
    "e": "3616958180205",
+   "cond": "sd",
    "t": "car",
    "n": "Tablet 10 Netgreen 4Gb 64Gb M11Qf8",
    "p": 249000.0,
@@ -2039,6 +2235,7 @@
   },
   {
    "e": "7799029053212",
+   "cond": "sd",
    "t": "car",
    "n": "Cubrecama Tex Home Rayas Twin Campo",
    "p": 49900.0,
@@ -2049,6 +2246,7 @@
   },
   {
    "e": "4548736157477",
+   "cond": "sd",
    "t": "car",
    "n": "Parlante Sony Ult10 Negro",
    "p": 299000.0,
@@ -2059,6 +2257,7 @@
   },
   {
    "e": "7790387120370",
+   "cond": "sd",
    "t": "car",
    "n": "Botella Termica Mate Listo Taragui x 1 Uni",
    "p": 4389.0,
@@ -2069,6 +2268,7 @@
   },
   {
    "e": "3616952858285",
+   "cond": "sd",
    "t": "car",
    "n": "Teclado C Cable Poss Psk313Bk Negro",
    "p": 15000.0,
@@ -2079,6 +2279,7 @@
   },
   {
    "e": "7792798999866",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Rubia Andes Origen Lata x 473 ml",
    "p": 3650.0,
@@ -2089,6 +2290,7 @@
   },
   {
    "e": "7796885402833",
+   "cond": "sd",
    "t": "car",
    "n": "Smart Tv 50 Sharp 4K Pne040283",
    "p": 854000.0,
@@ -2099,6 +2301,7 @@
   },
   {
    "e": "7792798002320",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Negra Andes Origen x 473 ml",
    "p": 3900.0,
@@ -2109,6 +2312,7 @@
   },
   {
    "e": "7792798002726",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Origen Ipa Andes Lata x 473 ml",
    "p": 3900.0,
@@ -2119,6 +2323,7 @@
   },
   {
    "e": "7792798992317",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Roja Andes Origen x 473 ml",
    "p": 3900.0,
@@ -2129,6 +2334,7 @@
   },
   {
    "e": "7802500100876",
+   "cond": "sd",
    "t": "car",
    "n": "Mochila Escolar Love Owen",
    "p": 45990.0,
@@ -2139,6 +2345,7 @@
   },
   {
    "e": "7792798001712",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Rubia Lata Six Pack, Andes Origen, 2838 ml",
    "p": 21850.0,
@@ -2149,6 +2356,7 @@
   },
   {
    "e": "7792798002337",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Mendocina Roja Lata X6U, Andes Origen, 2838 ml",
    "p": 23200.0,
@@ -2159,6 +2367,7 @@
   },
   {
    "e": "7792798002344",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Negra Lata Six Pack, Andes Origen, 2838 ml",
    "p": 23200.0,
@@ -2169,6 +2378,7 @@
   },
   {
    "e": "7792798002788",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Ipa Andina Lata X6U, Andes Origen, 2838 ml",
    "p": 23200.0,
@@ -2179,6 +2389,7 @@
   },
   {
    "e": "7792798014934",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Rubia Oro Lata, Andes Origen, 473 ml",
    "p": 3650.0,
@@ -2189,6 +2400,7 @@
   },
   {
    "e": "7792798014958",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Rubia Oro Six Pack, Andes Origen, 2838 ml",
    "p": 21850.0,
@@ -2199,6 +2411,7 @@
   },
   {
    "e": "2509259000000",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Por Salut Fracc Silvia Redu En Grasa x Kg",
    "p": 19760.0,
@@ -2209,6 +2422,7 @@
   },
   {
    "e": "7792489490207",
+   "cond": "sd",
    "t": "car",
    "n": "Individual Tusor Natural Home",
    "p": 3990.0,
@@ -2219,6 +2433,7 @@
   },
   {
    "e": "3616957596069",
+   "cond": "sd",
    "t": "car",
    "n": "Valijas De Tela 66.5 Cm 4 Ruedas Negro Mexico",
    "p": 82990.0,
@@ -2229,6 +2444,7 @@
   },
   {
    "e": "3616957596090",
+   "cond": "sd",
    "t": "car",
    "n": "Valijas De Tela 66.5 Cm 4 Ruedas Roja Mexico",
    "p": 82990.0,
@@ -2239,6 +2455,7 @@
   },
   {
    "e": "3616475715812",
+   "cond": "sd",
    "t": "car",
    "n": "Sandwichera Mandine 3 En 1 Mswpm800 21 L",
    "p": 91800.0,
@@ -2249,6 +2466,7 @@
   },
   {
    "e": "6900458613583",
+   "cond": "sd",
    "t": "car",
    "n": "Bastones De Surimi x 250 g",
    "p": 4900.0,
@@ -2259,6 +2477,7 @@
   },
   {
    "e": "3616181755669",
+   "cond": "sd",
    "t": "car",
    "n": "Espejo Carrefour Home Smart 120 x 30 Cm",
    "p": 25990.0,
@@ -2269,6 +2488,7 @@
   },
   {
    "e": "7790625009955",
+   "cond": "sd",
    "t": "car",
    "n": "Salamin Picado Fino Atm Lario x 130 g",
    "p": 7830.0,
@@ -2279,6 +2499,7 @@
   },
   {
    "e": "7790625009962",
+   "cond": "sd",
    "t": "car",
    "n": "Salamin Picado Grueso Atm x 130 g",
    "p": 7830.0,
@@ -2289,6 +2510,7 @@
   },
   {
    "e": "7798091700796",
+   "cond": "sd",
    "t": "car",
    "n": "Vent Turbo 16 Indelplas 60W Negro Iv16",
    "p": 65000.0,
@@ -2299,6 +2521,7 @@
   },
   {
    "e": "3616958742977",
+   "cond": "sd",
    "t": "car",
    "n": "Valija Rigida New York Crf 64Cm Abs 8W Nav",
    "p": 129990.0,
@@ -2309,6 +2532,7 @@
   },
   {
    "e": "3616958742885",
+   "cond": "sd",
    "t": "car",
    "n": "Valija Rigida New York Crf 64Cm Abs 8W Blk",
    "p": 129990.0,
@@ -2319,6 +2543,7 @@
   },
   {
    "e": "3616959278611",
+   "cond": "sd",
    "t": "car",
    "n": "Arbol De Papel Marfil 20 Cm",
    "p": 7900.0,
@@ -2329,6 +2554,7 @@
   },
   {
    "e": "3616959278871",
+   "cond": "sd",
    "t": "car",
    "n": "Arbol De Papel Azu 20 Cm",
    "p": 7900.0,
@@ -2339,6 +2565,7 @@
   },
   {
    "e": "3617702284781",
+   "cond": "sd",
    "t": "car",
    "n": "Plancha A Vapor Carrefour Home Hsi2600.",
    "p": 89900.0,
@@ -2349,6 +2576,7 @@
   },
   {
    "e": "2627756000009",
+   "cond": "sd",
    "t": "car",
    "n": "Funda Portanotebook 27X35Cm Negro Bert",
    "p": 19200.0,
@@ -2359,6 +2587,7 @@
   },
   {
    "e": "7794377085533",
+   "cond": "sd",
    "t": "car",
    "n": "Cereal Cubierto Con Chocolate Semiamargo x 150 g",
    "p": 8000.0,
@@ -2369,6 +2598,7 @@
   },
   {
    "e": "3615004657029",
+   "cond": "sd",
    "t": "car",
    "n": "Cafetera De Filtro Bluesky Mod Bcm2025 18 L",
    "p": 47800.0,
@@ -2379,6 +2609,7 @@
   },
   {
    "e": "2670680000003",
+   "cond": "sd",
    "t": "car",
    "n": "Nueces Peladas x 100 g.",
    "p": 5249.0,
@@ -2389,6 +2620,7 @@
   },
   {
    "e": "2511001000008",
+   "cond": "sd",
    "t": "car",
    "n": "Cuadril Pul x Kg",
    "p": 26900.0,
@@ -2399,6 +2631,7 @@
   },
   {
    "e": "7798366206305",
+   "cond": "sd",
    "t": "car",
    "n": "Auricular Tws Daewoo Polar Negro Plateado Dw Pl431",
    "p": 45900.0,
@@ -2409,6 +2642,7 @@
   },
   {
    "e": "7799048186403",
+   "cond": "sd",
    "t": "car",
    "n": "Canguro Inst Everlast",
    "p": 62990.0,
@@ -2419,6 +2653,7 @@
   },
   {
    "e": "7798419634208",
+   "cond": "sd",
    "t": "car",
    "n": "Vaso Porta Cepillos Suka Poliresina Blanco Bamboo",
    "p": 15750.0,
@@ -2429,6 +2664,7 @@
   },
   {
    "e": "3615004456813",
+   "cond": "sd",
    "t": "car",
    "n": "Aspiradora Bluesky S Bolsa 1200W Bvc1200 18 L",
    "p": 90231.0,
@@ -2439,6 +2675,7 @@
   },
   {
    "e": "3616475069472",
+   "cond": "sd",
    "t": "car",
    "n": "Teclado Inal Poss 2.4Ghz Pskey530Bk Negro",
    "p": 25000.0,
@@ -2449,6 +2686,7 @@
   },
   {
    "e": "7791822623937",
+   "cond": "sd",
    "t": "car",
    "n": "Vaso Carrefour Home 400 ml Arcos",
    "p": 2190.0,
@@ -2459,6 +2697,7 @@
   },
   {
    "e": "7791822623920",
+   "cond": "sd",
    "t": "car",
    "n": "Vaso Carrefour Home 400 ml Arcos Gr",
    "p": 2190.0,
@@ -2469,6 +2708,7 @@
   },
   {
    "e": "8721038200737",
+   "cond": "sd",
    "t": "car",
    "n": "Combo Philips 2000 Series Wired Mouse And Keyboard",
    "p": 24900.0,
@@ -2479,6 +2719,7 @@
   },
   {
    "e": "2600690000007",
+   "cond": "sd",
    "t": "car",
    "n": "Bolso Matero 40X22X11 Cm Melange",
    "p": 31100.0,
@@ -2489,6 +2730,7 @@
   },
   {
    "e": "3616958742984",
+   "cond": "sd",
    "t": "car",
    "n": "Valija Rigida New York Crf 74Cm Abs 8W Nav",
    "p": 139990.0,
@@ -2499,6 +2741,7 @@
   },
   {
    "e": "3616958742892",
+   "cond": "sd",
    "t": "car",
    "n": "Valija Rigida New York Crf 74Cm Abs 8W Blk",
    "p": 139990.0,
@@ -2509,6 +2752,7 @@
   },
   {
    "e": "2600699000008",
+   "cond": "sd",
    "t": "car",
    "n": "Bolso Matero 40X22X11 Cm Negro",
    "p": 31100.0,
@@ -2519,6 +2763,7 @@
   },
   {
    "e": "2506185000005",
+   "cond": "sd",
    "t": "car",
    "n": "Quesos Gruyere Cuna La Estancia De Oro x Kg",
    "p": 46480.0,
@@ -2529,6 +2774,7 @@
   },
   {
    "e": "7503034665557",
+   "cond": "sd",
    "t": "car",
    "n": "Auricular Vincha Bt Dekkin Rosa He 032Pi",
    "p": 44900.0,
@@ -2539,6 +2785,7 @@
   },
   {
    "e": "7797411210243",
+   "cond": "sd",
    "t": "car",
    "n": "Cubierta Firestone 175 65R14 82T F600",
    "p": 139000.0,
@@ -2549,6 +2796,7 @@
   },
   {
    "e": "7791720044353",
+   "cond": "sd",
    "t": "car",
    "n": "Salame Milan Feteado x 150 g Bulnez",
    "p": 4339.0,
@@ -2559,6 +2807,7 @@
   },
   {
    "e": "7794377085113",
+   "cond": "sd",
    "t": "car",
    "n": "Pasa De Uva Con Chocolate",
    "p": 7700.0,
@@ -2569,6 +2818,7 @@
   },
   {
    "e": "9351521039118",
+   "cond": "sd",
    "t": "car",
    "n": "Monitor 32 Qhd K32Qm",
    "p": 399000.0,
@@ -2579,6 +2829,7 @@
   },
   {
    "e": "7798156721322",
+   "cond": "sd",
    "t": "car",
    "n": "Alimento Perros Carrefour Razas Med Gde x 15 kg",
    "p": 43900.0,
@@ -2589,6 +2840,7 @@
   },
   {
    "e": "7791720044346",
+   "cond": "sd",
    "t": "car",
    "n": "Mortadela Feteada x 150 g Bulnez",
    "p": 2449.0,
@@ -2599,6 +2851,7 @@
   },
   {
    "e": "7790895640025",
+   "cond": "2u",
    "t": "ano",
    "n": "Isotonica Mountain Blast Powerade Pet x 500 ml",
    "p": 3750.0,
@@ -2609,6 +2862,7 @@
   },
   {
    "e": "7790742141705",
+   "cond": "todos",
    "t": "ano",
    "n": "Crema Uat P Cocinar La Serenisima Tetra Brik 330 ml",
    "p": 5800.0,
@@ -2619,6 +2873,7 @@
   },
   {
    "e": "7794626014949",
+   "cond": "sd",
    "t": "car",
    "n": "Toalla Femenina Kotex Esencial x 16 Uni",
    "p": 4900.0,
@@ -2629,6 +2884,7 @@
   },
   {
    "e": "7791337010772",
+   "cond": "todos",
    "t": "ano",
    "n": "Yogur Desc Batido Vainilla Caramel Ser Pro+ 175 g",
    "p": 4450.0,
@@ -2639,6 +2895,7 @@
   },
   {
    "e": "7790895648687",
+   "cond": "2u",
    "t": "ano",
    "n": "Isotonica Uva Powerade Pet x 500 ml",
    "p": 2850.0,
@@ -2649,6 +2906,7 @@
   },
   {
    "e": "7790895640032",
+   "cond": "2u",
    "t": "ano",
    "n": "Isotonica Naranja Powerade Pet x 500 ml",
    "p": 3750.0,
@@ -2659,6 +2917,7 @@
   },
   {
    "e": "7791337010765",
+   "cond": "todos",
    "t": "ano",
    "n": "Yogur Desc Bebible Banana Ser Pro+ Bot X190 Gr",
    "p": 4450.0,
@@ -2669,6 +2928,7 @@
   },
   {
    "e": "7791337009677",
+   "cond": "todos",
    "t": "ano",
    "n": "Yogur Desc Batido Frutos Rojos Ser Pro+ 175 g",
    "p": 4450.0,
@@ -2679,6 +2939,7 @@
   },
   {
    "e": "7791337061491",
+   "cond": "todos",
    "t": "ano",
    "n": "Queso Crema Clasico Casancrem Pote x 500 g",
    "p": 11450.0,
@@ -2689,6 +2950,7 @@
   },
   {
    "e": "7790895006104",
+   "cond": "2u",
    "t": "ano",
    "n": "Isotonica Frutas Tropicales Powerade Pet x 995 ml",
    "p": 5500.0,
@@ -2699,6 +2961,7 @@
   },
   {
    "e": "7290113764439",
+   "cond": "sd",
    "t": "car",
    "n": "Maquina Gasificadora De Agua Sodastream Art Black",
    "p": 174499.0,
@@ -2709,6 +2972,7 @@
   },
   {
    "e": "7290113764422",
+   "cond": "sd",
    "t": "car",
    "n": "Maquina Gasificadora De Agua Sodastream Art White",
    "p": 174499.0,
@@ -2719,6 +2983,7 @@
   },
   {
    "e": "7790895006029",
+   "cond": "2u",
    "t": "ano",
    "n": "Isotonica Mountain Blast Powerade Pet x 995 ml",
    "p": 5500.0,
@@ -2729,6 +2994,7 @@
   },
   {
    "e": "7790895641183",
+   "cond": "2u",
    "t": "ano",
    "n": "Isotonica Frutas Tropicales Powerade Pet x 500 ml",
    "p": 3750.0,
@@ -2739,6 +3005,7 @@
   },
   {
    "e": "7290113763784",
+   "cond": "sd",
    "t": "car",
    "n": "Maquina Gasificadora De Agua Sodastream Terra Negr",
    "p": 139699.0,
@@ -2749,6 +3016,7 @@
   },
   {
    "e": "7791337061361",
+   "cond": "todos",
    "t": "ano",
    "n": "Queso Crema Clasico Casancrem x 290 g",
    "p": 7400.0,
@@ -2759,6 +3027,7 @@
   },
   {
    "e": "7791337061385",
+   "cond": "todos",
    "t": "ano",
    "n": "Queso Crema Light Casancrem x 290 g",
    "p": 7400.0,
@@ -2769,6 +3038,7 @@
   },
   {
    "e": "7790895006036",
+   "cond": "2u",
    "t": "ano",
    "n": "Isotonica Manzana Powerade Pet x 995 ml",
    "p": 5500.0,
@@ -2779,6 +3049,7 @@
   },
   {
    "e": "7791337060944",
+   "cond": "todos",
    "t": "ano",
    "n": "Queso Crema Light Sin Sal Casancrem Pote x 290 g",
    "p": 7400.0,
@@ -2789,6 +3060,7 @@
   },
   {
    "e": "8681317006736",
+   "cond": "sd",
    "t": "car",
    "n": "Set Hermeticos Carrefour Home x 3 Uni",
    "p": 19990.0,
@@ -2799,6 +3071,7 @@
   },
   {
    "e": "7791337009820",
+   "cond": "todos",
    "t": "ano",
    "n": "Yogur Desc Bebib Frut Y Arand Ser Pro+ Bot X190 Gr",
    "p": 4450.0,
@@ -2809,6 +3082,7 @@
   },
   {
    "e": "7791337009660",
+   "cond": "todos",
    "t": "ano",
    "n": "Yogur Descremado Batido Natural Ser Pro+ 175 g",
    "p": 4450.0,
@@ -2819,6 +3093,7 @@
   },
   {
    "e": "7791337061507",
+   "cond": "todos",
    "t": "ano",
    "n": "Queso Crema Balance Casancrem Pote x 500 g",
    "p": 11450.0,
@@ -2829,6 +3104,7 @@
   },
   {
    "e": "7790742141101",
+   "cond": "todos",
    "t": "ano",
    "n": "Crema La Serenisima Uat Tetra Top 330 ml",
    "p": 6100.0,
@@ -2839,6 +3115,7 @@
   },
   {
    "e": "7791337939813",
+   "cond": "todos",
    "t": "ano",
    "n": "Yogur Desc Bebible Vainilla Ser Pro+ Bot X190 Gr",
    "p": 4450.0,
@@ -2849,6 +3126,7 @@
   },
   {
    "e": "7790895640018",
+   "cond": "2u",
    "t": "ano",
    "n": "Isotonica Manzana Powerade Pet x 500 ml",
    "p": 3750.0,
@@ -2859,6 +3137,7 @@
   },
   {
    "e": "7290116741901",
+   "cond": "sd",
    "t": "car",
    "n": "Maquina Gasificadora De Agua Sodastream E Duo",
    "p": 302499.0,
@@ -2869,6 +3148,7 @@
   },
   {
    "e": "7790895651649",
+   "cond": "2u",
    "t": "ano",
    "n": "Bebida Mountain Blast Zero.-, Powerade, 500 ml",
    "p": 3250.0,
@@ -2879,6 +3159,7 @@
   },
   {
    "e": "7792798005970",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza X6U, Brahma, 2838 ml",
    "p": 18300.0,
@@ -2889,6 +3170,7 @@
   },
   {
    "e": "7792798013487",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Sin Alcohol Lata, Stella Artois, 473 ml",
    "p": 3550.0,
@@ -2899,6 +3181,7 @@
   },
   {
    "e": "7792798013494",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Sin Alcohol X6U, Stella Artois, 2838 ml",
    "p": 21200.0,
@@ -2909,6 +3192,7 @@
   },
   {
    "e": "7792798015153",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Con Limon Pack, Brahma, 2838 ml",
    "p": 18300.0,
@@ -2919,6 +3203,7 @@
   },
   {
    "e": "7792798015177",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Con Pomelo Pack, Brahma, 2838 ml",
    "p": 18300.0,
@@ -2929,6 +3214,7 @@
   },
   {
    "e": "7793147572242",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Lata Six Pack, Grolsch, 2838 ml",
    "p": 25600.0,
@@ -2939,6 +3225,7 @@
   },
   {
    "e": "7793147572877",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Ipa Six Pack, Grolsch, 2838 ml",
    "p": 26850.0,
@@ -2949,6 +3236,7 @@
   },
   {
    "e": "7792798013838",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Lata, Brahma, 473 ml",
    "p": 3050.0,
@@ -2959,6 +3247,7 @@
   },
   {
    "e": "7792798015146",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Con Pomelo Lata, Brahma, 473 ml",
    "p": 3050.0,
@@ -2969,6 +3258,7 @@
   },
   {
    "e": "7793147572846",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Ipa Lata, Grolsch, 473 ml",
    "p": 4500.0,
@@ -2979,6 +3269,7 @@
   },
   {
    "e": "7792798015122",
+   "cond": "todos",
    "t": "ano",
    "n": "Cerveza Con Limon Lata, Brahma, 473 ml",
    "p": 3050.0,
@@ -2989,6 +3280,7 @@
   },
   {
    "e": "3616958819877",
+   "cond": "sd",
    "t": "car",
    "n": "Botella Carrefour Home 500 ml",
    "p": 22900.0,
@@ -2999,6 +3291,7 @@
   },
   {
    "e": "3615004485943",
+   "cond": "sd",
    "t": "car",
    "n": "Exprimidor Bluesky Bcj302R 18 L",
    "p": 39800.0,
@@ -3009,6 +3302,7 @@
   },
   {
    "e": "3616959284483",
+   "cond": "sd",
    "t": "car",
    "n": "Cortabarba Recargable Nalk Rey Nrbt900 24 L",
    "p": 45900.0,
@@ -3019,6 +3313,7 @@
   },
   {
    "e": "7890254486209",
+   "cond": "sd",
    "t": "car",
    "n": "Toalla De Bano 500 g Karsten Unika N",
    "p": 25900.0,
@@ -3029,6 +3324,7 @@
   },
   {
    "e": "7798419631566",
+   "cond": "sd",
    "t": "car",
    "n": "Jabonera Suka Poliresina Arena Base Bamboo",
    "p": 13774.0,
@@ -3039,6 +3335,7 @@
   },
   {
    "e": "3617702751627",
+   "cond": "sd",
    "t": "car",
    "n": "Bola De Diamante 8 Cm As4",
    "p": 2900.0,
@@ -3049,6 +3346,7 @@
   },
   {
    "e": "4710268259367",
+   "cond": "sd",
    "t": "car",
    "n": "Parlantes Genius Sp U125 Usb Blk 9367",
    "p": 29000.0,
@@ -3059,6 +3357,7 @@
   },
   {
    "e": "3616959279533",
+   "cond": "sd",
    "t": "car",
    "n": "Bocha Cuadriculada 6 Cm 2 Modelos",
    "p": 2900.0,
@@ -3069,6 +3368,7 @@
   },
   {
    "e": "3617702751009",
+   "cond": "sd",
    "t": "car",
    "n": "Bolas Plasticas 8 Cm. 6 Mod",
    "p": 2900.0,
@@ -3079,6 +3379,7 @@
   },
   {
    "e": "7798103300327",
+   "cond": "sd",
    "t": "car",
    "n": "Zapatilla Maxi x 1 Mt.",
    "p": 18300.0,
@@ -3089,6 +3390,7 @@
   },
   {
    "e": "6925777803378",
+   "cond": "sd",
    "t": "car",
    "n": "Lavavajillas S.Mesada Candy Inv Cp8F9Ffa Antracita",
    "p": 759000.0,
@@ -3099,6 +3401,7 @@
   },
   {
    "e": "7798159715106",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Feteado Danbo Classic x 200 g S",
    "p": 6810.0,
@@ -3109,6 +3412,7 @@
   },
   {
    "e": "7798159719593",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Feteado Tybo Classic x 200 g.",
    "p": 6810.0,
@@ -3119,6 +3423,7 @@
   },
   {
    "e": "2509912000002",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Provoleta El Vaquero Fracc",
    "p": 39270.0,
@@ -3129,6 +3434,7 @@
   },
   {
    "e": "7793260000493",
+   "cond": "sd",
    "t": "car",
    "n": "Set Green House Escobillon Con Cabo",
    "p": 8790.0,
@@ -3139,6 +3445,7 @@
   },
   {
    "e": "3616479416760",
+   "cond": "sd",
    "t": "car",
    "n": "Hidrolavadora Carrefour Anlu 70 105 Bar 1650 W",
    "p": 179999.0,
@@ -3149,6 +3456,7 @@
   },
   {
    "e": "7790625000303",
+   "cond": "sd",
    "t": "car",
    "n": "Salame Mil N Picado Fino Feteado Lario x 150 g",
    "p": 6870.0,
@@ -3159,6 +3467,7 @@
   },
   {
    "e": "0050875001589",
+   "cond": "sd",
    "t": "car",
    "n": "Aspiradora Black Decker C Bolsa Vcbd1600 Ar",
    "p": 179000.0,
@@ -3169,6 +3478,7 @@
   },
   {
    "e": "3616959284513",
+   "cond": "sd",
    "t": "car",
    "n": "Aspiradora De Mano Carrefour Home Hrv75 25 L",
    "p": 79900.0,
@@ -3179,6 +3489,7 @@
   },
   {
    "e": "7790070431370",
+   "cond": "sd",
    "t": "car",
    "n": "Pochoclos Sal Marina Gallo Snacks x 60 g",
    "p": 3400.0,
@@ -3189,6 +3500,7 @@
   },
   {
    "e": "7796885483276",
+   "cond": "sd",
    "t": "car",
    "n": "Horno Electrico Bgh 30 L Grill Mec Duo Bhe30M23N",
    "p": 149000.0,
@@ -3199,6 +3511,7 @@
   },
   {
    "e": "3616959284568",
+   "cond": "sd",
    "t": "car",
    "n": "Aspiradora Stick 2 En 1 Klindo Kvcm296 24 L",
    "p": 209000.0,
@@ -3209,6 +3522,7 @@
   },
   {
    "e": "3613865876887",
+   "cond": "sd",
    "t": "car",
    "n": "Maletin De Herramientas Carrefour 28Pzas",
    "p": 59999.0,
@@ -3219,6 +3533,7 @@
   },
   {
    "e": "7896398331931",
+   "cond": "sd",
    "t": "car",
    "n": "Wok Carrefour Home Con Mango 28Cm",
    "p": 29900.0,
@@ -3229,6 +3544,7 @@
   },
   {
    "e": "7799048185628",
+   "cond": "sd",
    "t": "car",
    "n": "Pantalon Everlast Frisa",
    "p": 59990.0,
@@ -3239,6 +3555,7 @@
   },
   {
    "e": "3616182383793",
+   "cond": "sd",
    "t": "car",
    "n": "Torre Poss 400W Rms Psbtst410",
    "p": 449000.0,
@@ -3249,6 +3566,7 @@
   },
   {
    "e": "2509886000008",
+   "cond": "sd",
    "t": "car",
    "n": "Bondiola Congelada Br x Kg",
    "p": 11990.0,
@@ -3259,6 +3577,7 @@
   },
   {
    "e": "7797678020395",
+   "cond": "sd",
    "t": "car",
    "n": "Notebook Exo 14 Cel N4020 4Gb 128Ssd T56 Xr2",
    "p": 299000.0,
@@ -3269,6 +3588,7 @@
   },
   {
    "e": "0198828486035",
+   "cond": "sd",
    "t": "car",
    "n": "Impresora Multifuncion Hp Deskjet 2975 Wi Fi",
    "p": 299000.0,
@@ -3279,6 +3599,7 @@
   },
   {
    "e": "3614610777282",
+   "cond": "sd",
    "t": "car",
    "n": "Minitorno Crf Con Accesorios",
    "p": 104999.0,
@@ -3289,6 +3610,7 @@
   },
   {
    "e": "2511010000006",
+   "cond": "sd",
    "t": "car",
    "n": "Roast Beef Pul x Kg",
    "p": 19500.0,
@@ -3299,6 +3621,7 @@
   },
   {
    "e": "2511007000002",
+   "cond": "sd",
    "t": "car",
    "n": "Paleta Pul x Kg",
    "p": 19500.0,
@@ -3309,6 +3632,7 @@
   },
   {
    "e": "2506785000009",
+   "cond": "sd",
    "t": "car",
    "n": "Bondiola Congelada Compl.",
    "p": 11990.0,
@@ -3319,6 +3643,7 @@
   },
   {
    "e": "0883314712162",
+   "cond": "sd",
    "t": "car",
    "n": "Plato Hondo Diwali Granit 20 Cm",
    "p": 8990.0,
@@ -3329,6 +3654,7 @@
   },
   {
    "e": "7797009249198",
+   "cond": "sd",
    "t": "car",
    "n": "Calefon Universal Autom 14 L Csu146 Ace",
    "p": 599000.0,
@@ -3339,6 +3665,7 @@
   },
   {
    "e": "2509435000008",
+   "cond": "sd",
    "t": "car",
    "n": "Pepino x Kg (T)",
    "p": 4490.0,
@@ -3349,6 +3676,7 @@
   },
   {
    "e": "7798136926303",
+   "cond": "sd",
    "t": "car",
    "n": "Trapo De Piso Bulnez Cos Gris",
    "p": 1800.0,
@@ -3359,6 +3687,7 @@
   },
   {
    "e": "3615004452525",
+   "cond": "sd",
    "t": "car",
    "n": "Anafe Electrico Bluesky Bhp303 18 L 2 Hornallas",
    "p": 70640.0,
@@ -3369,6 +3698,7 @@
   },
   {
    "e": "3616958849799",
+   "cond": "sd",
    "t": "car",
    "n": "Airfryer Mandine 6 L Maf6L1600 24 L",
    "p": 159800.0,
@@ -3379,6 +3709,7 @@
   },
   {
    "e": "7796962000402",
+   "cond": "sd",
    "t": "car",
    "n": "Smart Tv 43 Noblex Roku Fhd Db43X3100",
    "p": 499999.0,
@@ -3389,6 +3720,7 @@
   },
   {
    "e": "7790070418340",
+   "cond": "sd",
    "t": "car",
    "n": "Alfajor Arroz Marroc Chocoarroz 6 x 22 g",
    "p": 10200.0,
@@ -3399,6 +3731,7 @@
   },
   {
    "e": "4895229116627",
+   "cond": "sd",
    "t": "car",
    "n": "Radio De Bolsillo Philips Am Fm Tar1506 00",
    "p": 49000.0,
@@ -3409,6 +3742,7 @@
   },
   {
    "e": "0614143298486",
+   "cond": "sd",
    "t": "car",
    "n": "Mozzarella Silvia Cilindro x 250 g",
    "p": 5930.0,
@@ -3419,6 +3753,7 @@
   },
   {
    "e": "7797358924593",
+   "cond": "sd",
    "t": "car",
    "n": "Toalla De Bano Cannon 70X140",
    "p": 24990.0,
@@ -3429,6 +3764,7 @@
   },
   {
    "e": "7909569485354",
+   "cond": "sd",
    "t": "car",
    "n": "Plancha A Vapor Electrolux Esi10",
    "p": 92900.0,
@@ -3439,6 +3775,7 @@
   },
   {
    "e": "7790625001171",
+   "cond": "sd",
    "t": "car",
    "n": "Jam N Cocido Feteado Lario x 150 g",
    "p": 5190.0,
@@ -3449,6 +3786,7 @@
   },
   {
    "e": "2650991000008",
+   "cond": "sd",
    "t": "car",
    "n": "Pasas De Uva x 170 g",
    "p": 2939.0,
@@ -3459,6 +3797,7 @@
   },
   {
    "e": "2506181000009",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Pategras La Estancia De Oro x Kg",
    "p": 27710.0,
@@ -3469,6 +3808,7 @@
   },
   {
    "e": "7890250100734",
+   "cond": "sd",
    "t": "car",
    "n": "Mochila Escolar Owen Futbol",
    "p": 43990.0,
@@ -3479,6 +3819,7 @@
   },
   {
    "e": "2510996000000",
+   "cond": "sd",
    "t": "car",
    "n": "Bife De Chorizo Pul x Kg",
    "p": 29200.0,
@@ -3489,6 +3830,7 @@
   },
   {
    "e": "7798419630057",
+   "cond": "sd",
    "t": "car",
    "n": "Set Bano Suka x 4 Portacepillo Dispenser Jabonera",
    "p": 23280.0,
@@ -3499,6 +3841,7 @@
   },
   {
    "e": "7790625000648",
+   "cond": "sd",
    "t": "car",
    "n": "Leberwurst Lario x 200 g",
    "p": 3190.0,
@@ -3509,6 +3852,7 @@
   },
   {
    "e": "7791720031582",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Tybo Fetado x 150 g Bulnez",
    "p": 5090.0,
@@ -3519,6 +3863,7 @@
   },
   {
    "e": "7799048177340",
+   "cond": "sd",
    "t": "car",
    "n": "Buzo Ancho Frisa Everlast Dm",
    "p": 57990.0,
@@ -3529,6 +3874,7 @@
   },
   {
    "e": "7798419631559",
+   "cond": "sd",
    "t": "car",
    "n": "Vaso Porta Cepillo Suka Poliresina Arena Bamboo",
    "p": 14500.0,
@@ -3539,6 +3885,7 @@
   },
   {
    "e": "2506689000006",
+   "cond": "sd",
    "t": "car",
    "n": "Queso Gouda Don Atilio x Kg.",
    "p": 26070.0,
@@ -3549,6 +3896,7 @@
   },
   {
    "e": "7890254486216",
+   "cond": "sd",
    "t": "car",
    "n": "Toalla De Rostro 500 g Karsten Unika N",
    "p": 12900.0,
@@ -3559,6 +3907,7 @@
   },
   {
    "e": "8721038200744",
+   "cond": "sd",
    "t": "car",
    "n": "Combo Philips 3000 Series Wireless Mouse And Keyb",
    "p": 42000.0,
@@ -3569,6 +3918,7 @@
   },
   {
    "e": "2510277000002",
+   "cond": "sd",
    "t": "car",
    "n": "Jamon Cocido Trozado x Kg Bulnez",
    "p": 9990.0,
@@ -3579,6 +3929,7 @@
   },
   {
    "e": "0884938509503",
+   "cond": "sd",
    "t": "car",
    "n": "Parlantes Pionner 6X9 90W Mod Ts A6968S",
    "p": 199000.0,
@@ -3589,6 +3940,7 @@
   },
   {
    "e": "7796825000150",
+   "cond": "sd",
    "t": "car",
    "n": "Termotanque Electrico Senorial 90 L Alta Rec Tts 9",
    "p": 719000.0,
@@ -3599,6 +3951,7 @@
   },
   {
    "e": "7796962000204",
+   "cond": "sd",
    "t": "car",
    "n": "Smart Tv 55 Lg 4K Nanocell 55Nano80Tsa",
    "p": 999000.0,
@@ -3609,6 +3962,7 @@
   },
   {
    "e": "2695709000000",
+   "cond": "sd",
    "t": "car",
    "n": "Bolsa De Residuos Bulnez 50X70Cm Plana X10",
    "p": 2300.0,
@@ -3619,6 +3973,7 @@
   },
   {
    "e": "7798081286439",
+   "cond": "sd",
    "t": "car",
    "n": "Horno Electrico Smartlife Negro 40 L Sl To0040Pn",
    "p": 185000.0,
@@ -3629,6 +3984,7 @@
   },
   {
    "e": "2509043000001",
+   "cond": "sd",
    "t": "car",
    "n": "Picada Congelada (M)",
    "p": 12900.0,
@@ -3639,6 +3995,7 @@
   },
   {
    "e": "3616475344524",
+   "cond": "sd",
    "t": "car",
    "n": "Licuadora Personal Mandine Msb3002B 24 L",
    "p": 99000.0,
@@ -3649,6 +4006,7 @@
   },
   {
    "e": "2509650000005",
+   "cond": "sd",
    "t": "car",
    "n": "D B C Cacao Arcor x Kg.",
    "p": 5370.0,
@@ -3659,6 +4017,7 @@
   },
   {
    "e": "7798016682312",
+   "cond": "sd",
    "t": "car",
    "n": "Jarra Electrica Codini Con Termostato Pnah1815Tan",
    "p": 39990.0,
@@ -3669,6 +4028,7 @@
   },
   {
    "e": "7799125116538",
+   "cond": "sd",
    "t": "car",
    "n": "Zapatilla Deportiva Acordonada 3944 Gummi Line",
    "p": 39990.0,
@@ -3679,6 +4039,7 @@
   },
   {
    "e": "7791113006395",
+   "cond": "sd",
    "t": "car",
    "n": "Dulce De Batata Light Bandeja Emeth x 480 g",
    "p": 3560.0,
@@ -3689,6 +4050,7 @@
   },
   {
    "e": "3616479421009",
+   "cond": "sd",
    "t": "car",
    "n": "Crique Carrito Hidraulico Carrefour",
    "p": 99990.0,
@@ -3699,6 +4061,7 @@
   },
   {
    "e": "7792180143785",
+   "cond": "sd",
    "t": "car",
    "n": "Donut Ban Choco Ddl + Granas Blister x 2 Uni",
    "p": 2289.0,
@@ -3709,6 +4072,7 @@
   },
   {
    "e": "7909569485330",
+   "cond": "sd",
    "t": "car",
    "n": "Licuadora De Mano Electrolux 3 En 1 Truflow Eib20",
    "p": 143000.0,
@@ -3719,6 +4083,7 @@
   },
   {
    "e": "7797009513084",
+   "cond": "sd",
    "t": "car",
    "n": "Termotanque Elect 130 L Universal Tue130",
    "p": 499000.0,
@@ -3729,6 +4094,7 @@
   },
   {
    "e": "7622210795908",
+   "cond": "sd",
    "t": "car",
    "n": "Tableta Chocolate Blanco Milka Oreo x 20 g",
    "p": 1980.0,
@@ -3738,5 +4104,6 @@
    "c": null
   }
  ],
- "n_promos": 1247
+ "n_promos": 1247,
+ "n_promos_productos": 1242
 }

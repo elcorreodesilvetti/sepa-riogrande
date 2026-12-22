@@ -98,7 +98,7 @@ function kpis() {
     [s.filas_mayorista.toLocaleString("es-AR"), "precios mayoristas (2 sucursales)"],
     [RES.n_productos.toLocaleString("es-AR"), "productos distintos"],
     [ncat, "categorías de canasta familiar"],
-    [RES.n_promos.toLocaleString("es-AR"), "productos con promoción"],
+    [RES.n_promos.toLocaleString("es-AR"), `ofertas informadas, de ${RES.n_promos_productos.toLocaleString("es-AR")} productos distintos`],
     [err, "precios de canasta marcados como posible error"],
   ].map(([v, t]) => `<div class="kpi"><div class="v">${v}</div><div class="t">${t}</div></div>`).join("");
 }
@@ -138,7 +138,7 @@ function vistaPromo() {
   const el = document.getElementById("v-promo");
   if (!el.innerHTML) {
     el.innerHTML = `<div class="panel"><h2>Ofertas vigentes informadas al SEPA</h2>
-      <p class="d">Sólo "promo 1" (descuentos generales); las promociones bancarias no vienen en el SEPA de Río Grande. Sin historia todavía, <b>no podemos saber si una oferta es real</b> o si el precio de lista fue inflado antes. Marcamos <span class="tag a">lista con centavos raros</span> cuando el precio de lista termina en ,33 / ,50 / ,67 / ,94 (patrón visto en La Anónima, a verificar en góndola).</p>
+      <p class="d">Sólo "promo 1" (descuentos generales); las promociones bancarias no vienen en el SEPA de Río Grande. Sin historia todavía, <b>no podemos saber si una oferta es real</b> o si el precio de lista fue inflado antes. Marcamos <span class="tag a">lista con centavos raros</span> cuando el precio de lista termina en ,33 / ,50 / ,67 / ,94 (patrón visto en La Anónima, a verificar en góndola). <span class="tag r">llevando 2</span> = ese precio por unidad vale sólo si comprás dos. Carrefour informa "Promo A" sin explicar la condición.</p>
       <div class="ctrl"><input id="pq" placeholder="Filtrar por texto" aria-label="Filtrar ofertas"><select id="pt"><option value="">Ambas cadenas</option><option value="car">Carrefour</option><option value="ano">La Anónima</option></select>
       <label><input type="checkbox" id="pc" checked> Sólo canasta familiar</label><span id="pn" class="muted"></span></div>
       <div class="scroll"><table id="ptab"></table></div></div>`;
@@ -152,7 +152,7 @@ function tablaPromo() {
   const fs = RES.promos.filter(p => (!q || normTxt(p.n).includes(q)) && (!t || p.t === t) && (!soloC || p.c));
   document.getElementById("pn").textContent = `${fs.length} ofertas${soloC ? " de la canasta" : " (todas las de la canasta + las 300 de otros rubros con mayor descuento)"}`;
   document.getElementById("ptab").innerHTML = `<thead><tr><th>Producto</th><th>Cadena</th><th class="n">Lista</th><th class="n">Promo c/u</th><th class="n">Descuento</th><th>Condición y vigencia</th></tr></thead><tbody>` +
-    fs.map(p => `<tr><td>${p.n}${p.c ? `<span class="tag">${nombres[p.c]}</span>` : ""}${raro(p.p) ? '<span class="tag a">lista con centavos raros</span>' : ""}</td>
+    fs.map(p => `<tr><td>${p.n}${p.c ? `<span class="tag">${nombres[p.c]}</span>` : ""}${p.cond === "2u" ? '<span class="tag r">llevando 2</span>' : ""}${raro(p.p) ? '<span class="tag a">lista con centavos raros</span>' : ""}</td>
       <td><span class="dot" style="background:${TIENDAS[p.t].c}"></span>${TIENDAS[p.t].n}</td><td class="n">${pesos(p.p)}</td><td class="n"><b>${pesos(p.promo)}</b></td><td class="n">${p.desc.toFixed(0)}%</td>
       <td style="white-space:normal;min-width:260px;color:#555">${p.ley || ""}</td></tr>`).join("") + "</tbody>";
 }

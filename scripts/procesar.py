@@ -1,7 +1,7 @@
 """Procesa los extractos SEPA de Río Grande y genera los JSON de los prototipos.
 
 Entrada (no se modifica): CSV de Río Grande ya extraídos (minorista y mayorista).
-Salida: data/canasta.json, data/catalogo.json, data/resumen.json
+Salida: data/canasta.json, data/catalogo.json, data/resumen.json, data/ofertas.json
 
 Uso: python scripts/procesar.py <csv_minorista> <csv_mayorista>
 """
@@ -310,6 +310,14 @@ def a_base(cont, base_c, desc):
     return None
 
 
+def condicion(ley):
+    """(tipo, desde, hasta) de la leyenda: '2u' llevando 2, 'todos' cualquier medio de pago, 'sd' condición no informada."""
+    ley = ley or ""
+    fechas = ["-".join(reversed(f.split("/"))) for f in re.findall(r"\d{2}/\d{2}/\d{4}", ley)]
+    tipo = "2u" if re.search(r"llevando 2", ley, re.I) else "todos" if "cualquier medio de pago" in ley.lower() else "sd"
+    return tipo, (fechas[0] if fechas else None), (fechas[1] if len(fechas) > 1 else None)
+
+
 def main(csv_min, csv_may):
     # ---------------- minorista ----------------
     prod = {}  # ean -> info
@@ -521,13 +529,16 @@ def main(csv_min, csv_may):
 
     # ---------------- promociones vigentes ----------------
     promos = []
+    ofertas_cat = defaultdict(dict)  # ean -> tienda -> [precio, condición, desde, hasta, sucursales con oferta, sucursales con el producto]
     for ean, d in precios.items():
         for t in ("car", "ano"):
             if t in d:
                 xs = [x for x in d[t] if x.get("promo")]
                 if xs:
                     x = min(xs, key=lambda x: x["promo"])
-                    promos.append({"e": ean, "t": t, "n": nombre_lindo(prod[ean]["desc"]), "p": x["p"], "promo": x["promo"],
+                    tipo, desde, hasta = condicion(x["ley"])
+                    ofertas_cat[ean][t] = [round(x["promo"], 2), tipo, desde, hasta, len(xs), len(d[t])]
+                    promos.append({"e": ean, "cond": tipo, "t": t, "n": nombre_lindo(prod[ean]["desc"]), "p": x["p"], "promo": x["promo"],
                                    "ley": x["ley"], "desc": round(100 * (1 - x["promo"] / x["p"]), 1),
                                    "c": prod[ean]["cat"]})
     promos.sort(key=lambda x: -x["desc"])
@@ -548,11 +559,12 @@ def main(csv_min, csv_may):
     }
     resumen = {"meta": meta, "stats": dict(stats), "errores": dict(total_flag), "comparaciones": comparaciones,
                "n_productos": len(cat_items), "n_sospechosos_catalogo": sospechosos, "promos": [x for x in promos if x["c"]] + [x for x in promos if not x["c"]][:300],
-               "n_promos": len(promos)}
+               "n_promos": len(promos), "n_promos_productos": len(ofertas_cat)}
 
     SALIDA.mkdir(exist_ok=True)
     (SALIDA / "canasta.json").write_text(json.dumps({"meta": meta, "categorias": canasta_out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (SALIDA / "catalogo.json").write_text(json.dumps({"meta": meta, "items": cat_items}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (SALIDA / "ofertas.json").write_text(json.dumps({"meta": meta, "items": ofertas_cat}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (SALIDA / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # reporte en consola

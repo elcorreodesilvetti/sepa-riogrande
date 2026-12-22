@@ -1,4 +1,4 @@
-// Utilidades compartidas por los 5 prototipos. Sin dependencias externas.
+// Utilidades compartidas por los prototipos. Sin dependencias externas.
 const TIENDAS = {
   car: { n: "Carrefour", tipo: "minorista", c: "#257de0", cd: "#338ced" },
   ano: { n: "La Anónima", tipo: "minorista", c: "#f47230", cd: "#e76624" },
@@ -119,5 +119,5 @@ function costoCanasta(categorias, tiendas, factor = 1) {
 
 function pie() {
   return `<footer class="pie">Prototipo hecho con datos abiertos del SEPA (Precios Claros, Secretaría de Comercio, CC‑BY 4.0).
-  Sin relación con los comercios mencionados. <a href="../">Ver los 5 prototipos</a></footer>`;
+  Sin relación con los comercios mencionados. <a href="../">Ver todos los prototipos</a></footer>`;
 }
