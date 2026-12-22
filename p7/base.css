@@ -1,0 +1,55 @@
+/* Lo mínimo común: reinicio y estructura de las ventanas. La piel la pone cada propuesta con variables. */
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+input[type=search]::-webkit-search-cancel-button{opacity:.5}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,p{margin:0}
+.desl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity}
+.desl::-webkit-scrollbar{display:none}
+.desl>*{flex:none}
+:focus-visible{outline:3px solid var(--foco,#1a6cff);outline-offset:2px}
+dialog{border:0;padding:0;width:min(640px,100vw);max-width:100vw;height:min(860px,100dvh);max-height:100dvh;margin:auto;background:var(--dbg);color:var(--dink);border-radius:var(--dr,0);overflow:hidden}
+dialog.ficha{height:auto}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:var(--dback,rgba(0,0,0,.55))}
+.dcab{display:flex;justify-content:space-between;align-items:start;gap:12px;padding:18px 18px 10px}
+.dcab h2{font:var(--dtit);line-height:1.12}
+.cerrar{border:0;background:none;font-size:30px;line-height:1;width:44px;height:44px;margin:-8px -10px 0 0}
+.dcuerpo{padding:0 18px 18px;overflow:auto;flex:1}
+.dcuerpo h3{font-size:15px;margin:18px 0 6px}
+.dcuerpo label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+.dcuerpo input{width:100%;padding:12px;border:var(--dborde);border-radius:var(--dri,0);background:var(--dcampo);font-size:16px}
+.dpie{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:var(--dborde);flex-wrap:wrap}
+.bt,.bt2{border:var(--dborde);border-radius:var(--dri,0);padding:12px 18px;min-height:46px;font-weight:700;background:none}
+.bt{background:var(--dacc);color:var(--dacct);border-color:var(--dacc)}
+.bt:disabled{opacity:.4}
+.nota{font-size:14px;opacity:.75;margin:4px 0 12px}
+.duda{font-weight:600;font-size:14px;margin:0 0 10px}
+.elegidos{margin:0 0 14px;border:var(--dborde);border-radius:var(--dri,0)}
+.elegidos li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px}
+.elegidos small{display:block;opacity:.7}
+.elegidos button{border:0;background:none;text-decoration:underline;min-height:44px}
+.cand{padding:12px 0;border-top:var(--dborde)}
+.cand>b{font-size:15px;font-weight:600}
+.cand>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.cand button{border:var(--dborde);border-radius:var(--dri,0);background:var(--dcampo);padding:8px 12px;text-align:left;font-size:13px}
+.cand button b{display:block;font-size:17px}
+.cand button small{opacity:.7}
+.cand button[aria-pressed=true]{background:var(--dacc);color:var(--dacct);border-color:var(--dacc)}
+.cand button:disabled{opacity:.35}
+.fprecios li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto 48px;gap:10px;align-items:center;padding:9px 0}
+.fn{font-weight:600}.fn i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.fn small{display:block;font-weight:400;opacity:.7}
+.fb{height:10px;background:var(--dcampo)}.fb i{display:block;height:100%;background:var(--dacc)}
+.fprecios>li>b{font-size:19px;font-variant-numeric:tabular-nums}
+.fc{text-align:right;font-size:13px}
+.fof{padding:12px;background:var(--dcampo);border-radius:var(--dri,0);margin:10px 0;font-size:15px}
+.fhist{width:100%;height:auto;display:block}
+.fdias{display:flex;justify-content:space-between;font-size:13px;opacity:.75}
+#aviso7{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--dacc);color:var(--dacct);padding:12px 18px;border-radius:var(--dri,0);font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:50}
+#aviso7.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:640px){dialog{height:100dvh;border-radius:0}dialog.ficha{height:auto;margin:auto 0 0;border-radius:var(--dr,0) var(--dr,0) 0 0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

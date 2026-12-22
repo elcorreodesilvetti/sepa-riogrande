@@ -22,9 +22,19 @@ const contar = (its, f) => { const c = {}; its.forEach(i => { const k = f(i); if
 
 let ITEMS = [], CATS = [], CAN = {}, OFE = {}, META = null, PORE = {}, TIPOS = {}, HIST = { dias: [], p: {} }, RANK = [], RES = null;
 
+/* ---------- piezas de formulario ---------- */
+const seg = (k, pares, cls = "seg") => `<div class="${cls}" role="group">${pares.map(([v, n]) => `<button data-set="${k}=${esc(v)}">${n}</button>`).join("")}</div>`;
+const sel = (k, pares, rot) => `<select data-val="${k}" id="s-${k}" aria-label="${rot}">${pares.map(([v, n]) => `<option value="${v}">${n}</option>`).join("")}</select>`;
+const campo = (k, ph, rot, tipo = "text") => `<input data-val="${k}" id="i-${k}" type="${tipo}" ${tipo === "search" ? "" : 'inputmode="decimal"'} placeholder="${ph}" aria-label="${rot}" autocomplete="off" value="${esc(S[k])}">`;
+const chips = (k, fs) => fs.map(f => `<button data-set="${k}=${esc(f.k)}">${esc(f.n)} <small>${f.c}</small></button>`).join("");
+const QUIEN = [["", "Todos"], ["minorista", "Súper"], ["mayorista", "Mayoristas"]];
+const MESES = [[1, "1 mes"], [3, "3 meses"], [6, "6 meses"], [12, "1 año"], [999, "Sin límite"]];
+const NAV = { es: "¿Es precio?", buscar: "Buscar", ofertas: "Ofertas", refs: "Referencias", semaforo: "Semáforo", canasta: "Canasta", mayorista: "Mayorista", tablero: "Tablero", lista: "Mi lista" };
+const nav = () => Object.entries(NAV).map(([k, n]) => `<button data-ir="${k}">${n}</button>`).join("");
+
 /* ---------- estado ---------- */
 const S = {
-  quien: leer("p6_quien", ""),
+  quien: leer("p7_quien", ""),
   es_sel: "", es_precio: "", es_cont: "", es_uni: 0, es_foco: "es_precio",
   bu_q: "vino", bu_orden: "dif", bu_fam: "", bu_tipo: "", bu_n: 24,
   of_q: "", of_t: "", of_orden: "desc", of_una: false, of_ref: false, of_fam: "", of_n: 24,
@@ -122,7 +132,7 @@ function mEs() {
   let res = null;
   if (p && q) { const pp = p / q, d = (pp / el.v - 1) * 100; res = { p, q, pp, d, ...veredicto(d), equiv: el.v * q, ahorro: el.v * q - p }; }
   const baratos = el.items.flatMap(i => i.b === el.base && !i.x ? precios(i).filter(o => o.pp).map(o => ({ i, ...o })) : []).sort((a, b) => a.pp - b.pp).slice(0, 4);
-  return { ...el, quien: el.r ? "tu referencia" : "el precio típico", unidades: us, res, baratos, tamanos: tamanos(el.items, el.base).map(q => ({ q, txt: cantTxt(q, el.base), tope: el.v * q })) };
+  return { ...el, quien: el.r ? (el.r.ej ? "la referencia de ejemplo" : "tu referencia") : "el precio típico", unidades: us, res, baratos, tamanos: tamanos(el.items, el.base).map(q => ({ q, txt: cantTxt(q, el.base), tope: el.v * q })) };
 }
 const opcionesEs = () => `${REFS.length ? `<optgroup label="Mis referencias">${REFS.map(r => `<option value="r:${r.id}" ${S.es_sel === "r:" + r.id ? "selected" : ""}>${esc(r.nombre)}</option>`).join("")}</optgroup>` : ""}${[...new Set(CATS.map(c => c.grupo))].map(g => `<optgroup label="${g}">${CATS.filter(c => c.grupo === g && c.resumen.mediana_pp).map(c => `<option value="c:${c.id}" ${S.es_sel === "c:" + c.id ? "selected" : ""}>${esc(c.nombre)}</option>`).join("")}</optgroup>`).join("")}`;
 
@@ -310,7 +320,7 @@ function ir(v) {
   document.querySelectorAll("[data-ir]").forEach(b => b.dataset.ir === vista ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   pintar(true); history.replaceState(null, "", "#" + vista); scrollTo(0, 0);
 }
-function poner(k, x) { if (typeof S[k] === "number") x = +x; S[k] = x; Object.assign(S, RESET[k] || {}); if (k === "quien") escribir("p6_quien", x); pintar(ENTERA.has(k)); }
+function poner(k, x) { if (typeof S[k] === "number") x = +x; S[k] = x; Object.assign(S, RESET[k] || {}); if (k === "quien") escribir("p7_quien", x); pintar(ENTERA.has(k)); }
 document.addEventListener("click", ev => {
   const b = ev.target.closest("button,[data-hacer],[data-ir]"); if (!b) return; const d = b.dataset;
   if (d.ir) { ev.preventDefault(); ir(d.ir); }
@@ -371,3 +381,13 @@ function refsDeEjemplo() {
   }).filter(r => r.items.length);
 }
 const LEGAL = () => `Precios informados al SEPA (Secretaría de Comercio, CC‑BY 4.0) al ${fechaCorta(META.fecha_minorista)}, mayoristas al ${fechaCorta(META.fecha_mayorista)}. En verificación: todavía sin contrastar en góndola. Diarco informa con IVA, a confirmar. Los mayoristas informan el precio por unidad comprando el bulto cerrado. Sin relación con los comercios.`;
+/** Código de barras EAN-13 real (se puede escanear). Devuelve "" si el código no es EAN-13 válido. */
+function barras(ean, alto = 44) {
+  const s = String(ean).padStart(13, "0"); if (!/^\d{13}$/.test(s)) return "";
+  const L = ["0001101", "0011001", "0010011", "0111101", "0100011", "0110001", "0101111", "0111011", "0110111", "0001011"], PAR = ["LLLLLL", "LLGLGG", "LLGGLG", "LLGGGL", "LGLLGG", "LGGLLG", "LGGGLL", "LGLGLG", "LGLGGL", "LGGLGL"];
+  if ((10 - [...s.slice(0, 12)].reduce((a, c, k) => a + c * (k % 2 ? 3 : 1), 0) % 10) % 10 !== +s[12]) return "";
+  const inv = x => [...x].map(c => c === "1" ? "0" : "1").join(""), rev = x => [...x].reverse().join("");
+  const b = "101" + [...s.slice(1, 7)].map((d, k) => PAR[s[0]][k] === "L" ? L[d] : rev(inv(L[d]))).join("") + "01010" + [...s.slice(7)].map(d => inv(L[d])).join("") + "101";
+  let r = ""; for (let k = 0; k < 95;) { if (b[k] === "1") { let n = 1; while (b[k + n] === "1") n++; r += `<rect x="${k + 11}" width="${n}" height="${alto}"/>`; k += n; } else k++; }
+  return `<svg class="barras" viewBox="0 0 117 ${alto}" preserveAspectRatio="none" role="img" aria-label="Código ${s}" shape-rendering="crispEdges">${r}</svg>`;
+}

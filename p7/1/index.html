@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Góndola</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;800;900&family=Sofia+Sans:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="../base.css">
+<style>
+:root{--am:#ffd60a;--ne:#14130f;--ro:#e4002b;--ve:#00843d;--na:#ff7a00;--cr:#f3efe3;--riel:#2b2a27;--foco:#0057ff;
+ --dbg:#fff;--dink:var(--ne);--dback:rgba(20,19,15,.6);--dtit:800 28px "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;--dborde:2px solid var(--ne);--dcampo:#f3efe3;--dacc:var(--ne);--dacct:var(--am);--dr:14px;--dri:8px}
+body{background:var(--cr);color:var(--ne);font:16px/1.4 "Sofia Sans",system-ui,sans-serif;padding-bottom:104px}
+.g{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:900;letter-spacing:-.01em;line-height:.86}
+.pr{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:900;line-height:.82;letter-spacing:-.015em;white-space:nowrap;display:inline-flex;align-items:flex-start}
+.pr i{font-style:normal;font-size:.46em;line-height:1;margin:.06em .1em 0 0}
+.top{background:var(--am);padding:14px max(16px,4vw) 0;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.top a{color:inherit;font-size:14px}.top b{font-size:15px}
+.cab{background:var(--am);padding:14px max(16px,4vw) 26px;position:relative}
+.cab h1{font:900 clamp(56px,13vw,132px)/.8 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:-.025em;margin:0 0 16px;text-wrap:balance}
+.cab p{max-width:52ch;font-weight:600}
+.cue{padding:0 max(16px,4vw)}
+/* riel de la góndola */
+.riel{background:var(--riel);height:16px;margin:0 calc(-1*max(16px,4vw));box-shadow:inset 0 3px 0 #55534c,inset 0 -3px 0 #14130f}
+nav{position:fixed;inset:auto 0 0;background:var(--riel);border-top:4px solid #55534c;z-index:9;padding:0 10px calc(10px + env(safe-area-inset-bottom));gap:7px}
+nav button{border:0;background:#fff;border-radius:0 0 8px 8px;padding:15px 14px 12px;font:800 20px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;box-shadow:inset 0 5px 0 #c9c4b5}
+nav button[aria-current]{background:var(--am);box-shadow:inset 0 5px 0 #c39f00;padding-bottom:18px}
+@media(min-width:1000px){nav{justify-content:center}}
+/* campos */
+input,select{border:3px solid var(--ne);background:#fff;border-radius:8px;padding:12px 14px;font-weight:700;width:100%;min-height:52px}
+select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2314130f' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 14px center/13px;padding-right:38px}
+.busca{font-size:22px!important;min-height:62px}
+.seg{display:inline-flex;border:3px solid var(--ne);border-radius:8px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;padding:10px 14px;font-weight:700;min-height:44px}
+.seg button+button{border-left:3px solid var(--ne)}
+.seg button[aria-pressed=true]{background:var(--ne);color:var(--am)}
+.fichas{margin:12px calc(-1*max(16px,4vw)) 0;padding:0 max(16px,4vw)}
+.fichas button{border:0;background:#fff;border-radius:6px;padding:10px 13px;font-weight:700;min-height:44px}
+.fichas small{font-weight:600;opacity:.55}
+.fichas button[aria-pressed=true]{background:var(--ne);color:#fff}
+.dos{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.dos>select{width:auto;flex:1 1 220px}
+.btn{border:0;background:var(--ne);color:var(--am);font-weight:800;border-radius:8px;padding:14px 20px;min-height:50px}
+.btn.c{background:#fff;color:var(--ne);box-shadow:inset 0 0 0 3px var(--ne)}
+.lnk{border:0;background:none;text-decoration:underline;font-weight:700;padding:10px 6px;min-height:44px}
+/* cartel */
+.car{background:#fff;border-radius:0 0 9px 9px;padding:18px 13px 11px;position:relative;box-shadow:0 3px 0 #cfc8b4;text-align:left;border:0;display:block;color:var(--ne)}
+.car:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:#d8d2c0}
+.car.am{background:var(--am);box-shadow:0 3px 0 #c39f00}.car.am:before{background:#c39f00}
+.car.ro{background:var(--ro);color:#fff;box-shadow:0 3px 0 #96001c}.car.ro:before{background:#96001c}
+.car .pr{font-size:46px}.car small{display:block;font-weight:600;font-size:13px;line-height:1.25}
+.car .t{font-weight:800;font-size:14px;margin-bottom:5px}
+/* ¿es precio? */
+.maq{display:grid;gap:22px;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:stretch;margin-top:-2px}
+.gran{background:#fff;border-radius:16px;display:flex;flex-direction:column;justify-content:center;padding:20px;border:5px solid var(--ne)}
+.gran .f{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-top:12px}
+.gran label{font-weight:800;display:block;margin-bottom:5px}
+.gran input{font:900 58px/1 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;padding:8px 12px;height:86px;border-radius:8px}
+.gran .cu{display:grid;grid-template-columns:1fr auto;gap:6px}.gran .cu .seg{flex-direction:column}.gran .cu .seg button{padding:4px 12px;min-height:40px}.gran .cu .seg button+button{border-left:0;border-top:3px solid var(--ne)}
+.ver{border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;min-height:290px;background:var(--ne);color:#fff}
+.ver h2{font:900 clamp(66px,10vw,128px)/.78 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:-.025em}
+.ver.muybueno{background:var(--ve)}.ver.bueno{background:#19a957;color:var(--ne)}.ver.regular{background:var(--na);color:var(--ne)}.ver.malo{background:var(--ro)}
+.ver p{font-weight:700;font-size:18px}
+.regla{position:relative;height:34px;display:flex;border-radius:6px;overflow:visible;margin-top:22px}
+.regla i{flex:1;border-top:12px solid currentColor;opacity:.35}.regla i+i{margin-left:4px}
+.regla b{position:absolute;top:-9px;width:0;height:0;border:11px solid transparent;border-top:18px solid currentColor;transform:translateX(-50%)}
+.regla em{position:absolute;top:17px;font-style:normal;font-size:13px;font-weight:700}
+.est{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 12px}
+.sec{margin:34px 0 12px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.sec h2{font:900 44px/.86 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;letter-spacing:-.015em}
+/* módulo de estante */
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:34px 26px;margin-top:22px}
+.mod{display:flex;flex-direction:column}
+.mod .n{flex:1;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;padding:0 2px 10px;min-height:76px}
+.mod h3{font-size:18px;line-height:1.18;font-weight:800;text-wrap:balance}.mod .n small{font-weight:600;opacity:.65}
+.mod .n h3{cursor:pointer}
+.glo{background:var(--ro);color:#fff;border-radius:50%;width:78px;height:78px;display:grid;place-content:center;text-align:center;transform:rotate(-7deg)}
+.glo b{font:900 33px/.8 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif}.glo small{font-size:11.5px;font-weight:700;opacity:1!important}
+.mod .r{background:var(--riel);height:12px;box-shadow:inset 0 3px 0 #55534c}
+.mod .e{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:0 7px}
+.mod .e .car{padding:15px 8px 8px}.mod .e .pr{font-size:clamp(25px,7.4vw,35px)}.mod .e .t{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mod .e small{font-size:11.5px}
+.mod .p{display:flex;gap:8px;align-items:center;justify-content:space-between;font-weight:600;font-size:14px;padding:8px 2px 0;flex-wrap:wrap}
+.sube{color:var(--ro)}.baja{color:var(--ve)}
+.vac{background:#fff;border-radius:12px;padding:26px;margin-top:20px;font-weight:600}
+/* tablas */
+.tw{overflow-x:auto;margin:0 calc(-1*max(16px,4vw));padding:0 max(16px,4vw)}
+table{border-collapse:collapse;width:100%;font-weight:600}td,th{padding:9px 8px;border-bottom:2px solid #d8d2c0;text-align:left}th{font-size:14px}
+td.d,th.d{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}td .pr{font-size:27px}
+td.gana{background:var(--am)}
+.caj{display:flex;flex-wrap:wrap;gap:2px;max-width:118px}.caj i{width:12px;height:12px;background:#b98a4f;box-shadow:inset 0 0 0 1px #8b6431}
+.pie{font-size:13px;opacity:.7;margin:44px 0 20px;max-width:75ch}
+.pas{background:var(--ne);color:var(--am);border-radius:8px;padding:10px 16px 8px;font:900 32px/.9 "Sofia Sans Extra Condensed","Arial Narrow",sans-serif;margin:30px 0 4px;display:flex;justify-content:space-between}
+.ob{width:120px;min-height:46px;padding:8px 10px}
+.can{width:70px;min-height:44px;padding:6px 8px;text-align:right}
+@media(max-width:760px){.gran .f{grid-template-columns:1fr 1.12fr}.gran input{padding:6px 8px}.maq{grid-template-columns:1fr}.ver{min-height:210px}.gran{padding:14px}.gran input{font-size:42px;height:74px}.oc{display:none}.cab{padding-bottom:20px}}
+</style></head>
+<body><div class="top"><a href="../">‹ Propuestas</a><b data-fecha></b></div><main id="vista"><div class="cab"><h1>Góndola</h1><p>Cargando 19 mil precios de Río Grande…</p></div></main><nav class="desl" id="nav" aria-label="Secciones"></nav>
+<script src="../../comun.js"></script><script src="../nucleo.js"></script>
+<script>{
+const P = (v, c = "") => `<span class="pr ${c}"><i>$</i>${pesos(v).slice(1)}</span>`;
+const cab = (t, h = "") => `<header class="cab"><h1>${t}</h1>${h}</header>`;
+const cartel = (o, i, cls = "") => `<div class="car ${cls}"><div class="t">${T(o.t)}</div>${P(o.p)}<small>${o.pp ? porU(o.pp, i.b) : "&nbsp;"}</small>${o.bulto > 1 ? `<small>bulto de ${o.bulto}</small>` : ""}</div>`;
+const mueve = c => c ? `<span class="${c.d > 0 ? "sube" : "baja"}">${c.d > 0 ? "▲ subió" : "▼ bajó"} ${Math.abs(c.d).toFixed(0)}% el ${DIA(c.dia)} ${fechaCorta(c.dia)}</span>` : "";
+const est = e => `<button class="lnk" data-hacer="estrella" data-e="${e}">${LISTA.includes(e) ? "★ En mi lista" : "☆ A mi lista"}</button>`;
+const V = {
+es: { fijo() { const m = mEs(); return cab("¿Es precio?") + `<div class="cue" style="margin-top:22px"><div class="maq"><div class="gran"><label for="s-es_sel">Estoy mirando</label><select data-val="es_sel" id="s-es_sel">${opcionesEs()}</select>
+    <div class="f"><div><label for="i-es_precio">Dice que sale</label>${campo("es_precio", "$", "Precio que ves")}</div><div><label for="i-es_cont">Y trae</label><div class="cu">${campo("es_cont", "0", "Contenido")}${seg("es_uni", m.unidades.map((u, k) => [k, u[0]]))}</div></div></div>
+    <div class="desl fichas" style="margin:12px 0 0;padding:0">${m.tamanos.map(q => `<button style="background:var(--cr)" data-hacer="tam" data-q="${q.q}">${q.txt}</button>`).join("")}</div></div><div data-din="ver" style="display:grid"></div></div><div data-din="mas"></div></div>`; },
+  din() { const m = mEs(), r = m.res, pos = r ? Math.max(2, Math.min(98, (r.d + 30) / 60 * 100)) : 50;
+    return { ver: r ? `<div class="ver ${r.c}"><h2>${r.t}</h2><div><div class="regla"><i style="flex:20"></i><i style="flex:15"></i><i style="flex:10"></i><i style="flex:15"></i><b style="left:${pos}%"></b><em style="left:33%">−10%</em><em style="left:58%">+5%</em><em style="left:75%">+15%</em></div><p style="margin-top:16px">Sale ${porU(r.pp, m.base)}: ${difTxt(r.d)} ${m.quien}. ${r.ahorro >= 0 ? `Pagás ${pesos(r.ahorro)} de menos.` : `Estarías pagando ${pesos(-r.ahorro)} de más.`}</p>${m.r ? `<button class="lnk" style="color:inherit;padding-left:0" data-hacer="sumar">Sumarlo a mi referencia</button>` : ""}</div></div>`
+      : `<div class="ver"><h2>${pesos(m.v)}<span style="font-size:.4em">${UNI_CORTA[m.base]}</span></h2><p>es ${m.quien} de ${esc(m.nombre.toLowerCase())}. Poné el precio y el contenido del cartel y te digo si conviene.</p></div>`,
+     mas: `<div class="sec"><h2>Hasta cuánto pagar</h2>${m.r ? "" : `<button class="lnk" data-hacer="nueva" data-q="${esc(m.nombre)}">Armar mi propia referencia</button>`}</div><div class="riel"></div><div class="est">${m.tamanos.map(q => `<div class="car am"><div class="t">${q.txt}</div>${P(q.tope)}</div>`).join("")}</div>
+      <div class="sec"><h2>Lo más barato por ${UNI[m.base]}, hoy</h2></div><div class="riel"></div><div class="est" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${m.baratos.map((o, k) => `<button class="car ${k ? "" : "am"}" data-hacer="ver" data-e="${o.i.e}"><div class="t">${T(o.t)}</div>${P(o.pp)}<small>por ${UNI[m.base]}</small><small style="margin-top:7px;font-weight:700;font-size:14px">${esc(o.i.n)}</small><small>${pesos(o.p)} c/u${o.bulto > 1 ? `, bulto de ${o.bulto}` : ""}</small></button>`).join("")}</div>` }; } },
+buscar: { fijo: () => cab("¿Dónde sale menos?", `${campo("bu_q", "vino, leche en polvo, yerba…", "Buscar producto", "search").replace("<input", '<input class="busca"')}<div class="desl fichas" data-din="fam"></div><div class="desl fichas" data-din="tipo"></div>`) + `<div class="cue"><div class="dos" style="margin-top:18px">${seg("quien", QUIEN)}${sel("bu_orden", Object.entries(ORDENES), "Ordenar")}</div><div data-din="res"></div></div>`,
+  din() { const m = mBuscar(); return { fam: m.corto ? SUGE.map(s => `<button data-hacer="buscar" data-q="${s}">${s}</button>`).join("") : m.fams.length > 1 ? chips("bu_fam", m.fams) : "", tipo: chips("bu_tipo", m.tipos),
+    res: m.corto ? "" : `<div class="sec"><h2>${num(m.total)} productos</h2>${m.med ? `<button class="lnk" data-hacer="nueva" data-q="${esc(m.tema)}" data-tipo="${S.bu_tipo}">Típico: ${porU(m.med, m.base)}. Guardar como referencia</button>` : ""}</div>
+    <div class="mods">${m.filas.map(f => `<article class="mod"><div class="n"><div><h3 data-hacer="ver" data-e="${f.i.e}">${esc(f.i.n)}</h3><small>${f.i.q ? cantTxt(f.i.q, f.i.b) : ""} ${f.i.x ? "· dato dudoso" : ""}</small></div>${f.dif > 0 && !f.i.x ? `<div class="glo"><b>${f.dif.toFixed(0)}%</b><small>dif. ${f.plata > 9999 ? num(f.plata / 1000) + " mil" : pesos(f.plata)}</small></div>` : ""}</div><div class="r"></div><div class="e">${f.ps.map((o, k) => cartel(o, f.i, k || f.ps.length < 2 ? "" : "am")).join("")}</div>
+      <div class="p"><span>${f.of[0] ? `<span class="sube">Oferta ${pesos(f.of[0].p)} en ${T(f.of[0].t)}</span>` : mueve(f.c)}</span>${est(f.i.e)}</div></article>`).join("")}</div>${m.mas ? `<p style="margin-top:28px"><button class="btn" data-mas="bu_n">Ver más</button></p>` : ""}${m.total ? "" : `<p class="vac">No encontré nada. Probá con una palabra más corta o sin la marca.</p>`}` }; } },
+ofertas: { fijo: () => cab("Ofertas de hoy", `<div class="dos">${campo("of_q", "Todas, o escribí: queso, cerveza…", "Filtrar ofertas", "search").replace("<input", '<input class="busca"')}</div><div class="desl fichas" data-din="rub"></div>`) + `<div class="cue"><div class="dos" style="margin-top:18px">${seg("of_t", [["", "Los dos"], ["car", "Carrefour"], ["ano", "La Anónima"]])}${sel("of_orden", [["desc", "Mayor % de descuento"], ["plata", "Mayor ahorro en $"], ["pp", "Más barato por litro o kilo"]], "Ordenar")}<button class="btn c" data-alt="of_una">Sin las de «llevando 2»</button></div><div data-din="res"></div></div>`,
+  din() { const m = mOfertas(); return { rub: `<button data-set="of_fam=">Todo</button>` + chips("of_fam", m.rubros), res: `<div class="sec"><h2>${num(m.total)} vigentes</h2></div><div class="est" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:26px 14px">${m.filas.map(({ i, o, otro, ref, subio }) => `<article style="display:flex;flex-direction:column"><div class="car ro" style="border-radius:9px 9px 0 0;padding-bottom:9px"><div style="display:flex;justify-content:space-between;align-items:end"><span class="g" style="font-size:78px">−${o.desc.toFixed(0)}%</span></div></div>
+     <button class="car" style="flex:1;padding-top:14px" data-hacer="ver" data-e="${i.e}"><div style="display:flex;gap:10px;align-items:end">${P(o.p)}<s style="font-weight:600;opacity:.6">${pesos(o.lista)}</s></div><small style="font-size:15.5px;font-weight:800;margin:9px 0 5px">${esc(i.n)}</small><small>${T(o.t)}, hasta el ${fechaCorta(o.hasta)}</small><small>${COND[o.cond]}${o.ns < o.nt ? `. En ${o.ns} de ${o.nt} sucursales` : ""}</small>${otro ? `<small class="sube">Sin oferta está a ${pesos(otro.p)} en ${T(otro.t)}</small>` : ""}${subio ? `<small class="sube">La lista subió ${subio.d.toFixed(0)}% esta semana</small>` : ""}${ref ? `<small class="${ref.d <= 5 ? "baja" : "sube"}">${difTxt(ref.d)} tu referencia</small>` : ""}</button></article>`).join("")}</div>${m.mas ? `<p style="margin-top:28px"><button class="btn" data-mas="of_n">Ver más</button></p>` : ""}` }; } },
+refs: { fijo: () => cab("Mis precios", `<p>Lo que para vos es normal pagar. Con esto comparo todo lo demás.</p><p style="margin-top:14px"><button class="btn" data-hacer="nueva">Nueva referencia</button></p>`) + `<div class="cue" data-din="res"></div>`,
+  din: () => ({ res: mRefs().map(({ r, v, top, ops, tamanos: ts, cambio: ca }) => `<section><div class="sec"><div><h2>${esc(r.nombre)}</h2><small style="font-weight:600">${r.ej ? "Ejemplo · " : ""}promedio de ${r.items.length}</small></div>${P(v, "g").replace('class="pr', 'style="font-size:64px" class="pr')}</div><div class="riel"></div><div class="est">${ts.map(q => `<div class="car am"><div class="t">${q.txt}, hasta</div>${P(q.tope)}</div>`).join("")}</div>
+    <h3 style="margin:20px 0 6px">Hoy por debajo: ${ops.length}</h3><div class="tw"><table>${top.map(o => `<tr data-hacer="ver" data-e="${o.i.e}"><td class="d baja"><b>−${o.d.toFixed(0)}%</b></td><td>${esc(o.i.n)}${o.mia ? " <b>(tu marca)</b>" : ""}<br><small>${T(o.t)}${o.oferta ? ", oferta" : ""}${o.bulto > 1 ? `, bulto de ${o.bulto}` : ""}</small></td><td class="d">${P(o.p)}</td></tr>`).join("")}</table></div><button class="lnk" data-hacer="usar" data-id="${r.id}">Comparar un precio</button><button class="lnk" data-hacer="editar" data-id="${r.id}">Editar</button>${ca ? `<button class="lnk" data-hacer="actualizar" data-id="${r.id}">Actualizar a hoy</button>` : ""}<button class="lnk" data-hacer="borrar" data-id="${r.id}">Borrar</button></section>`).join("") || `<p class="vac">Todavía no tenés referencias.</p>` }) },
+semaforo: { fijo: () => cab("¿Compro hoy?", `${campo("se_q", "Agregar un producto a vigilar…", "Agregar producto", "search")}<div data-din="hall"></div>`) + `<div class="cue" data-din="res"></div>`,
+  din() { const m = mSemaforo(), C = { verde: "var(--ve)", amarillo: "var(--am)", rojo: "var(--ro)", gris: "#fff", vacio: "#d8d2c0" };
+   return { hall: m.halla.map(i => `<p style="margin-top:8px;max-width:none;background:#fff;border-radius:8px;padding:6px 12px">${esc(i.n)} <button class="lnk" data-hacer="vigilar" data-e="${i.e}">Este</button>${i.c ? `<button class="lnk" data-hacer="vigilarCat" data-c="${i.c}">Cualquier ${esc(CAN[i.c].nombre.toLowerCase())}</button>` : ""}</p>`).join(""),
+   res: `<div class="mods" style="gap:22px">${m.orden.map(f => `<article style="border-radius:12px;overflow:hidden;background:#fff;display:grid;grid-template-columns:22px 1fr"><div style="background:${C[f.color]}"></div><div style="padding:16px"><div style="display:flex;justify-content:space-between;gap:12px"><h3 style="font-size:19px;line-height:1.15">${esc(f.it.nombre)}</h3>${f.best ? P(f.best.v).replace('class="pr', 'style="font-size:44px" class="pr') : ""}</div><p style="font-weight:800;margin:6px 0">${ESTADOS[f.color]}${f.d != null ? ` (${f.d > 0 ? "+" : ""}${f.d.toFixed(0)}%)` : ""}</p>${f.best ? `<p style="font-size:14.5px">${esc(f.best.i.n)} en ${T(f.best.t)}${f.best.bulto > 1 ? `, bulto de ${f.best.bulto}` : ""}. ${mueve(f.c)}</p>` : ""}${f.alt ? `<p style="font-size:14.5px;margin-top:4px">Con cualquier marca pagarías ${f.alt.d.toFixed(0)}% menos: ${esc(f.alt.i.n)}.</p>` : ""}<div class="dos" style="margin-top:10px"><label style="font-weight:700">Mi precio <input class="ob" inputmode="decimal" data-obj="${f.k}" value="${f.it.objetivo || ""}" placeholder="$"></label>${!f.it.objetivo && f.best ? `<button class="lnk" data-hacer="sugerir" data-k="${f.k}">Usar el típico</button>` : ""}<button class="lnk" data-hacer="soltar" data-k="${f.k}">Quitar</button></div></div></article>`).join("")}</div>` }; } },
+canasta: { fijo: () => cab("La canasta del mes", `<div class="dos"><b>Somos</b>${seg("ca_pers", [1, 2, 3, 4, 5, 6].map(n => [n, n]))}</div>`) + `<div class="cue" data-din="res"></div>`,
+  din() { const m = mCanasta(); return { res: `<div class="sec"><h2>Los mismos ${m.comunes} productos en los cuatro</h2></div><div class="riel"></div><div class="est" style="grid-template-columns:repeat(auto-fill,minmax(210px,1fr))">${m.comp.map((o, k) => `<div class="car ${k ? "" : "am"}"><div class="t">${T(o.t)}</div>${P(o.total).replace('class="pr', 'style="font-size:62px" class="pr')}<small>${k ? `${pesos(o.total - m.comp[0].total)} más` : "el más barato"}</small><small>Tiene ${o.tiene} de ${m.total} productos</small></div>`).join("")}</div>
+   <p class="vac"><b>Canasta completa eligiendo lo mejor de cada comercio: ${pesos(m.mixto)}.</b> Sólo en los dos súper: ${pesos(m.mixtoSuper)}. Los mayoristas obligan a comprar el bulto entero.</p>
+   ${m.grupos.map(g => `<div class="pas"><span>${g}</span><span>${pesos(m.filas.filter(f => f.c.grupo === g).reduce((s, f) => s + f.lo.costo, 0))}</span></div><div class="tw"><table>${m.filas.filter(f => f.c.grupo === g).map(f => `<tr><td><b>${esc(f.c.nombre)}</b><br><small>${esc(f.lo.p.n)}</small></td><td class="d"><input class="can" inputmode="decimal" data-cant="${f.c.id}" value="${num(f.c.qty, f.c.qty % 1 ? 1 : 0)}" aria-label="Cantidad"> ${UNI[f.c.base]}</td><td class="oc">${T(f.lo.t)}</td><td class="d">${P(f.lo.costo)}</td></tr>`).join("")}</table></div>`).join("")}<button class="lnk" data-hacer="restaurarCanasta">Volver a las cantidades sugeridas</button>` }; } },
+mayorista: { fijo: () => cab("¿Voy al mayorista?", `<div class="dos">${seg("ma_t", [["", "Los dos"], ["dia", "Diarco"], ["max", "Maxiconsumo"]])}</div>`) + `<div class="cue" data-din="res"></div>`,
+  din() { const m = mMayorista(); return { res: `<div class="est" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:22px;gap:14px"><div class="car am"><span class="g" style="font-size:96px">${m.conviene}%</span><small>de las veces el mayorista es más barato que el súper más barato</small></div><div class="car"><span class="g" style="font-size:96px">${m.ahMed.toFixed(0)}%</span><small>es el ahorro típico por unidad</small></div><div class="car">${P(m.bultoMed).replace('class="pr', 'style="font-size:80px" class="pr')}<small>hay que poner, típicamente, para llevarse un bulto</small></div></div>
+   <div class="sec"><h2>Bultos que convienen</h2></div><div class="dos">${sel("ma_meses", MESES.map(([v, n]) => [v, v === 999 ? "Sin importar cuánto dure" : "Que dure hasta " + n]), "Duración")}${sel("ma_orden", [["ahMes", "Mayor ahorro por mes"], ["ah", "Mayor % de ahorro"], ["pb", "Menos plata a poner"]], "Ordenar")}</div>
+   <div class="mods">${m.filas.map(f => `<article class="mod"><div class="n"><h3 data-hacer="ver" data-e="${f.i.e}">${esc(f.i.n)}</h3><div class="glo" style="background:var(--ve)"><b>−${f.ah.toFixed(0)}%</b><small>c/u</small></div></div><div class="r"></div><div class="e" style="grid-template-columns:1fr 1fr 1.2fr"><div class="car am"><div class="t">${T(f.tw)}</div>${P(f.w)}<small>cada uno</small></div><div class="car"><div class="t">${T(f.tr)}</div>${P(f.r)}<small>cada uno</small></div><div class="car"><div class="caj">${"<i></i>".repeat(Math.min(f.bulto, 27))}</div><small style="margin-top:6px"><b>${f.bulto} por ${pesos(f.pb)}</b></small><small>te dura ${f.meses < 1 ? "menos de un mes" : num(f.meses, 1) + " meses"}</small></div></div><div class="p"><span class="baja">Ahorrás ${pesos(f.ahMes)} por mes</span></div></article>`).join("")}</div>${m.mas ? `<p style="margin-top:28px"><button class="btn" data-mas="ma_n">Ver más</button></p>` : ""}
+   <div class="sec"><h2>Acá no conviene</h2></div><div class="tw"><table>${m.peores.map(f => `<tr><td>${esc(f.i.n)}</td><td class="d">${T(f.tw)} ${P(f.w)}</td><td class="d">${T(f.tr)} ${P(f.r)}</td></tr>`).join("")}</table></div>` }; } },
+tablero: { fijo: () => cab("Quién gana", seg("ta_v", [["mapa", "Por categoría"], ["rank", "Diferencias"], ["mov", "Subas y bajas"]])) + `<div class="cue" data-din="res"></div>`,
+  din() { const m = mTablero(); return { res: S.ta_v === "mapa" ? `<div class="est" style="margin-top:22px;gap:14px">${m.gana.map(([t, n], k) => `<div class="car ${k ? "" : "am"}"><span class="g" style="font-size:84px">${n}</span><small>categorías más baratas en <b>${T(t)}</b></small></div>`).join("")}</div><div class="sec"><h2>Lo más barato por kilo, litro o unidad</h2></div><div class="tw"><table><tr><th></th>${ORDEN_T.map(t => `<th class="d">${T(t)}</th>`).join("")}</tr>${m.mapa.map(x => `<tr><td>${esc(x.c.nombre)}</td>${x.e.map(e => `<td class="d ${e.d === 0 ? "gana" : ""}">${e.v ? P(e.v) : "—"}</td>`).join("")}</tr>`).join("")}</table></div>`
+   : S.ta_v === "rank" ? `<div class="dos" style="margin-top:20px">${seg("ta_modo", [["todos", "Todos"], ["min", "Sólo súper"]])}${seg("ta_medida", [["pct", "En %"], ["plata", "En $"]])}</div><div class="mods">${m.rank.map(f => `<article class="mod"><div class="n"><h3 data-hacer="ver" data-e="${f.i.e}">${esc(f.i.n)}</h3><div class="glo"><b>${f.pct.toFixed(0)}%</b><small>${pesos(f.plata)}</small></div></div><div class="r"></div><div class="e">${f.ts.map((o, k) => cartel(o, f.i, k ? "" : "am")).join("")}</div></article>`).join("")}</div>`
+   : `<div class="dos" style="margin-top:20px">${seg("ta_mov", [["baja", `${num(m.bajan)} bajaron`], ["sube", `${num(m.suben)} subieron`]])}${seg("quien", QUIEN)}</div><div class="tw" style="margin-top:14px"><table>${m.mov.map(x => `<tr data-hacer="ver" data-e="${x.i.e}"><td><span class="g ${x.d > 0 ? "sube" : "baja"}" style="font-size:40px">${x.d > 0 ? "+" : "−"}${Math.abs(x.d).toFixed(0)}%</span></td><td>${esc(x.i.n)}<br><small>${T(x.t)}, desde el ${DIA(x.dia)} ${fechaCorta(x.dia)}</small></td><td class="d oc"><s>${pesos(x.antes)}</s></td><td class="d">${P(x.ahora)}</td></tr>`).join("")}</table></div>` }; } },
+lista: { fijo: () => cab("Mi lista") + `<div class="cue" data-din="res"></div>`,
+  din() { const m = mLista(); return { res: m.filas.length ? `<div class="sec"><h2>Uno de cada uno</h2><b>Comprando cada cosa donde sale menos: ${pesos(m.mejor)}</b></div><div class="riel"></div><div class="est">${m.ts.map(o => `<div class="car ${o.tiene === m.filas.length ? "am" : ""}"><div class="t">${T(o.t)}</div>${P(o.total)}<small>tiene ${o.tiene} de ${m.filas.length}</small></div>`).join("")}</div><div class="mods">${m.filas.map(f => `<article class="mod"><div class="n"><h3 data-hacer="ver" data-e="${f.i.e}">${esc(f.i.n)}</h3></div><div class="r"></div><div class="e">${f.ps.map((o, k) => cartel(o, f.i, k ? "" : "am")).join("")}</div><div class="p"><span></span>${est(f.i.e)}</div></article>`).join("")}</div>` : `<p class="vac">Tu lista está vacía. Buscá un producto y tocá «A mi lista». <button class="lnk" data-ir="buscar">Ir a buscar</button></p>` }; } },
+};
+$("nav").innerHTML = nav();
+arrancar(V, (v, entera) => { document.querySelector("[data-fecha]").textContent = `Precios del ${DIA(META.fecha_minorista)} ${fechaCorta(META.fecha_minorista)}`; if (entera) { $("vista").insertAdjacentHTML("beforeend", `<p class="cue pie">${LEGAL()}</p>`); const a = document.querySelector("nav [aria-current]"); $("nav").scrollLeft = a.offsetLeft - 60; } });
+}</script></body></html>
