@@ -16,6 +16,8 @@ import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
+import tipos
+
 RAIZ = Path(__file__).resolve().parent.parent
 SALIDA = RAIZ / "data"
 
@@ -505,6 +507,9 @@ def main(csv_min, csv_may, fechas_json=None):
         fila = {"e": ean, "n": nombre_lindo(info["desc"]), "m": info["marca"].title()}
         if info["cat"]:
             fila["c"] = info["cat"]
+        tipo = tipos.tipo_de(sin_acentos(fila["n"]).strip())
+        if tipo:
+            fila["g"] = tipo[1]  # familia y tipo: "leche-5"; los nombres van en catalogo.json → tipos
         for t in TIENDAS:
             if t in d:
                 lst = d[t]
@@ -570,8 +575,9 @@ def main(csv_min, csv_may, fechas_json=None):
                "n_promos": len(promos), "n_promos_productos": len(ofertas_cat)}
 
     SALIDA.mkdir(exist_ok=True)
+    (SALIDA / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), encoding="utf-8")
     (SALIDA / "canasta.json").write_text(json.dumps({"meta": meta, "categorias": canasta_out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (SALIDA / "catalogo.json").write_text(json.dumps({"meta": meta, "items": cat_items}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (SALIDA / "catalogo.json").write_text(json.dumps({"meta": meta, "tipos": tipos.tabla(), "items": cat_items}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (SALIDA / "ofertas.json").write_text(json.dumps({"meta": meta, "items": ofertas_cat}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (SALIDA / "resumen.json").write_text(json.dumps(resumen, ensure_ascii=False, indent=1), encoding="utf-8")
 

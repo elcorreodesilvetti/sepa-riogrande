@@ -11,6 +11,7 @@ controles = {
     "más de 10.000 productos": len(items) > 10000,
     "los cuatro comercios con precios": all(sum(t in i for i in items) > 500 for t in ("car", "ano", "dia", "max")),
     "más de 40 categorías con precio típico": sum(bool(c["resumen"]["mediana_pp"]) for c in can["categorias"]) > 40,
+    "más de la mitad de los productos con tipo": sum("g" in i for i in items) > len(items) / 2,
     "hay ranking de diferencias": len(dif["items"]) > 20,
     "ningún precio en cero": all(i[t][0] > 0 for i in items for t in ("car", "ano", "dia", "max") if t in i),
 }

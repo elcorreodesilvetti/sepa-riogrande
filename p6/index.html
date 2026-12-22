@@ -29,6 +29,9 @@
   button.b.s{background:var(--acc2);color:var(--acc)}
   button.b.x{background:none;color:var(--bad);padding:12px 8px}
   button.b:disabled{opacity:.45;cursor:default}
+  .desl{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:thin}.desl .chip{flex:none}
+  .chip small{opacity:.7;font-size:12px}.grupo{font-size:13px;font-weight:600;color:var(--ink2);margin:12px 0 5px}.rango{font-size:14px;margin-top:4px}
+  .seg{display:flex;margin:10px 0 0;border:1px solid #b9c0b8;border-radius:9px;overflow:hidden;background:#fff}.seg button{flex:1;font:inherit;font-size:14.5px;border:0;background:none;padding:10px 4px;color:var(--ink);cursor:pointer}.seg button+button{border-left:1px solid #b9c0b8}.seg button[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:600}
   .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
   .chip{font:inherit;font-size:14px;background:#fff;border:1px solid #b9c0b8;border-radius:999px;padding:8px 13px;cursor:pointer;color:var(--ink)}
   :focus-visible{outline:3px solid #5aa583;outline-offset:2px}
@@ -87,10 +90,10 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
-const LS = "p6_refs_v1", LS_SUP = "p6_solo_super";
+const LS = "p6_refs_v1", LS_SUP = "p6_solo_super", LS_QUIEN = "p6_quien";
 const leer = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
 let ITEMS = [], CATS = [], OFE = {}, META = null, PORE = {};
-let REFS = leer(LS, []), soloSuper = leer(LS_SUP, false);
+let REFS = leer(LS, []), quien = leer(LS_QUIEN, leer(LS_SUP, false) ? "minorista" : ""), TIPOS = {};
 const guardar = () => { try { localStorage.setItem(LS, JSON.stringify(REFS)); } catch (e) { alert("Este navegador no permite guardar. Usá «Copiar mis referencias» para no perderlas."); } };
 const fechaCorta = f => f ? f.split("-").reverse().slice(0, 2).join("/") : "";
 const HOY = (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
@@ -107,19 +110,25 @@ function raiz(w) {
 const VACIAS = new Set(["de", "del", "la", "el", "los", "las", "para", "con", "en", "y", "x", "por"]);
 const palabras = q => tokens(q).filter(w => !VACIAS.has(w)).map(raiz);
 function igual(w, t) { return t === w || raiz(t) === w || (w.length >= 5 && t.startsWith(w)) || (ABREV[w] || []).includes(t); }
-function buscar(q, amplio = false) {
+// Familia de un producto: la deducida del nombre ("leche") o, si no tiene, la primera palabra ("_libro").
+const famDe = i => i.g ? i.g.slice(0, i.g.lastIndexOf("-")) : "_" + (i.tk0[0] || i.tk[0] || "");
+const nomFam = f => TIPOS[f] ? TIPOS[f][0] : TIPOS[f.slice(1)] ? "Otros con " + f.slice(1) : f.slice(1).replace(/^./, c => c.toUpperCase());
+const cuenta = (its, f) => { const c = {}; its.forEach(i => { const k = f(i); if (k) c[k] = (c[k] || 0) + 1; }); return Object.entries(c).sort((a, b) => b[1] - a[1]); };
+function buscar(q) {
   const ws = palabras(q);
-  if (!ws.length) return { r: [], otros: 0 };
+  if (!ws.length) return { r: [], todos: [] };
   let todos = ITEMS.filter(i => i.e === q.trim() || ws.every(w => i.tk.some(t => igual(w, t))));
   if (!todos.length) todos = ITEMS.filter(i => ws.every(w => i.tk.some(t => t.startsWith(w)))); // palabra a medio escribir
   // "aceite" = productos que SON aceite, no los que lo mencionan ("atún en aceite")
   const son = todos.filter(i => i.tk0.some(t => ws.some(w => igual(w, t) || t.startsWith(w))));
-  if (amplio || !son.length) return { r: todos, otros: 0 };
-  return { r: son, otros: todos.length - son.length };
+  if (!son.length) return { r: todos, todos };
+  // si casi todo es de una familia, los que no tienen ninguna son otra cosa (leche micelar no es leche)
+  const con = son.filter(i => i.g), top = cuenta(con, famDe)[0];
+  return { r: top && top[1] >= son.length * .6 ? con : son, todos };
 }
 
 // ---------- precios de un producto ----------
-const tiendasDe = i => ORDEN_T.filter(t => i[t] && !(soloSuper && TIENDAS[t].tipo === "mayorista"));
+const tiendasDe = i => ORDEN_T.filter(t => i[t] && (!quien || TIENDAS[t].tipo === quien));
 function precios(i) {
   return tiendasDe(i).map(t => ({ t, p: i[t][0], pp: i.q ? i[t][0] / i.q : null, bulto: TIENDAS[t].tipo === "mayorista" ? i[t][2] || 1 : 0 })).sort((a, b) => a.p - b.p);
 }
@@ -144,8 +153,8 @@ const difTxt = d => Math.abs(d) < 0.5 ? "igual que" : `${Math.abs(d).toFixed(0)}
 function refsDe(i) { return REFS.filter(r => r.base === i.b && i.q && (r.items.some(x => x.e === i.e) || (r.busq && r.set && r.set.has(i.e)))); }
 // Parecidos = lo que encuentra la búsqueda; si todo lo elegido es del mismo tipo (p. ej. aceite de girasol), sólo ese tipo.
 function parecidos(r) {
-  const el = r.items.map(x => PORE[x.e]).filter(Boolean), c = el.length && el.every(i => i.c && i.c === el[0].c) ? el[0].c : null;
-  return (r.busq ? buscar(r.busq).r : []).filter(i => !c || i.c === c);
+  const el = r.items.map(x => PORE[x.e]).filter(Boolean), k = ["c", "g"].find(k => el.length && el.every(i => i[k] && i[k] === el[0][k]));
+  return (r.busq ? buscar(r.busq).r : []).filter(i => !k || i[k] === el[0][k]);
 }
 function prepararRefs() { REFS.forEach(r => Object.defineProperty(r, "set", { value: new Set(parecidos(r).map(i => i.e)), configurable: true, enumerable: false })); }
 const tagRef = (i, pp) => refsDe(i).map(r => { const d = (pp / valorRef(r) - 1) * 100, v = veredicto(d); return `<span class="tag ${v.c}">${v.i} ${difTxt(d)} tu referencia ${esc(r.nombre)}</span>`; }).join("");
@@ -202,9 +211,9 @@ function resultadoEs() {
 }
 
 // ---------- 2. Buscar ----------
-let bu = { q: "", orden: "dif", amplio: false, cat: "", n: 30 };
+let bu = { q: "", orden: "dif", fam: "", tipo: "", n: 30 };
 const nomCat = id => (CATS.find(c => c.id === id) || {}).nombre;
-const chkSuper = () => `<label class="chk"><input type="checkbox" data-super ${soloSuper ? "checked" : ""}>Sólo supermercados (sin mayoristas)</label>`;
+const chkSuper = () => `<div class="seg" role="group" aria-label="Qué comercios mirar">${[["", "Todos"], ["minorista", "Minoristas"], ["mayorista", "Mayoristas"]].map(([k, n]) => `<button data-quien="${k}" aria-pressed="${quien === k}">${n}</button>`).join("")}</div>`;
 function vistaBuscar() {
   $("v-buscar").innerHTML = `<p class="sub">Escribí un producto y te muestro dónde está más barato.</p>
     <input type="search" id="bq" placeholder="vinos, aceite girasol, yerba…" aria-label="Buscar producto" value="${esc(bu.q)}" autocomplete="off">
@@ -216,34 +225,43 @@ function vistaBuscar() {
 function listaBuscar() {
   const el = $("bres");
   if (palabras(bu.q).join("").length < 2) { el.innerHTML = `<div class="fila" style="margin-top:8px">${["Vinos", "Aceite girasol", "Yerba", "Fideos", "Café", "Detergente"].map(s => `<button class="chip" data-suge="${s}">${s}</button>`).join("")}</div>`; return; }
-  let { r, otros } = buscar(bu.q, bu.amplio);
-  // tipos dentro de lo buscado: aceite → girasol, oliva, mezcla…
-  const cc = {}; r.forEach(i => { if (i.c && nomCat(i.c)) cc[i.c] = (cc[i.c] || 0) + 1; });
-  const tipos = Object.keys(cc).filter(c => cc[c] > 2 || c === bu.cat).sort((a, b) => cc[b] - cc[a]);
-  const mezcla = tipos.length > 1 && !bu.cat;
-  if (bu.cat) { r = r.filter(i => i.c === bu.cat); otros = 0; }
-  const base = baseComun(r), tema = bu.cat ? nomCat(bu.cat) : bu.q;
+  const res = buscar(bu.q);
+  let r = bu.fam === "*" ? res.todos : bu.fam ? res.todos.filter(i => famDe(i) === bu.fam) : res.r;
+  const fams = cuenta(res.todos, famDe), propias = cuenta(res.r, famDe), una = propias.length && propias[0][1] >= res.r.length * .8 ? propias[0][0] : "";
+  const actual = bu.fam || una; // familia que se está viendo
+  const chip = (a, k, n, on) => `<button class="chip" data-${a}="${esc(k)}" aria-pressed="${on}">${n}</button>`;
+  const cant = n => ` <small>${n}</small>`;
+  // 1) qué es: leche, dulce de leche, chocolate…
+  const visibles = fams.filter(([f, n]) => f === actual || n > (f[0] === "_" ? 4 : 1)).sort((a, b) => (b[0] === una) - (a[0] === una)).slice(0, 12);
+  const hFam = visibles.length > 1 ? `<div class="grupo">Qué es</div><div class="desl" role="group" aria-label="Qué es">${una ? "" : chip("fam", "", "Todo", !bu.fam)}${visibles.map(([f, n]) => chip("fam", f === una ? "" : f, esc(nomFam(f)) + cant(n), actual === f)).join("")}${res.todos.length > res.r.length ? chip("fam", "*", "Todo lo que lo nombra" + cant(res.todos.length), bu.fam === "*") : ""}</div>` : "";
+  // 2) de qué tipo: en polvo, chocolatada…
+  const tipos = TIPOS[actual] && bu.fam !== "*" ? cuenta(r.filter(i => famDe(i) === actual), i => i.g) : [];
+  const orden = TIPOS[actual] ? Object.keys(TIPOS[actual][2]) : [];
+  const hTipo = tipos.length > 1 ? `<div class="grupo">Tipo de ${esc(nomFam(actual).toLowerCase())}</div><div class="desl" role="group" aria-label="Tipo">${chip("tipo", "", "Todos", !bu.tipo)}${tipos.sort((a, b) => b[1] - a[1] || orden.indexOf(a[0]) - orden.indexOf(b[0])).map(([t, n]) => chip("tipo", t, esc(TIPOS[actual][2][t]) + cant(n), bu.tipo === t)).join("")}</div>` : "";
+  if (bu.tipo) r = r.filter(i => i.g === bu.tipo);
+  const mezcla = (tipos.length > 1 && !bu.tipo) || !actual || bu.fam === "*";
+  const base = baseComun(r), tema = bu.tipo ? `${nomFam(actual)}: ${TIPOS[actual][2][bu.tipo].toLowerCase()}` : bu.q;
   let fs = r.map(i => {
     const ps = precios(i); if (!ps.length) return null;
     const of = ofertasDe(i).filter(o => !o.vencida).sort((a, b) => b.desc - a.desc);
     const lo = ps[0], hi = ps[ps.length - 1];
-    return { i, ps, of, lo, hi, dif: ps.length > 1 ? (1 - lo.p / hi.p) * 100 : -1, pp: i.b === base && lo.pp ? lo.pp : Infinity, d: of.length ? of[0].desc : -1 };
+    return { i, ps, of, lo, hi, dif: ps.length > 1 ? (hi.p / lo.p - 1) * 100 : -1, pp: i.b === base && lo.pp ? lo.pp : Infinity, d: of.length ? of[0].desc : -1 };
   }).filter(Boolean);
   const med = mezcla ? null : mediana(fs.filter(f => f.pp < Infinity && !f.i.x).map(f => f.pp));
   if (bu.orden === "of") fs = fs.filter(f => f.d > 0);
   const ord = { dif: (a, b) => b.dif - a.dif, pp: (a, b) => a.pp - b.pp, of: (a, b) => b.d - a.d }[bu.orden];
   fs.sort((a, b) => (a.i.x || 0) - (b.i.x || 0) || ord(a, b));
-  el.innerHTML = (tipos.length && (tipos.length > 1 || bu.cat || cc[tipos[0]] < r.length) ? `<div class="fila" style="margin-top:8px" role="group" aria-label="Tipo">${["", ...tipos].map(c => `<button class="chip" data-cat="${c}" aria-pressed="${bu.cat === c}">${c ? esc(nomCat(c)) : "Todo"}</button>`).join("")}</div>` : "") + `<div class="card"><b>${fs.length.toLocaleString("es-AR")} ${bu.orden === "of" ? "en oferta" : "productos"}</b>${med ? ` · precio típico ${porU(med, base)}` : ""}
-      ${bu.orden === "dif" ? `<p class="d" style="margin:4px 0 0">El % es cuánto ahorrás comprando en el más barato en vez del más caro, para el mismo producto exacto.</p>` : ""}
-      ${otros ? `<label class="chk"><input type="checkbox" id="bamp">Incluir otros ${otros} que sólo lo mencionan</label>` : bu.amplio ? `<label class="chk"><input type="checkbox" id="bamp" checked>Incluir los que sólo lo mencionan</label>` : ""}
-      ${r.length ? `<div style="margin-top:8px"><button class="b s" data-nueva="${esc(tema)}">Crear mi referencia de «${esc(tema)}»</button></div>` : ""}</div>` +
+  el.innerHTML = hFam + hTipo + `<div class="card"><b>${fs.length.toLocaleString("es-AR")} ${bu.orden === "of" ? "en oferta" : "productos"}</b>${med ? ` · precio típico ${porU(med, base)}` : ""}
+      ${bu.orden === "dif" ? `<p class="d" style="margin:4px 0 0">El % es cuánto más sale el mismo producto exacto en el comercio más caro que en el más barato.</p>` : ""}
+      ${r.length ? `<div style="margin-top:8px"><button class="b s" data-nueva="${esc(tema)}" ${bu.tipo ? `data-tipo0="${bu.tipo}"` : ""}>Crear mi referencia de «${esc(tema)}»</button></div>` : ""}</div>` +
     (fs.length ? fs.slice(0, bu.n).map(f => tarjeta(f, med, base)).join("") : `<div class="card">${r.length ? "Ninguno de estos productos tiene oferta vigente. Cambiá el orden para ver sus precios." : "No encontré nada. Probá con una palabra más corta o sin la marca."}</div>`) +
     (fs.length > bu.n ? `<button class="b s" data-acc="mas" style="width:100%">Ver más</button>` : "");
 }
 function tarjeta(f, med, base) {
-  const { i, ps, of, lo } = f;
-  const der = bu.orden === "of" ? `−${f.d.toFixed(0)}%<small>de descuento</small>` : bu.orden === "pp" ? (f.pp < Infinity ? `${porU(f.pp, base)}<small>${med ? difTxt((f.pp / med - 1) * 100).replace(/ que$/, "") + (Math.abs(f.pp / med - 1) < .005 ? " que" : " que") + " lo típico" : ""}</small>` : "—<small>sin contenido</small>") : f.dif < 0 ? `—<small>un solo comercio</small>` : `−${f.dif.toFixed(0)}%<small>en ${TIENDAS[lo.t].n}</small>`;
-  return `<article class="card"><div class="cab"><div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}${i.q ? " · " + cantTxt(i.q, i.b) : ""}</div></div><div class="gr">${der}</div></div>
+  const { i, ps, of, lo, hi } = f;
+  const der = bu.orden === "of" ? `−${f.d.toFixed(0)}%<small>de descuento</small>` : bu.orden === "pp" ? (f.pp < Infinity ? `${porU(f.pp, base)}<small>${med ? difTxt((f.pp / med - 1) * 100).replace(/ que$/, "") + (Math.abs(f.pp / med - 1) < .005 ? " que" : " que") + " lo típico" : ""}</small>` : "—<small>sin contenido</small>") : f.dif < 0 ? `—<small>un solo comercio</small>` : `${f.dif.toFixed(0)}%<small>de diferencia</small>`;
+  const rango = ps.length > 1 ? `<div class="rango">${pesos(lo.p)} a ${pesos(hi.p)} · diferencia <b>${pesos(hi.p - lo.p)} (${f.dif < 1 && f.dif > 0 ? "menos de 1" : f.dif.toFixed(0)}%)</b></div>` : "";
+  return `<article class="card"><div class="cab"><div><h3>${esc(i.n)}</h3><div class="m">${esc(i.m)}${i.q ? " · " + cantTxt(i.q, i.b) : ""}</div>${rango}</div><div class="gr">${der}</div></div>
     <table>${ps.map((o, k) => `<tr><td><span class="dot" style="background:${TIENDAS[o.t].c}"></span>${TIENDAS[o.t].n}${k === 0 && ps.length > 1 && !i.x ? " <b>· más barato</b>" : ""}${o.bulto > 1 ? `<br><span class="m">sólo por bulto de ${o.bulto}: ${pesos(o.p * o.bulto)}</span>` : ""}${o.t === "dia" ? `<br><span class="m">IVA a confirmar</span>` : ""}</td><td class="n"><b>${pesos(o.p)}</b></td><td class="n m">${o.pp ? porU(o.pp, i.b) : ""}</td></tr>`).join("")}
     ${of.map(o => `<tr><td>Oferta en ${TIENDAS[o.t].n} <b>−${o.desc.toFixed(0)}%</b><br><span class="m">${condTxt(o)} · hasta ${fechaCorta(o.hasta)}</span></td><td class="n"><b>${pesos(o.p)}</b></td><td class="n m">${o.pp ? porU(o.pp, i.b) : ""}</td></tr>`).join("")}</table>
     ${i.x ? `<span class="tag bad">Dato dudoso: puede ser un pack contra una unidad</span>` : lo.pp ? tagRef(i, lo.pp) : ""}</article>`;
@@ -301,15 +319,15 @@ function vistaRefs() {
     return `<article class="card"><div class="cab"><h2>${esc(r.nombre)}</h2><div class="gr">${porU(v, r.base)}<small>${r.items.length > 1 ? `promedio de ${r.items.length} precios` : "1 precio"}</small></div></div>
       ${ts.length ? `<table><tr><th>Tamaño</th><th class="n">Hasta cuánto pagar</th></tr>${ts.map(q => `<tr><td>${cantTxt(q, r.base)}</td><td class="n"><b>${pesos(v * q)}</b></td></tr>`).join("")}</table>` : ""}
       <details><summary>Precios que promedié (${r.items.length})</summary><table>${r.items.map(x => { const h = hoyDe(x); return `<tr><td>${esc(x.n)}<br><span class="m">${x.t ? TIENDAS[x.t].n : "Visto por mí"} · ${fechaCorta(x.f)}${h && Math.abs(h - x.p) > .5 ? ` · hoy ${pesos(h)}` : ""}</span></td><td class="n">${pesos(x.p)}<br><span class="m">${porU(x.p / x.q, r.base)}</span></td></tr>`; }).join("")}</table>${camb ? `<button class="b s" data-acc="actualizar" data-id="${r.id}">Actualizar a los precios de hoy</button>` : ""}</details>
-      <details ${ops.length ? "open" : ""}><summary>Hoy por debajo de tu referencia (${ops.length})</summary>${ops.length ? `<p class="d">Primero tus marcas, después el resto.</p><table>${[...ops.filter(o => o.mia).slice(0, 4), ...ops.filter(o => !o.mia).slice(0, 3)].map(o => `<tr><td>${esc(o.i.n)}${o.mia ? ` <span class="tag good" style="margin:0">Tu marca</span>` : ""}<br><span class="m"><span class="dot" style="background:${TIENDAS[o.t].c}"></span>${TIENDAS[o.t].n} · ${pesos(o.p)} c/u${o.bulto > 1 ? ` · sólo por bulto de ${o.bulto}` : ""}${o.oferta ? ` · oferta: ${condTxt(o.oferta).toLowerCase()}` : ""}</span></td><td class="n"><b>−${((1 - o.pp / v) * 100).toFixed(0)}%</b><br><span class="m">${porU(o.pp, r.base)}</span></td></tr>`).join("")}</table>` : `<p class="d">Nada más barato que tu referencia${soloSuper ? " en los supermercados" : ""}.</p>`}</details>
+      <details ${ops.length ? "open" : ""}><summary>Hoy por debajo de tu referencia (${ops.length})</summary>${ops.length ? `<p class="d">Primero tus marcas, después el resto.</p><table>${[...ops.filter(o => o.mia).slice(0, 4), ...ops.filter(o => !o.mia).slice(0, 3)].map(o => `<tr><td>${esc(o.i.n)}${o.mia ? ` <span class="tag good" style="margin:0">Tu marca</span>` : ""}<br><span class="m"><span class="dot" style="background:${TIENDAS[o.t].c}"></span>${TIENDAS[o.t].n} · ${pesos(o.p)} c/u${o.bulto > 1 ? ` · sólo por bulto de ${o.bulto}` : ""}${o.oferta ? ` · oferta: ${condTxt(o.oferta).toLowerCase()}` : ""}</span></td><td class="n"><b>−${((1 - o.pp / v) * 100).toFixed(0)}%</b><br><span class="m">${porU(o.pp, r.base)}</span></td></tr>`).join("")}</table>` : `<p class="d">Nada más barato que tu referencia${quien ? ` en los ${quien}s` : ""}.</p>`}</details>
       <div class="fila"><button class="b s" data-acc="usar" data-id="${r.id}">Comparar un precio</button><button class="b s" data-acc="editar" data-id="${r.id}">Editar</button><button class="b x" data-acc="borrar" data-id="${r.id}">Borrar</button></div></article>`;
   }).join("") + chkSuper() + pasar;
 }
 
 // ---------- editor de referencia ----------
 let E = null;
-function abrirEditor(r, q = "") {
-  E = r ? { id: r.id, nombre: r.nombre, busq: r.busq || r.nombre, base: r.base, items: r.items.map(x => ({ ...x })), n: 25 } : { id: null, nombre: q, busq: q, base: null, items: [], n: 25 };
+function abrirEditor(r, q = "", tipo = "") {
+  E = r ? { id: r.id, nombre: r.nombre, busq: r.busq || r.nombre, base: r.base, items: r.items.map(x => ({ ...x })), n: 25 } : { id: null, nombre: q, busq: tipo ? bu.q : q, tipo, base: null, items: [], n: 25 };
   $("ed").innerHTML = `<div class="ed"><div class="cuerpo"><div class="cab"><h2>${r ? "Editar referencia" : "Nueva referencia"}</h2><button class="b s" data-acc="cerrar">Cerrar</button></div>
     <label class="c" for="enom">Nombre</label><input type="text" id="enom" value="${esc(E.nombre)}" placeholder="Aceite de girasol" autocomplete="off">
     <label class="c" for="ebus">Buscar productos</label><input type="search" id="ebus" value="${esc(E.busq)}" placeholder="aceite girasol" autocomplete="off">
@@ -320,7 +338,7 @@ function abrirEditor(r, q = "") {
 }
 const enE = (e, t) => E.items.findIndex(x => x.e === e && x.t === t);
 function listaEditor() {
-  const r = buscar(E.busq).r.filter(i => i.q && !i.x && tiendasDe(i).length), base = E.base || baseComun(r);
+  const r = buscar(E.busq)[E.tipo ? "todos" : "r"].filter(i => (!E.tipo || i.g === E.tipo) && i.q && !i.x && tiendasDe(i).length), base = E.base || baseComun(r);
   r.sort((a, b) => (b.b === base) - (a.b === base) || precios(a)[0].pp - precios(b)[0].pp);
   const man = E.items.map((x, k) => ({ x, k }));
   $("eelg").innerHTML = man.length ? `<div class="card"><b>Elegidos</b><table>${man.map(({ x, k }) => `<tr><td>${esc(x.n)}<br><span class="m">${x.t ? TIENDAS[x.t].n : "Visto por mí"} · ${pesos(x.p)}</span></td><td class="n">${porU(x.p / x.q, E.base)}<br><button class="b x" style="padding:6px 0;font-size:13.5px" data-quitar="${k}">Quitar</button></td></tr>`).join("")}</table></div>` : "";
@@ -374,10 +392,16 @@ const ACC = {
 document.addEventListener("click", ev => {
   const b = ev.target.closest("button"); if (!b) return; const d = b.dataset;
   if (d.v) ver(d.v);
+  else if (d.quien !== undefined) {
+    quien = d.quien; try { localStorage.setItem(LS_QUIEN, JSON.stringify(quien)); } catch (e) {}
+    b.parentElement.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    if ($("ed").open) listaEditor(); else if (vista === "buscar") listaBuscar(); else ver(vista, false);
+  }
+  else if (d.fam !== undefined) { bu.fam = d.fam; bu.tipo = ""; bu.n = 30; listaBuscar(); }
+  else if (d.tipo !== undefined) { bu.tipo = d.tipo; bu.n = 30; listaBuscar(); }
   else if (d.acc) ACC[d.acc](b);
-  else if (d.nueva !== undefined) abrirEditor(null, d.nueva);
-  else if (d.suge) { bu.q = d.suge; bu.cat = ""; bu.n = 30; vistaBuscar(); }
-  else if (d.cat !== undefined) { bu.cat = d.cat; bu.n = 30; listaBuscar(); }
+  else if (d.nueva !== undefined) abrirEditor(null, d.nueva, d.tipo0);
+  else if (d.suge) { bu.q = d.suge; bu.fam = bu.tipo = ""; bu.n = 30; vistaBuscar(); }
   else if (d.tam) { const q = +d.tam, b0 = elegido().base; es.uni = UNIDADES[b0].length > 1 && q >= 1 ? 1 : 0; es.cont = String(+(q / UNIDADES[b0][es.uni][1]).toFixed(3)).replace(".", ","); $("econ").value = es.cont; $("euni").value = es.uni; resultadoEs(); if (!es.precio) $("epre").focus(); }
   else if (d.quitar) { E.items.splice(+d.quitar, 1); if (!E.items.length) E.base = null; listaEditor(); pieEditor(); }
   else if (d.e) {
@@ -391,18 +415,17 @@ let demora;
 const luego = f => { clearTimeout(demora); demora = setTimeout(f, 180); };
 document.addEventListener("input", ev => {
   const t = ev.target;
-  if (t.matches("[data-super]")) { soloSuper = t.checked; try { localStorage.setItem(LS_SUP, soloSuper); } catch (e) {} if ($("ed").open) listaEditor(); else ver(vista, false); return; }
   ({ epre() { es.precio = t.value; resultadoEs(); }, econ() { es.cont = t.value; resultadoEs(); }, euni() { es.uni = +t.value; resultadoEs(); },
     esel() { es.sel = t.value; es.cont = ""; es.uni = 0; vistaEs(); },
-    bq() { bu.q = t.value; bu.n = 30; bu.amplio = false; bu.cat = ""; luego(listaBuscar); }, bord() { bu.orden = t.value; listaBuscar(); }, bamp() { bu.amplio = t.checked; listaBuscar(); },
+    bq() { bu.q = t.value; bu.n = 30; bu.fam = bu.tipo = ""; luego(listaBuscar); }, bord() { bu.orden = t.value; listaBuscar(); },
     oq() { ofe.q = t.value; ofe.n = 30; luego(listaOfertas); }, ot() { ofe.t = t.value; listaOfertas(); }, oord() { ofe.orden = t.value; listaOfertas(); }, ouna() { ofe.una = t.checked; listaOfertas(); }, oref() { ofe.ref = t.checked; listaOfertas(); },
-    ebus() { E.busq = t.value; E.n = 25; luego(listaEditor); } }[t.id] || (() => {}))();
+    ebus() { E.busq = t.value; E.tipo = ""; E.n = 25; luego(listaEditor); } }[t.id] || (() => {}))();
 });
 $("ed").addEventListener("close", () => { if (vista === "refs") vistaRefs(); });
 
 $("v-es").innerHTML = `<p class="sub">Cargando 19 mil productos…</p>`;
 Promise.all([cargar("catalogo"), cargar("canasta"), cargar("ofertas")]).then(([cat, can, of]) => {
-  META = cat.meta; OFE = of.items; CATS = can.categorias.filter(c => c.resumen.mediana_pp);
+  META = cat.meta; TIPOS = cat.tipos || {}; OFE = of.items; CATS = can.categorias.filter(c => c.resumen.mediana_pp);
   const enCan = {}; can.categorias.forEach(c => c.productos.forEach(p => enCan[p.ean] = { p, c }));
   cat.items.forEach(i => {
     const k = enCan[i.e];
@@ -416,7 +439,8 @@ Promise.all([cargar("catalogo"), cargar("canasta"), cargar("ofertas")]).then(([c
     } else i.q = null;
     if (k && Object.values(k.p.o).some(o => o.err)) i.x = 1;
     i.tk = tokens(i.n + " " + i.m + " " + (k ? k.c.nombre : ""));
-    i.tk0 = /\b\d{1,2}w\b|hornillo|\bmotor/i.test(i.n) ? [] : [tokens(i.n)[0] || ""]; // aceite de motor no es "aceite" if (k) i.tk0.push(tokens(k.c.nombre)[0]);
+    i.tk0 = /\b\d{1,2}w\b|hornillo|\bmotor/i.test(i.n) ? [] : [tokens(i.n)[0] || ""]; // aceite de motor no es "aceite" 
+    if (k) i.tk0.push(tokens(k.c.nombre)[0]);
     PORE[i.e] = i;
   });
   ITEMS = cat.items; prepararRefs();

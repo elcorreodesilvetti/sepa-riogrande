@@ -38,8 +38,8 @@ async function cargar(nombre, prefijo = "../data/") {
 
 // Aviso obligatorio en todas las páginas.
 function bannerVerificacion(meta) {
-  const fmin = meta ? meta.fecha_minorista.split("-").reverse().join("/") : "20/12/2026";
-  const fmay = meta ? meta.fecha_mayorista.split("-").reverse().join("/") : "18/12/2026";
+  const fmin = meta ? meta.fecha_minorista.split("-").reverse().join("/") : "…";
+  const fmay = meta ? meta.fecha_mayorista.split("-").reverse().join("/") : "…";
   return `<div class="aviso-verif" role="note">
     <strong>⚠ Datos en verificación.</strong> Precios oficiales informados al SEPA (no inventados), todavía sin contrastar en góndola.
     Minoristas: ${fmin} · Mayoristas: ${fmay} · Río Grande, TDF.

@@ -46,7 +46,7 @@
   <div class="volanta">Precios en Río Grande · Análisis</div>
   <h1>¿Conviene ir al mayorista?</h1>
   <p class="bajada">Comparamos el mismo producto —mismo código de barras— en los supermercados y en los mayoristas de la ciudad. El ahorro existe y es grande, pero tiene condiciones: hay que comprar el bulto entero.</p>
-  <div class="firma">Datos: SEPA – Precios Claros (Secretaría de Comercio), CC‑BY 4.0 · Minoristas al 20/12/2026, mayoristas al 18/12/2026 · Prototipo 4</div>
+  <div class="firma">Datos: SEPA – Precios Claros (Secretaría de Comercio), CC‑BY 4.0 · Minoristas al <span data-f="fecha_minorista">…</span>, mayoristas al <span data-f="fecha_mayorista">…</span> · Prototipo 4</div>
   <div id="aviso"></div>
 
   <div class="cifras" id="cifras"></div>
@@ -78,7 +78,7 @@
 <div class="col">
   <h2>Cuándo no conviene</h2>
   <p id="noConv"></p>
-  <div class="nota"><b>Antes de salir a comprar.</b> (1) Diarco informa sus precios <b>con IVA 21%</b> aunque Tierra del Fuego tiene un régimen especial; Maxiconsumo los informa sin IVA. Acá usamos el precio de Diarco tal como lo informa: <b>cuál cobra en caja está a confirmar</b>. (2) Los precios mayoristas son del 18/12 y los minoristas del 20/12. (3) Falta verificar en góndola si los mayoristas venden también por unidad a ese precio. (4) Para perecederos (lácteos, quesos) el bulto puede vencer antes de consumirse.</div>
+  <div class="nota"><b>Antes de salir a comprar.</b> (1) Diarco informa sus precios <b>con IVA 21%</b> aunque Tierra del Fuego tiene un régimen especial; Maxiconsumo los informa sin IVA. Acá usamos el precio de Diarco tal como lo informa: <b>cuál cobra en caja está a confirmar</b>. (2) Los precios mayoristas son del <span data-f="fecha_mayorista">…</span> y los minoristas del <span data-f="fecha_minorista">…</span>. (3) Falta verificar en góndola si los mayoristas venden también por unidad a ese precio. (4) Para perecederos (lácteos, quesos) el bulto puede vencer antes de consumirse.</div>
   <h2>Método</h2>
   <p class="sans" style="font-size:15px">Se comparan sólo productos con el <b>mismo código de barras</b> en al menos un minorista (Carrefour, La Anónima) y un mayorista (Diarco, Maxiconsumo). Precio minorista: el más bajo de ambas cadenas, sin promociones. Precio mayorista: precio por unidad comprando el bulto cerrado. Se excluyen los casos marcados como posible error de carga (pack informado con el código de la unidad, contenido inconsistente, precio por kilo fuera de escala). Las cifras de arriba usan todos los productos en común; el gráfico y la tabla, sólo la canasta familiar.</p>
   <div class="pie" id="pie"></div>
@@ -176,6 +176,7 @@ function tabla() {
 
 Promise.all([cargar("canasta"), cargar("resumen")]).then(([can, res]) => {
   document.getElementById("aviso").innerHTML = bannerVerificacion(can.meta);
+  document.querySelectorAll("[data-f]").forEach(e => e.textContent = can.meta[e.dataset.f].split("-").reverse().join("/"));
   document.getElementById("pie").innerHTML = pie();
   FILAS = armarFilas(can);
   cifras(res); grafico(); tabla();

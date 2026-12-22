@@ -53,10 +53,14 @@
       <ul><li>Mapa de calor categoría × comercio</li><li>Top 20 de mayores diferencias por el mismo código, con foto</li><li>Ofertas vigentes con alerta de "lista sospechosa"</li><li>Errores de carga detectados, a la vista</li></ul>
       <div class="muestra" style="background:#0f1b2d"></div></a>
   </div>
-  <div class="datos"><b>Sobre los datos.</b> Precios oficiales informados por los comercios al SEPA (Precios Claros, Secretaría de Comercio), datos abiertos CC‑BY 4.0. Minoristas del 20/12/2026 (Carrefour: 2 sucursales; La Anónima: 5) y mayoristas del 18/12/2026 (Diarco y Maxiconsumo). Nada inventado; todo <b>en verificación</b> hasta contrastarlo en góndola. Comparaciones por kilo, litro, unidad o metro, con filtro de errores de carga. Todavía no hay historia de precios: es una foto de un día.</div>
+  <div class="datos"><b>Sobre los datos.</b> Precios oficiales informados por los comercios al SEPA (Precios Claros, Secretaría de Comercio), datos abiertos CC‑BY 4.0. Se actualizan solos todos los días: minoristas del <span data-f="fecha_minorista">…</span> (Carrefour: 2 sucursales; La Anónima: 5) y mayoristas del <span data-f="fecha_mayorista">…</span> (Diarco y Maxiconsumo). Nada inventado; todo <b>en verificación</b> hasta contrastarlo en góndola. Comparaciones por kilo, litro, unidad o metro, con filtro de errores de carga. Todavía no hay historia de precios: es una foto de un día.</div>
   <p class="pie">Prototipos sin relación con los comercios mencionados. Código y datos procesados en este repositorio.</p>
 </div>
 <script src="comun.js"></script>
-<script>document.getElementById("aviso").innerHTML = bannerVerificacion(null);</script>
+<script>document.getElementById("aviso").innerHTML = bannerVerificacion(null);
+cargar("meta", "data/").then(m => {
+  document.getElementById("aviso").innerHTML = bannerVerificacion(m);
+  document.querySelectorAll("[data-f]").forEach(e => e.textContent = m[e.dataset.f].split("-").reverse().join("/"));
+});</script>
 </body>
 </html>
