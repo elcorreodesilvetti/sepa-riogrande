@@ -9,6 +9,7 @@ La historia (carpeta HIST, rama `historia` del repositorio) tiene:
 Uso:
   python scripts/sepa.py bajar HIST [--zip min|may ARCHIVO]   baja los días que falten (o lee un ZIP local)
   python scripts/sepa.py armar HIST DESTINO                   arma los CSV para procesar.py con el último día bueno
+  python scripts/sepa.py serie HIST ARCHIVO.json              evolución de los últimos 30 días (sólo lo que cambió)
 """
 import csv
 import datetime as dt
@@ -294,6 +295,34 @@ def armar(hist, destino):
     return avisos
 
 
+def serie(hist, archivo, dias=30):
+    """Precio más bajo de cada comercio por día, sólo de los productos que cambiaron. null = ese día no informó."""
+    ind = leer_indice(hist)
+    fechas = sorted(set(ind["min"]) | set(ind["may"]))[-dias:]
+    d = {}
+    for k, f in enumerate(fechas):
+        for tipo in ("min", "may"):
+            if f not in ind[tipo]:
+                continue
+            for r in leer_gz(hist / f[:4] / f"{f}_{tipo}.csv.gz"):
+                t = COMERCIOS[tipo].get(r["id_comercio"])
+                try:
+                    p = float(r[PRECIO[tipo]].replace(",", "."))
+                except ValueError:
+                    continue
+                if t and p > 0:
+                    v = d.setdefault(r["id_producto"], {}).setdefault(t, [None] * len(fechas))
+                    v[k] = round(p, 2) if v[k] is None else min(v[k], round(p, 2))
+    out = {}
+    for ean, ts in d.items():
+        cambio = {t: v for t, v in ts.items() if len({x for x in v if x is not None}) > 1}
+        if cambio:
+            out[ean] = cambio
+    archivo.write_text(json.dumps({"dias": fechas, "p": out}, separators=(",", ":")), encoding="utf-8")
+    print(f"serie: {len(fechas)} días, {len(out)} productos con cambios")
+    return []
+
+
 def main():
     orden, hist = sys.argv[1], Path(sys.argv[2])
     hist.mkdir(parents=True, exist_ok=True)
@@ -306,6 +335,8 @@ def main():
         problemas = bajar(hist)
     elif orden == "armar":
         problemas = armar(hist, Path(sys.argv[3]))
+    elif orden == "serie":
+        problemas = serie(hist, Path(sys.argv[3]))
     else:
         raise SystemExit(__doc__)
     for p in problemas:
