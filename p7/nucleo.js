@@ -27,6 +27,7 @@ const seg = (k, pares, cls = "seg") => `<div class="${cls}" role="group">${pares
 const sel = (k, pares, rot) => `<select data-val="${k}" id="s-${k}" aria-label="${rot}">${pares.map(([v, n]) => `<option value="${v}">${n}</option>`).join("")}</select>`;
 const campo = (k, ph, rot, tipo = "text") => `<input data-val="${k}" id="i-${k}" type="${tipo}" ${tipo === "search" ? "" : 'inputmode="decimal"'} placeholder="${ph}" aria-label="${rot}" autocomplete="off" value="${esc(S[k])}">`;
 const chips = (k, fs) => fs.map(f => `<button data-set="${k}=${esc(f.k)}">${esc(f.n)} <small>${f.c}</small></button>`).join("");
+const RUB_INI = `<button data-set="of_fam=">Lo del súper</button><button data-set="of_fam=*">Todo</button>`;
 const QUIEN = [["", "Todos"], ["minorista", "Súper"], ["mayorista", "Mayoristas"]];
 const MESES = [[1, "1 mes"], [3, "3 meses"], [6, "6 meses"], [12, "1 año"], [999, "Sin límite"]];
 const NAV = { es: "¿Es precio?", buscar: "Buscar", ofertas: "Ofertas", refs: "Referencias", semaforo: "Semáforo", canasta: "Canasta", mayorista: "Mayorista", tablero: "Tablero", lista: "Mi lista" };
@@ -166,7 +167,8 @@ function mOfertas() {
   const its = palabras(S.of_q).length ? buscar(S.of_q).r : ITEMS.filter(i => OFE[i.e]);
   let fs = its.flatMap(i => ofertasDe(i).filter(o => !((S.of_t && o.t !== S.of_t) || (S.of_una && o.cond === "2u") || (S.of_ref && !refsDe(i).length))).map(o => ({ i, o })));
   const rubros = contar(fs, f => rubroDe(f.i)).map(([k, c]) => ({ k, n: k, c, on: S.of_fam === k }));
-  if (S.of_fam) fs = fs.filter(f => rubroDe(f.i) === S.of_fam);
+  // de entrada, lo del súper; bazar, ropa y electro quedan en "Todo" o al buscarlos
+  if (S.of_fam !== "*" && (S.of_fam || !palabras(S.of_q).length)) fs = fs.filter(f => S.of_fam ? rubroDe(f.i) === S.of_fam : rubroDe(f.i) !== "Hogar y otros");
   const base = baseComun(fs.map(f => f.i)), pp = f => f.i.b === base && f.o.pp ? f.o.pp : Infinity;
   fs.sort(S.of_orden === "pp" ? (a, b) => pp(a) - pp(b) : S.of_orden === "plata" ? (a, b) => (b.o.lista - b.o.p) - (a.o.lista - a.o.p) : (a, b) => b.o.desc - a.o.desc);
   const filas = fs.slice(0, S.of_n).map(({ i, o }) => ({ i, o, otro: i.x ? null : ORDEN_T.filter(t => i[t] && t !== o.t && i[t][0] <= o.p).map(t => ({ t, p: i[t][0], bulto: i[t][2] || 0 }))[0], ref: i.x ? null : contraRef(i, o.pp), subio: (c => c && c.d > 3 ? c : null)(cambio(i, o.t)) }));
@@ -315,6 +317,7 @@ function pintar(entera = false) {
   alPintar(vista, entera);
 }
 function ir(v) {
+  if (!META || !HIST.dias.length) return; // todavía cargando
   vista = VISTAS[v] ? v : Object.keys(VISTAS)[0];
   document.body.dataset.vista = vista;
   document.querySelectorAll("[data-ir]").forEach(b => b.dataset.ir === vista ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
@@ -369,6 +372,10 @@ async function arrancar(vistas, cb) {
     // la primera vez parte de lo que ya armaste en P6 y P3; después cada cosa se guarda aparte y no toca esos prototipos
     REFS = leer("p7_refs", null) || leer("p6_refs_v1", []); SEM = leer("p7_semaforo", null) || leer("p3_items_v1", null) || EJ_SEM; LISTA = leer("p7_lista", []); CANT = leer("p7_canasta", {});
     if (!REFS.length && !leer("p7_refs", null)) REFS = refsDeEjemplo();
+    if (/[?&]demo/.test(location.search)) { // estado de muestra para las capturas; no se guarda
+      Object.assign(S, { es_precio: "3500", es_cont: "900" }); REFS = refsDeEjemplo(); LISTA = ["leche", "yerba", "aceite_girasol", "fideos"].map(c => CAN[c].productos.filter(p => Object.keys(p.o).length > 2 && PORE[p.ean] && !PORE[p.ean].x).map(p => p.ean)[0]).filter(Boolean);
+      SEM = EJ_SEM.map((x, k) => { const c = candidatos(x).map(o => o.v).sort((a, b) => a - b); return { ...x, objetivo: Math.round((c[0] || 0) * [1.05, .8, .95, 1.1, 1, .85, 1.02][k]) || null }; });
+    }
     prepararRefs();
     document.body.classList.add("listo"); ir(location.hash.slice(1));
   } catch (e) { console.error(e); $("vista").innerHTML = `<p style="padding:24px">No se pudieron cargar los precios. Revisá la conexión y volvé a abrir la página.</p>`; }

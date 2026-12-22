@@ -7,12 +7,18 @@ para Río Grande, Tierra del Fuego: Carrefour y La Anónima (minoristas), Diarco
 
 - Portada: https://elcorreodesilvetti.github.io/sepa-riogrande/
 - `p1/` canasta del mes · `p2/` buscador (Góndola) · `p3/` semáforo personal · `p4/` mayorista vs minorista · `p5/` tablero · `p6/` ¿es precio? (referencias, buscador y ofertas)
-- `data/` JSON generados · `scripts/procesar.py` genera los JSON desde los extractos CSV de Río Grande · `comun.js` utilidades comunes
+- `p7/` cinco propuestas visuales de todas las secciones: `nucleo.js` hace los cálculos, `1/` a `5/` sólo dibujan; `img/` son las capturas de la galería
 
-Regenerar los datos:
+Los precios se actualizan solos (`.github/workflows/diario.yml`, 15:37 y 19:37 de Argentina): baja el SEPA, guarda el día en la rama
+`historia`, genera los JSON de `data/`, los controla (`scripts/verificar.py`) y publica. Los JSON no se guardan en `main`.
+
+Regenerar en la computadora, con la rama `historia` bajada en `hist/`:
 
 ```
-python scripts/procesar.py <csv_minorista_rio_grande> <csv_mayorista_rio_grande>
+python scripts/sepa.py armar hist csv
+python scripts/procesar.py csv/min.csv csv/may.csv
+python scripts/diferencias.py --sin-red
+python scripts/sepa.py serie hist data/historia.json
 ```
 
 Prototipos sin relación con los comercios mencionados.
