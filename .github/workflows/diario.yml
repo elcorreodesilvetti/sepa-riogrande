@@ -1,0 +1,89 @@
+name: Precios diarios
+
+# SEPA publica minoristas ~13:20 y mayoristas ~14:25-14:55 (hora argentina).
+# 15:37 y 19:37 de Argentina = 18:37 y 22:37 UTC. La segunda es un reintento: si no falta nada, no hace nada.
+on:
+  schedule:
+    - cron: "37 18 * * *"
+    - cron: "37 22 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: diario
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    env:
+      PROBLEMAS: ${{ github.workspace }}/problemas.txt
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Traer la historia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$url" historia > /dev/null; then
+            git clone --quiet --depth 1 --branch historia "$url" hist
+          else
+            git init --quiet -b historia hist
+            git -C hist remote add origin "$url"
+          fi
+          git -C hist config user.name "github-actions[bot]"
+          git -C hist config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Bajar los días que falten
+        if: github.event_name != 'push'
+        run: python scripts/sepa.py bajar hist
+
+      - name: Guardar la historia
+        id: historia
+        if: github.event_name != 'push'
+        run: |
+          cd hist
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sin datos nuevos"
+          else
+            git commit --quiet -m "Precios al $(TZ=America/Argentina/Buenos_Aires date +%F)"
+            git push --quiet origin historia
+            echo "nuevos=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Armar los datos de la página
+        run: |
+          python scripts/sepa.py armar hist csv
+          python scripts/procesar.py csv/min.csv csv/may.csv csv/fechas.json
+          python scripts/diferencias.py --sin-red
+          python scripts/verificar.py
+          mkdir _site
+          cp -r index.html comun.js data p[0-9]* _site/
+
+      - name: Preparar la publicación
+        if: github.event_name != 'schedule' || steps.historia.outputs.nuevos == 'si'
+        uses: actions/upload-pages-artifact@v3
+
+      - name: Publicar
+        id: publicar
+        if: github.event_name != 'schedule' || steps.historia.outputs.nuevos == 'si'
+        uses: actions/deploy-pages@v4
+
+      # Si algo falló, la página queda igual con los últimos datos buenos y GitHub manda un mail.
+      - name: Avisar si hubo problemas
+        if: github.event_name != 'push'
+        run: |
+          if [ -s "$PROBLEMAS" ]; then cat "$PROBLEMAS"; exit 1; fi

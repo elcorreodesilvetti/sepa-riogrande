@@ -3,7 +3,8 @@
 Entrada (no se modifica): CSV de Río Grande ya extraídos (minorista y mayorista).
 Salida: data/canasta.json, data/catalogo.json, data/resumen.json, data/ofertas.json
 
-Uso: python scripts/procesar.py <csv_minorista> <csv_mayorista>
+Uso: python scripts/procesar.py <csv_minorista> <csv_mayorista> [fechas.json]
+(los tres los genera `python scripts/sepa.py armar`; fechas.json dice de qué día es cada comercio)
 """
 import csv
 import json
@@ -318,7 +319,7 @@ def condicion(ley):
     return tipo, (fechas[0] if fechas else None), (fechas[1] if len(fechas) > 1 else None)
 
 
-def main(csv_min, csv_may):
+def main(csv_min, csv_may, fechas_json=None):
     # ---------------- minorista ----------------
     prod = {}  # ean -> info
     with open(csv_min, encoding="utf-8") as f:
@@ -406,7 +407,7 @@ def main(csv_min, csv_may):
                 if max(ps) - min(ps) > 0.5:
                     o["pmax"] = round(max(ps), 2)
                 o["nsuc"] = len(lst)
-                x0 = min(lst, key=lambda x: x["p"])
+                x0 = min(lst, key=lambda x: (x["p"], x.get("promo") or 9e12))
                 if TIENDAS[t]["tipo"] == "minorista":
                     promos = [x for x in lst if x.get("promo")]
                     if promos:
@@ -507,7 +508,7 @@ def main(csv_min, csv_may):
         for t in TIENDAS:
             if t in d:
                 lst = d[t]
-                x0 = min(lst, key=lambda x: x["p"])
+                x0 = min(lst, key=lambda x: (x["p"], x.get("promo") or 9e12))
                 v = [round(x0["p"], 2)]
                 if x0.get("promo"):
                     v.append(round(x0["promo"], 2))
@@ -543,17 +544,24 @@ def main(csv_min, csv_may):
                                    "c": prod[ean]["cat"]})
     promos.sort(key=lambda x: -x["desc"])
 
+    info_f = json.loads(Path(fechas_json).read_text(encoding="utf-8")) if fechas_json else {}
+    fechas = info_f.get("comercios", {"car": "2026-12-20", "ano": "2026-12-20", "dia": "2026-12-18", "max": "2026-12-18"})
+    # si los comercios de un tipo tienen días distintos se informa el más viejo; el detalle va en "fechas"
+    f_min, f_may = min(fechas["car"], fechas["ano"]), min(fechas["dia"], fechas["max"])
+    dmy = lambda f: "/".join(reversed(f.split("-")))
     meta = {
         "ciudad": "Río Grande, Tierra del Fuego",
-        "fecha_minorista": "2026-12-20",
-        "fecha_mayorista": "2026-12-18",
+        "fecha_minorista": f_min,
+        "fecha_mayorista": f_may,
+        "fechas": fechas,
+        "dias_historia": info_f.get("dias_historia", 1),
         "fuente": "SEPA — Precios Claros (Secretaría de Comercio). Datos abiertos CC-BY 4.0. datos.produccion.gob.ar",
         "estado": "EN VERIFICACIÓN: precios oficiales SEPA aún no contrastados en góndola.",
         "tiendas": TIENDAS,
         "notas": [
             "Diarco informa precios con IVA 21% en Río Grande (Maxiconsumo, sin IVA por el régimen fueguino). Qué precio cobra realmente Diarco está A CONFIRMAR.",
             "Los mayoristas informan el precio por unidad comprando el bulto cerrado. Si el bulto es mayor a 1, hay que llevar el bulto entero.",
-            "Minorista del 20/12/2026; mayorista del 18/12/2026.",
+            f"Minorista del {dmy(f_min)}; mayorista del {dmy(f_may)}.",
             "Cantidades mensuales de la canasta: orientativas para una familia de 4 (supuesto), editables.",
         ],
     }
@@ -578,4 +586,4 @@ def main(csv_min, csv_may):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])

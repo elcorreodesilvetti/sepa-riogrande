@@ -7,7 +7,8 @@ Las de tiendas se enlazan con su fuente, no se copian: son de los comercios o la
 Sólo para los ~100 productos del ranking; no usar para bajar el catálogo entero.
 Las búsquedas se guardan en data/imagenes_cache.json para no repetirlas.
 
-Uso: python scripts/diferencias.py [--sin-fotos]
+Uso: python scripts/diferencias.py [--sin-red]
+--sin-red: usa sólo las fotos ya guardadas (así corre el proceso diario)
 """
 import json
 import re
@@ -143,7 +144,7 @@ def buscar_en_tiendas(eans, cache):
 
 
 def main():
-    sin_fotos = "--sin-fotos" in sys.argv
+    sin_red = "--sin-red" in sys.argv
     cat = json.loads((DATA / "catalogo.json").read_text(encoding="utf-8"))
     items = candidatos(cat["items"])
     cache_p = DATA / "imagenes_cache.json"
@@ -156,18 +157,18 @@ def main():
         for t in T_TODAS:
             if t in f:
                 fila[t] = [f[t][0]] + ([f[t][2]] if len(f[t]) > 2 else [])  # precio [, bulto]
-        if not sin_fotos:
+        if not sin_red:
             buscar_foto(f["e"], cache)
         salida.append(fila)
         if (i + 1) % 20 == 0:
             print(f"  {i + 1}/{len(items)}")
-            cache_p.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
-    if not sin_fotos:
+            cache_p.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8") if not sin_red else None
+    if not sin_red:
         buscar_en_tiendas([x["e"] for x in salida], cache)
-        for x in salida:
-            if cache.get(x["e"]):
-                x["img"] = cache[x["e"]]
-    cache_p.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+        cache_p.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
+    for x in salida:
+        if cache.get(x["e"]):
+            x["img"] = cache[x["e"]]
     out = {"meta": cat["meta"], "top": TOP, "limite_dudoso": LIMITE_DUDOSO, "items": salida}
     (DATA / "diferencias.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     con = sum(1 for x in salida if x.get("img"))
